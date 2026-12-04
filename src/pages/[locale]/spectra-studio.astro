@@ -47,7 +47,7 @@ const content = {
     navDownload: '免費下載',
     eyebrow: 'SPECTRA STUDIO · 給材料研究者的光譜工具',
     headlineA: '讓光譜數據，',
-    headlineB: '成為可投稿的圖表。',
+    headlineB: '成為|可投稿的圖表。',
     heroBody: '將數據整理、光譜分析與期刊繪圖，整合在一個 Windows 工作流程中。從原始數據到研究成果，全程在你的電腦上處理。',
     download: '免費下載 Windows 版',
     watch: '觀看 60 秒產品影片',
@@ -135,6 +135,11 @@ const content = {
     reportIssue: '回報問題',
     footerNote: 'Spectra Studio by Hu Lab · Jerry Hu',
     copySuccess: '已複製 SHA-256',
+    heroFacts: ['免費版永久 $0', '不需帳號', '無浮水印', '實驗數據不上傳'],
+    replay: '重播',
+    scopeLabel: '動畫示範：模擬的 AlN XRD 圖譜經過平滑、扣基線、尋峰、分峰擬合、標定 hkl，最後輸出成期刊圖',
+    scopeNote: '以模擬的 AlN 圖譜示範處理流程；實際操作畫面請看下方影片。',
+    stages: ['載入', '平滑', '扣基線', '尋峰', '分峰擬合', '標定 hkl', '匯出'],
   },
   en: {
     metaTitle: 'Free XRD Plotting Software for Windows | Spectra Studio',
@@ -235,6 +240,11 @@ const content = {
     reportIssue: 'Report an issue',
     footerNote: 'Spectra Studio by Hu Lab · Jerry Hu',
     copySuccess: 'SHA-256 copied',
+    heroFacts: ['Free forever', 'No account', 'No watermark', 'No data upload'],
+    replay: 'Replay',
+    scopeLabel: 'Animated demo: a simulated AlN XRD pattern is smoothed, baseline-corrected, peak-detected, fitted, indexed with hkl and exported as a journal figure',
+    scopeNote: 'A simulated AlN pattern shows the workflow. The film below shows the real application.',
+    stages: ['Load', 'Smooth', 'Baseline', 'Find peaks', 'Fit', 'Index hkl', 'Export'],
   },
 } as const;
 
@@ -268,7 +278,6 @@ const productSchema = {
   ],
 };
 ---
-
 <BaseLayout
   title={c.metaTitle}
   description={c.metaDescription}
@@ -277,268 +286,265 @@ const productSchema = {
   jsonLd={[productSchema, faqSchema]}
   wide
 >
-  <div class="product-page">
-    <nav class="product-nav" aria-label={isZh ? 'Spectra Studio 頁面導覽' : 'Spectra Studio page navigation'}>
-      <a class="product-brand" href="#top" aria-label="Spectra Studio">
-        <span class="product-mark" aria-hidden="true">
-          <i></i><i></i><i></i><i></i>
-        </span>
-        <span>Spectra Studio</span>
-      </a>
-      <div class="product-nav__links">
-        <a href="#workflow">{c.navWorkflow}</a>
-        <a href="#analysis">{c.navResults}</a>
-        <a href="#trust">{c.navTrust}</a>
-        <a href="#pricing">{c.navPricing}</a>
+  <div class="sp">
+    <nav class="sp-nav" aria-label={isZh ? 'Spectra Studio 頁面導覽' : 'Spectra Studio page navigation'}>
+      <div class="sp-wrap sp-nav__inner">
+        <a class="sp-brand" href="#top" aria-label="Spectra Studio">
+          <span class="sp-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span>Spectra Studio</span>
+        </a>
+        <div class="sp-nav__links">
+          <a href="#workflow">{c.navWorkflow}</a>
+          <a href="#analysis">{c.navResults}</a>
+          <a href="#pricing">{c.navPricing}</a>
+          <a href="#trust">{c.navTrust}</a>
+        </div>
+        <a class="sp-nav__cta" href={DOWNLOAD_PAGE}>{c.navDownload}</a>
       </div>
-      <a class="product-nav__cta" href={DOWNLOAD_PAGE}>{c.navDownload}</a>
     </nav>
 
-    <section class="hero" id="top">
-      <div class="hero-glow" aria-hidden="true"></div>
-      <div class="hero-copy">
-        <a class="release-pill" href={RELEASE_URL} target="_blank" rel="noopener noreferrer">
-          <span></span>{c.version}
-          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg>
-        </a>
-        <p class="eyebrow">{c.eyebrow}</p>
-        <h1><span>{c.headlineA}</span><strong>{c.headlineB}</strong></h1>
-        <div class="spectrum-types" aria-label={isZh ? '支援數據類型' : 'Supported data types'}>XRD <span>·</span> FTIR <span>·</span> Raman <span>·</span> UV-Vis <span>·</span> DSC / TGA</div>
-        <p class="hero-body">{c.heroBody}</p>
-        <div class="hero-actions">
-          <a class="button button--primary" href={DOWNLOAD_PAGE}>
-            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M10 2v10m0 0l4-4m-4 4L6 8M3 15v2h14v-2"/></svg>
-            {c.download}
+    <!-- ── Hero：雜訊光譜在眼前變成期刊圖 ── -->
+    <section class="sp-hero" id="top" data-hero>
+      <div class="sp-hero__glow" aria-hidden="true"></div>
+      <div class="sp-wrap sp-hero__grid">
+        <div class="sp-hero__copy">
+          <a class="sp-pill" href={RELEASE_URL} target="_blank" rel="noopener noreferrer">
+            <span class="sp-pill__dot" aria-hidden="true"></span>{c.version}
           </a>
-          <a class="button button--secondary" href="#demo">
-            <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M7 5.5v9l7-4.5-7-4.5z"/></svg>
-            {c.watch}
-          </a>
+          <h1 class="sp-h1">
+            <span class="sp-h1__line">{c.headlineA}</span>
+            <span class="sp-h1__line">{c.headlineB.split('|').map((seg) => <span class="sp-h1__seg">{seg}</span>)}</span>
+          </h1>
+          <p class="sp-lead">{c.heroBody}</p>
+          <div class="sp-actions">
+            <a class="sp-btn sp-btn--primary" href={DOWNLOAD_PAGE}>
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 2v10m0 0l4-4m-4 4L6 8M3 15v2h14v-2"/></svg>
+              {c.download}
+            </a>
+            <a class="sp-btn sp-btn--ghost" href="#demo">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M7 5.5v9l7-4.5-7-4.5z"/></svg>
+              {c.watch}
+            </a>
+          </div>
+          <ul class="sp-facts">
+            {c.heroFacts.map((fact) => <li>{fact}</li>)}
+          </ul>
         </div>
-        <p class="hero-fine">{c.heroFine}</p>
-        <a class="edition-link" href="#pricing">{isZh ? '比較 Free 與 Pro' : 'Compare Free and Pro'} <span aria-hidden="true">↗</span></a>
+
+        <figure class="sp-scope" data-scope aria-describedby="scope-note">
+          <div class="sp-scope__bar">
+            <span class="sp-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="sp-scope__title">AlN · XRD</span>
+            <button class="sp-scope__replay" type="button" data-replay>{c.replay}</button>
+          </div>
+          <div class="sp-scope__plot">
+            <svg viewBox="0 0 800 440" role="img" aria-label={c.scopeLabel} preserveAspectRatio="xMidYMid meet">
+              <rect class="sc-bg" x="0" y="0" width="800" height="440" />
+              <g class="sc-grid" data-grid></g>
+              <g class="sc-axis" data-axis></g>
+              <path class="sc-base" data-base d="" />
+              <g class="sc-fits" data-fits></g>
+              <path class="sc-line" data-line d="" />
+              <path class="sc-resid" data-resid d="" />
+              <g class="sc-peaks" data-peaks></g>
+              <g class="sc-hkl" data-hkl></g>
+              <g class="sc-stamp" data-stamp>
+                <rect x="586" y="22" width="196" height="34" rx="6" />
+                <text x="684" y="44" text-anchor="middle">300 DPI · Nature style</text>
+              </g>
+            </svg>
+          </div>
+          <ol class="sp-stages" data-stages>
+            {c.stages.map((stage, i) => <li data-stage={i}><span>{stage}</span></li>)}
+          </ol>
+          <figcaption id="scope-note" class="sp-scope__note">{c.scopeNote}</figcaption>
+        </figure>
       </div>
 
-      <div class="hero-visual">
-        <div class="app-frame">
-          <div class="app-frame__bar">
-            <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-            <span>{c.frameLabel}</span>
-            <span class="app-frame__version">v2.2.3</span>
-          </div>
-          <Image src={appScreenshot} alt={c.screenshotAlt} width={1600} height={900} loading="eager" quality={88} />
-        </div>
-        <div class="visual-chip visual-chip--left">
-          <span class="chip-icon">✓</span>
-          <span><strong>{c.frameStatA}</strong><small>XRD · FTIR · Raman · UV-Vis</small></span>
-        </div>
-        <div class="visual-chip visual-chip--right">
-          <span class="chip-icon">↓</span>
-          <span><strong>{c.frameStatB}</strong><small>{isZh ? '免 Python 執行環境' : 'No Python runtime'}</small></span>
+      <div class="sp-marquee" aria-label={isZh ? '支援格式' : 'Supported formats'}>
+        <div class="sp-marquee__track">
+          {[0, 1].map((copy) => (
+            <ul aria-hidden={copy === 1 ? 'true' : undefined}>
+              {['XRD', 'FTIR', 'Raman', 'UV-Vis', 'DSC / TGA', ...c.formats].map((f) => <li>{f}</li>)}
+            </ul>
+          ))}
         </div>
       </div>
     </section>
 
-    <section class="trust-strip reveal" aria-labelledby="trust-strip-title">
-      <div class="trust-strip__intro">
-        <p class="eyebrow" id="trust-strip-title">{c.trustTitle}</p>
-        <p>{c.trustBody}</p>
-      </div>
-      <div class="trust-strip__grid">
+    <!-- ── 信任 ── -->
+    <section class="sp-wrap sp-trust" aria-labelledby="trust-title">
+      <h2 id="trust-title" class="sp-trust__title">{c.trustTitle}</h2>
+      <ul class="sp-trust__list">
         {c.trustItems.map((item) => (
-          <div class="trust-item">
-            <span class="trust-check" aria-hidden="true">✓</span>
-            <span><strong>{item.label}</strong><small>{item.detail}</small></span>
-          </div>
+          <li><strong>{item.label}</strong><span>{item.detail}</span></li>
         ))}
-      </div>
+      </ul>
     </section>
 
-
-    <section class="demo-section section reveal" id="demo">
-      <div class="demo-copy">
-        <p class="eyebrow">{c.demoKicker}</p>
-        <h2>{c.demoTitle}</h2>
-        <p>{c.demoBody}</p>
-        <a href={withBase(guidePath)}>{c.fullGuide} →</a>
-      </div>
-      <div class="demo-media">
-        <div class="film-label"><span>SPECTRA STUDIO</span><span>01:00 · 1080p · {isZh ? '實機錄製 · 英文標題' : 'Recorded live · English titles'}</span></div>
-        <div class="video-frame">
+    <!-- ── 影片 ── -->
+    <section class="sp-film" id="demo">
+      <div class="sp-wrap">
+        <div class="sp-film__head">
+          <h2 class="sp-h2">{c.demoTitle}</h2>
+          <p>{c.demoBody}</p>
+        </div>
+        <div class="sp-film__frame">
           <video controls playsinline data-lazy-video preload="none" poster={withBase(promoPoster)} aria-label={c.watch}>
             <source src={withBase(promoVideo)} type="video/mp4" />
             <a href={withBase(promoVideo)} download>{c.videoFallback}</a>
           </video>
         </div>
-        <p class="video-credit">
+        <p class="sp-film__credit">
           {isZh ? '配樂：' : 'Music: '}
-          <a href="https://www.scottbuckley.com.au/library/helios/" target="_blank" rel="noopener noreferrer">“Helios” — Scott Buckley</a>
-          · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
+          <a href="https://www.scottbuckley.com.au/library/helios/" target="_blank" rel="noopener noreferrer">“Helios”, Scott Buckley</a>
+          {', '}<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
+          {isZh ? '。' : '. '}<a href={withBase(guidePath)}>{c.fullGuide}</a>
         </p>
       </div>
     </section>
 
-    <section class="workflow-section section" id="workflow">
-      <div class="section-heading reveal">
-        <p class="eyebrow">{c.workflowKicker}</p>
-        <h2>{c.workflowTitle}</h2>
-        <p>{c.workflowBody}</p>
+    <!-- ── 流程：捲動時右側畫面跟著換 ── -->
+    <section class="sp-wrap sp-flow" id="workflow" data-flow>
+      <div class="sp-flow__text">
+        <h2 class="sp-h2">{c.workflowTitle}</h2>
+        <p class="sp-sub">{c.workflowBody}</p>
+        <ol class="sp-flow__steps">
+          {c.workflowSteps.map((step, i) => (
+            <li class="sp-flow__step" data-step={i}>
+              <span class="sp-flow__num">{step.number}</span>
+              <div><h3>{step.title}</h3><p>{step.body}</p></div>
+            </li>
+          ))}
+        </ol>
       </div>
-      <div class="workflow-grid">
-        <div class="workflow-steps">
-          {c.workflowSteps.map((step, index) => (
-            <article class={`workflow-step reveal reveal-delay-${Math.min(index + 1, 4)}`}>
-              <span class="workflow-step__number">{step.number}</span>
-              <div>
-                <h3>{step.title}</h3>
-                <p>{step.body}</p>
+      <div class="sp-flow__stage" aria-hidden="true">
+        <div class="sp-flow__screen" data-screen>
+          <Image class="is-on" data-shot="0" src={appScreenshot} alt="" width={1400} quality={85} loading="lazy" />
+          <Image data-shot="1" src={peakFitImage} alt="" width={1400} quality={85} loading="lazy" />
+          <Image data-shot="2" src={xrdOutput} alt="" width={1400} quality={85} loading="lazy" />
+        </div>
+      </div>
+      <figure class="sp-flow__mobile">
+        <Image src={xrdOutput} alt={c.outputAlt} width={1000} loading="lazy" />
+        <figcaption>{isZh ? '實際匯出的 PNG，300 DPI' : 'Real exported PNG, 300 DPI'}</figcaption>
+      </figure>
+    </section>
+
+    <!-- ── Pro 功能 ── -->
+    <section class="sp-pro" id="analysis">
+      <div class="sp-wrap">
+        <div class="sp-pro__head">
+          <h2 class="sp-h2">{c.resultsTitle}</h2>
+          <p class="sp-sub">{c.resultsBody}</p>
+        </div>
+        <div class="sp-bento" data-bento>
+          {c.features.map((feature, index) => (
+            <article class={`sp-tile sp-tile--${index}`}>
+              <div class="sp-tile__media">
+                <Image src={featureImages[index]} alt={feature.alt} width={index === 0 ? 1400 : 1000} loading="lazy" quality={85} />
+              </div>
+              <div class="sp-tile__body">
+                <span class="sp-tag">Pro</span>
+                <h3>{feature.title}</h3>
+                <p>{feature.body}</p>
               </div>
             </article>
           ))}
         </div>
-        <figure class="output-card reveal reveal-delay-2">
-          <div class="output-card__bar">
-            <span>{isZh ? '真實匯出結果' : 'Real exported output'}</span>
-            <span>PNG · 300 DPI · v2.2.2</span>
-          </div>
-          <Image src={xrdOutput} alt={c.outputAlt} width={1200} loading="lazy" />
-        </figure>
       </div>
     </section>
 
-    <section class="analysis-section section" id="analysis">
-      <div class="section-heading reveal">
-        <p class="eyebrow">{c.resultsKicker}</p>
-        <h2>{c.resultsTitle}</h2>
-        <p>{c.resultsBody}</p>
-      </div>
-      <div class="feature-grid">
-        {c.features.map((feature, index) => (
-          <article class={`feature-card reveal reveal-delay-${Math.min((index % 2) + 1, 4)}`}>
-            <div class="feature-card__media">
-              <Image src={featureImages[index]} alt={feature.alt} width={1000} loading="lazy" quality={85} />
-            </div>
-            <div class="feature-card__body">
-              <span class="pro-badge">PRO</span>
-              <span class="feature-number" aria-hidden="true">0{index + 1}</span>
-              <h3>{feature.title}</h3>
-              <p>{feature.body}</p>
-            </div>
-          </article>
-        ))}
-      </div>
-    </section>
-
-
-
-    <section class="pricing-section section" id="pricing">
-      <div class="section-heading reveal">
-        <p class="eyebrow">{c.pricingKicker}</p>
-        <h2>{c.pricingTitle}</h2>
-      </div>
-      <div class="pricing-grid">
-        <article class="price-card reveal reveal-delay-1">
-          <div class="price-card__head">
-            <div><span class="plan-label">{c.freeName}</span><p>{c.freeBody}</p></div>
-            <div class="price"><strong>{c.freePrice}</strong><span>{c.freeTerm}</span></div>
-          </div>
-          <ul>
-            {c.freeFeatures.map((feature) => <li><span>✓</span>{feature}</li>)}
-          </ul>
-          <a class="button button--secondary button--full" href={DOWNLOAD_PAGE}>{c.freeCta}</a>
+    <!-- ── 價格 ── -->
+    <section class="sp-wrap sp-pricing" id="pricing">
+      <h2 class="sp-h2 sp-center">{c.pricingTitle}</h2>
+      <div class="sp-plans">
+        <article class="sp-plan">
+          <h3 class="sp-plan__name">{c.freeName}</h3>
+          <p class="sp-plan__body">{c.freeBody}</p>
+          <p class="sp-price"><strong>{c.freePrice}</strong><span>{c.freeTerm}</span></p>
+          <ul>{c.freeFeatures.map((f) => <li>{f}</li>)}</ul>
+          <a class="sp-btn sp-btn--ghost sp-btn--full" href={DOWNLOAD_PAGE}>{c.freeCta}</a>
         </article>
-        <article class="price-card price-card--featured reveal reveal-delay-2">
-          <div class="recommended">{isZh ? '最完整分析流程' : 'FULL ANALYSIS WORKFLOW'}</div>
-          <div class="price-card__head">
-            <div><span class="plan-label">{c.proName}</span><p>{c.proBody}</p></div>
-            <p class="price-sale">{c.proSale}</p>
-            <div class="price"><s class="price-was" aria-label={isZh ? `原價 ${c.proWas}` : `Was ${c.proWas}`}>{c.proWas}</s><strong>{c.proPrice}</strong><span>{c.proTerm}</span></div>
+        <article class="sp-plan sp-plan--pro">
+          <div class="sp-plan__ring" aria-hidden="true"></div>
+          <div class="sp-plan__top">
+            <h3 class="sp-plan__name">{c.proName}</h3>
+            <span class="sp-sale">{c.proSale}</span>
           </div>
-          <ul>
-            {c.proFeatures.map((feature) => <li><span>✓</span>{feature}</li>)}
-          </ul>
-          <a class="button button--primary button--full" href={BUY_URL}>{c.proCta}</a>
+          <p class="sp-plan__body">{c.proBody}</p>
+          <p class="sp-price">
+            <s aria-label={isZh ? `原價 ${c.proWas}` : `Was ${c.proWas}`}>{c.proWas}</s>
+            <strong>{c.proPrice}</strong><span>{c.proTerm}</span>
+          </p>
+          <ul>{c.proFeatures.map((f) => <li>{f}</li>)}</ul>
+          <a class="sp-btn sp-btn--primary sp-btn--full" href={BUY_URL}>{c.proCta}</a>
         </article>
       </div>
-      <p class="pricing-note reveal">{c.noSubscription}</p>
+      <p class="sp-plans__note">{c.noSubscription}</p>
     </section>
 
-    <section class="security-section section" id="trust">
-      <div class="section-heading reveal">
-        <p class="eyebrow">{c.securityKicker}</p>
-        <h2>{c.securityTitle}</h2>
-      </div>
-      <div class="security-grid">
+    <!-- ── 透明交付 ── -->
+    <section class="sp-wrap sp-safe" id="trust">
+      <h2 class="sp-h2">{c.securityTitle}</h2>
+      <div class="sp-safe__grid">
         {c.securityCards.map((item, index) => (
-          <article class={`security-card reveal reveal-delay-${Math.min(index + 1, 4)}`}>
-            <span class="security-card__number">0{index + 1}</span>
+          <article class="sp-safe__card">
             <h3>{item.title}</h3>
             <p>{item.body}</p>
-            {index === 0 && <a href={RELEASE_URL} target="_blank" rel="noopener noreferrer">{item.action} →</a>}
-            {index === 1 && <button class="text-button copy-checksum" type="button" data-checksum={SETUP_SHA}>{item.action} →</button>}
-            {index === 2 && <a href={withBase('/privacy.md')} target="_blank" rel="noopener noreferrer">{item.action} →</a>}
-            {index === 3 && <a href={withBase(`/${locale}/about`)}>{item.action} →</a>}
+            {index === 0 && <a href={RELEASE_URL} target="_blank" rel="noopener noreferrer">{item.action}</a>}
+            {index === 1 && <button class="sp-textbtn copy-checksum" type="button" data-checksum={SETUP_SHA}>{item.action}</button>}
+            {index === 2 && <a href={withBase('/privacy.md')} target="_blank" rel="noopener noreferrer">{item.action}</a>}
+            {index === 3 && <a href={withBase(`/${locale}/about`)}>{item.action}</a>}
           </article>
         ))}
       </div>
-      <details class="smartscreen-note reveal">
-        <summary>{c.smartscreenTitle}<span aria-hidden="true">+</span></summary>
-        <div class="smartscreen-note__body">
-        <div class="smartscreen-note__icon" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l8 3v5c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V6l8-3z"/><path d="M12 8v5m0 3h.01"/></svg>
-        </div>
-        <div><p>{c.smartscreenBody}</p></div>
-        </div>
+      <details class="sp-details">
+        <summary>{c.smartscreenTitle}</summary>
+        <p>{c.smartscreenBody}</p>
       </details>
-      <div class="checksum-row reveal" aria-label="SHA-256">
+      <div class="sp-sha">
         <span>SHA-256</span>
         <code>{SETUP_SHA}</code>
         <button class="copy-checksum" type="button" data-checksum={SETUP_SHA} aria-label={isZh ? '複製 SHA-256' : 'Copy SHA-256'}>
-          <svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="6" y="6" width="9" height="9" rx="2"/><path d="M12 6V5a2 2 0 00-2-2H5a2 2 0 00-2 2v5a2 2 0 002 2h1"/></svg>
+          <svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="6" y="6" width="9" height="9" rx="2"/><path d="M12 6V5a2 2 0 00-2-2H5a2 2 0 00-2 2v5a2 2 0 002 2h1"/></svg>
         </button>
       </div>
+      <p class="sp-formats-note"><strong>{c.formatsTitle}</strong> {isZh ? '支援單掃描 XRDML、雙欄 UXD 與常見文字格式。壓縮 BRML 請先由儀器軟體轉出 XY/TXT。' : 'Supports single-scan XRDML, two-column UXD, and common text formats. For compressed BRML, first export XY/TXT from your instrument software.'}</p>
     </section>
 
-    <section class="formats-section reveal">
-      <h2>{c.formatsTitle}</h2>
-      <div class="format-list" aria-label={isZh ? '支援格式' : 'Supported formats'}>
-        {c.formats.map((format) => <code>{format}</code>)}
-      </div>
-      <p class="format-note">{isZh ? '支援單掃描 XRDML、雙欄 UXD 與常見文字格式。壓縮 BRML 請先由儀器軟體轉出 XY/TXT。' : 'Supports single-scan XRDML, two-column UXD, and common text formats. For compressed BRML, first export XY/TXT from your instrument software.'}</p>
-    </section>
-
-    <section class="faq-section section">
-      <div class="section-heading reveal">
-        <p class="eyebrow">{c.faqKicker}</p>
-        <h2>{c.faqTitle}</h2>
-      </div>
-      <div class="faq-list reveal reveal-delay-1">
+    <!-- ── FAQ ── -->
+    <section class="sp-wrap sp-faq">
+      <h2 class="sp-h2">{c.faqTitle}</h2>
+      <div class="sp-faq__list">
         {c.faqs.map((faq, index) => (
           <details open={index === 0}>
-            <summary>{faq.q}<span aria-hidden="true">+</span></summary>
+            <summary>{faq.q}</summary>
             <p>{faq.a}</p>
           </details>
         ))}
       </div>
     </section>
 
-    <NewsletterSignup locale={locale} source="product" />
+    <div class="sp-wrap sp-news"><NewsletterSignup locale={locale} source="product" /></div>
 
-    <section class="final-cta reveal">
-      <div class="final-cta__glow" aria-hidden="true"></div>
-      <p class="eyebrow">{c.finalKicker}</p>
-      <h2>{c.finalTitle}</h2>
-      <p>{c.finalBody}</p>
-      <div class="hero-actions">
-        <a class="button button--primary" href={DOWNLOAD_PAGE}>{c.finalDownload}</a>
-        <a class="button button--secondary" href={PORTABLE_PAGE}>{c.portable}</a>
+    <!-- ── 結尾 ── -->
+    <section class="sp-final" data-final>
+      <svg class="sp-final__trace" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true"><path data-final-trace d="" /></svg>
+      <div class="sp-wrap sp-final__inner">
+        <h2 class="sp-final__title">{c.finalTitle}</h2>
+        <p>{c.finalBody}</p>
+        <div class="sp-actions sp-actions--center">
+          <a class="sp-btn sp-btn--primary" href={DOWNLOAD_PAGE}>{c.finalDownload}</a>
+          <a class="sp-btn sp-btn--ghost" href={PORTABLE_PAGE}>{c.portable}</a>
+        </div>
+        <p class="sp-final__links">
+          <a href={withBase(guidePath)}>{c.fullGuide}</a>
+          <a href={RELEASES_URL} target="_blank" rel="noopener noreferrer">{c.allReleases}</a>
+          <a href={ISSUES_URL} target="_blank" rel="noopener noreferrer">{c.reportIssue}</a>
+        </p>
+        <p class="sp-final__author">{c.footerNote}</p>
       </div>
-      <div class="resource-links">
-        <a href={withBase(guidePath)}>{c.fullGuide}</a>
-        <a href={RELEASES_URL} target="_blank" rel="noopener noreferrer">{c.allReleases}</a>
-        <a href={ISSUES_URL} target="_blank" rel="noopener noreferrer">{c.reportIssue}</a>
-      </div>
-      <p class="final-cta__author">{c.footerNote}</p>
     </section>
   </div>
 
@@ -546,123 +552,294 @@ const productSchema = {
 </BaseLayout>
 
 <style>
-  .price-was { margin-right: .5rem; color: var(--color-text-tertiary); font-size: 1.1rem; font-weight: 500; }
-  .price-card .price-sale { align-self: flex-start; display: inline-block; margin: 0 0 .35rem; padding: .15rem .55rem; border-radius: 999px; background: #dc2626; color: #fff; font-size: .7rem; font-weight: 700; letter-spacing: .04em; }
+  /* 這一頁固定用深色「儀器螢幕」配色，覆寫全站 token，讓內嵌元件（訂閱表單）一起變深色 */
+  .sp {
+    --ink: #050b16; --panel: #0b1527; --panel-2: #0f1c33; --line: #1b2a45; --line-2: #2a3c5e;
+    --text: #e9eef7; --muted: #9aa8c0; --faint: #6f7e98;
+    --signal: #6f98ff; --button: #3463ec; --button-hover: #4a77f5; --amber: #ffb547;
+    --color-bg: var(--ink); --color-surface: var(--panel); --color-surface-raised: var(--panel-2);
+    --color-text: var(--text); --color-text-secondary: var(--muted); --color-text-tertiary: var(--faint);
+    --color-border: var(--line); --color-border-subtle: var(--line); --color-border-hover: var(--line-2);
+    --color-accent: var(--signal); --color-accent-dim: #9db8ff; --color-on-accent: #fff;
+    --color-accent-muted: rgba(111, 152, 255, .12); --color-accent-glow: rgba(111, 152, 255, .3);
+    position: relative; width: 100vw; margin-inline: calc(50% - 50vw); margin-top: -1px;
+    background: var(--ink); color: var(--text); font-family: var(--font-body);
+  }
+  :global(html:has(.sp)) { overflow-x: clip; }
+  .sp :global(h1), .sp :global(h2), .sp :global(h3), .sp :global(p) { margin-top: 0; }
+  .sp :global(a) { color: var(--signal); }
+  .sp :global(a:focus-visible), .sp :global(button:focus-visible), .sp :global(summary:focus-visible) { outline: 2px solid var(--amber); outline-offset: 4px; border-radius: 4px; }
+  .sp :global(section[id]) { scroll-margin-top: 8.5rem; }
+  .sp-wrap { width: min(1200px, 100% - 2.5rem); margin-inline: auto; }
 
-  .product-page { --landing-muted: var(--color-text-secondary); position: relative; padding-bottom: 2rem; }
-  .product-page :global(h1), .product-page :global(h2), .product-page :global(h3), .product-page :global(p) { margin-top: 0; }
-  .product-page :global(h1), .product-page :global(h2), .product-page :global(h3) { font-family: var(--font-body); }
-  .product-page :global(a:focus-visible), .product-page :global(button:focus-visible), .product-page :global(summary:focus-visible) { outline: 3px solid var(--color-accent); outline-offset: 5px; }
-  .product-page :global(section[id]) { scroll-margin-top: 9rem; }
-  .product-nav { position: sticky; top: 4rem; z-index: 35; display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; padding: .65rem 0; border-bottom: 1px solid var(--color-border); background: var(--color-surface-overlay); backdrop-filter: blur(20px); }
-  .product-brand { display: flex; align-items: center; gap: .65rem; color: var(--color-text); font-size: 1rem; font-weight: 700; letter-spacing: -.03em; white-space: nowrap; }
-  .product-mark { display: flex; align-items: end; gap: 3px; width: 25px; height: 25px; padding: 3px; }
-  .product-mark i { width: 4px; border-radius: 2px; background: var(--color-accent); }
-  .product-mark i:nth-child(1) { height: 8px; }.product-mark i:nth-child(2) { height: 17px; }.product-mark i:nth-child(3) { height: 12px; }.product-mark i:nth-child(4) { height: 21px; }
-  .product-nav__links { display: flex; align-items: center; gap: 1.5rem; margin-left: auto; margin-right: 1.25rem; }
-  .product-nav__links a { color: var(--color-text-secondary); font-size: .78rem; padding-block: .5rem; }
-  .product-nav__links a:hover, .product-nav__links a[aria-current] { color: var(--color-accent); }
-  .product-nav__cta { display: inline-flex; align-items: center; min-height: 2.4rem; padding: .5rem .95rem; border-radius: 7px; color: var(--color-on-accent); background: var(--color-accent); font-size: .77rem; font-weight: 600; white-space: nowrap; }
-  .product-nav__cta:hover { color: var(--color-on-accent); background: var(--color-accent-dim); }
-  .hero { position: relative; padding: 4.25rem 0 0; text-align: center; isolation: isolate; }
-  .hero-glow { position: absolute; z-index: -1; inset: 28% -2% 0; background: radial-gradient(ellipse at 50% 76%, var(--color-accent-muted), transparent 62%); pointer-events: none; }
-  .hero-copy { max-width: 920px; margin-inline: auto; }
-  .eyebrow { color: var(--color-accent); font-size: .7rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; margin-bottom: 1rem; }
-  .release-pill { display: inline-flex; align-items: center; gap: .55rem; padding: .35rem .7rem; border: 1px solid var(--color-border); border-radius: 999px; color: var(--color-text-secondary); font-size: .72rem; margin-bottom: 1.8rem; background: var(--color-surface); }
-  .release-pill > span { width: 6px; height: 6px; background: #2cb77b; border-radius: 50%; }
-  .hero h1 { margin: 0 auto 1.4rem; font-size: clamp(2.6rem, 1.7rem + 3.4vw, 4.7rem); font-weight: 650; line-height: 1.18; letter-spacing: -.065em; text-wrap: balance; }
-  .hero h1 span, .hero h1 strong { display: block; }
-  .hero h1 strong { color: var(--color-accent); font-weight: inherit; }
-  .spectrum-types { display: flex; align-items: center; justify-content: center; gap: .7rem; color: var(--color-text-secondary); font-size: .74rem; letter-spacing: .03em; margin-bottom: 1.4rem; }
-  .spectrum-types span { opacity: .5; }
-  .hero-body { max-width: 620px; margin: 0 auto 1.65rem; color: var(--color-text-secondary); line-height: 1.85; font-size: 1.02rem; text-wrap: pretty; }
-  .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; }
-  .button { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; min-height: 3.1rem; padding: .8rem 1.3rem; border: 1px solid transparent; border-radius: 9px; font-size: .84rem; font-weight: 600; line-height: 1.5; text-align: center; transition: background .2s, border-color .2s, box-shadow .2s, transform .2s; }
-  .button:hover { transform: translateY(-2px); }
-  .button--primary { color: var(--color-on-accent); background: var(--color-accent); box-shadow: 0 5px 15px var(--color-accent-glow); }
-  .button--primary:hover { color: var(--color-on-accent); background: var(--color-accent-dim); }
-  .button--secondary { color: var(--color-text); background: var(--color-surface); border-color: var(--color-border); }
-  .button--secondary:hover { color: var(--color-text); border-color: var(--color-accent); }
-  .button--full { width: 100%; }
-  .hero-fine { color: var(--color-text-secondary); margin: 1rem 0 .45rem; font-size: .72rem; line-height: 1.8; }
-  .edition-link { color: var(--color-text-secondary); font-size: .75rem; text-underline-offset: 4px; }
-  .edition-link:hover { text-decoration: underline; }
-  .hero-visual { position: relative; max-width: 990px; margin: 3.2rem auto 0; padding: 0 0 2.8rem; }
-  .app-frame { overflow: hidden; border-radius: 12px; border: 1px solid #383842; background: #202026; box-shadow: 0 30px 70px -25px rgba(12, 15, 28, .35); }
-  .app-frame__bar { display: flex; align-items: center; justify-content: space-between; padding: .65rem 1rem; border-bottom: 1px solid #383842; color: #bec1ce; font-size: .63rem; letter-spacing: .03em; }
-  .window-dots { display: flex; gap: 5px; }
-  .window-dots span { width: 7px; height: 7px; border-radius: 50%; background: #676773; }
-  .app-frame :global(img) { width: 100%; height: auto; display: block; }
-  .visual-chip { position: absolute; display: flex; align-items: center; gap: .65rem; bottom: 1.4rem; padding: .65rem .9rem; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 9px; box-shadow: 0 10px 25px rgba(0, 0, 0, .08); text-align: left; }
-  .visual-chip--left { left: 2rem; }.visual-chip--right { right: 2rem; }
-  .chip-icon { color: var(--color-accent); font-size: 1.1rem; }
-  .visual-chip strong, .visual-chip small { display: block; }.visual-chip strong { color: var(--color-text); font-size: .73rem; }.visual-chip small { color: var(--color-text-secondary); font-size: .63rem; }
-  .trust-strip { display: grid; grid-template-columns: 1fr 2fr; gap: 2.5rem; padding: 2rem 0; margin: 1.8rem 0 1rem; border-block: 1px solid var(--color-border); }
-  .trust-strip__intro .eyebrow { color: var(--color-text); font-size: .84rem; letter-spacing: 0; margin: 0 0 .4rem; }
-  .trust-strip__intro > p:last-child { font-size: .77rem; color: var(--color-text-secondary); margin: 0; line-height: 1.75; }
-  .trust-strip__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; align-items: center; }
-  .trust-item { display: flex; align-items: start; gap: .4rem; }.trust-check { color: var(--color-accent); font-size: .8rem; }
-  .trust-item strong, .trust-item small { display: block; }.trust-item strong { font-size: .73rem; color: var(--color-text); }.trust-item small { margin-top: .25rem; font-size: .64rem; color: var(--color-text-secondary); }
-  .section { padding-block: clamp(3.5rem, 7vw, 6rem); }
-  .section-heading { max-width: 780px; margin-bottom: 2.75rem; }
-  .section-heading h2, .demo-copy h2, .final-cta h2 { font-size: clamp(1.9rem, 1.1rem + 2vw, 2.9rem); letter-spacing: -.045em; line-height: 1.3; font-weight: 650; text-wrap: balance; margin-bottom: 1rem; }
-  .section-heading > p:not(.eyebrow) { color: var(--color-text-secondary); font-size: .95rem; line-height: 1.85; max-width: 660px; }
-  .demo-section { display: grid; grid-template-columns: .75fr 1.45fr; gap: 3rem; align-items: center; }
-  .demo-copy h2 { font-size: clamp(1.8rem, 1.1rem + 1.6vw, 2.5rem); }
-  .demo-copy > p:not(.eyebrow) { color: var(--color-text-secondary); font-size: .88rem; line-height: 1.85; }
-  .demo-copy > a { font-size: .78rem; font-weight: 600; }
-  .demo-media { min-width: 0; }.film-label { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; margin-bottom: .65rem; color: var(--color-text-secondary); font-size: .6rem; letter-spacing: .07em; }
-  .video-frame { overflow: hidden; background: #080a10; border: 1px solid var(--color-border); border-radius: 12px; box-shadow: 0 20px 40px -18px rgba(0, 0, 0, .3); }
-  .video-frame video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; }
-  .video-credit { color: var(--color-text-secondary); font-size: .63rem; margin-top: .7rem; }.video-credit a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
-  .workflow-section { border-top: 1px solid var(--color-border); }.workflow-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 5rem; align-items: center; }
-  .workflow-steps { display: grid; }.workflow-step { display: grid; grid-template-columns: 2.25rem 1fr; gap: 1rem; padding: 1.4rem 0; border-bottom: 1px solid var(--color-border); }.workflow-step:first-child { padding-top: 0; }.workflow-step:last-child { border: 0; }
-  .workflow-step__number { font-size: .72rem; font-family: var(--font-mono); color: var(--color-accent); padding-top: .15rem; }
-  .workflow-step h3 { font-size: 1.06rem; margin-bottom: .5rem; letter-spacing: -.02em; }.workflow-step p { font-size: .84rem; color: var(--color-text-secondary); line-height: 1.85; margin: 0; }
-  .output-card { margin: 0; border: 1px solid var(--color-border); overflow: hidden; background: white; border-radius: 12px; padding: 1rem; }
-  .output-card__bar { display: flex; justify-content: space-between; gap: .5rem; color: #606a7d; font-size: .64rem; padding: .25rem .2rem 1rem; }
-  .output-card :global(img) { display: block; width: 100%; height: auto; }
-  .analysis-section { border-top: 1px solid var(--color-border); }.feature-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
-  .feature-card { border: 1px solid var(--color-border); border-radius: 14px; overflow: hidden; background: var(--color-surface); transition: border-color .2s; }.feature-card:hover { border-color: var(--color-border-hover); }
-  .feature-card__media { aspect-ratio: 16 / 10; padding: 1.2rem; background: #f0f1f4; }.feature-card__media :global(img) { display: block; width: 100%; height: 100%; object-fit: contain; }
-  .feature-card__body { position: relative; padding: 1.6rem; }.pro-badge { display: inline-block; padding: .2rem .45rem; border-radius: 4px; font-size: .58rem; letter-spacing: .08em; color: var(--color-accent); background: var(--color-accent-muted); margin-bottom: .85rem; }
-  .feature-number { float: right; font-family: var(--font-mono); color: var(--color-text-secondary); font-size: .67rem; }
-  .feature-card h3 { font-size: 1.1rem; margin-bottom: .65rem; }.feature-card p { color: var(--color-text-secondary); font-size: .84rem; line-height: 1.85; margin: 0; }
-  .pricing-section { border-top: 1px solid var(--color-border); }.pricing-section .section-heading { text-align: center; margin-inline: auto; }.pricing-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; max-width: 920px; margin-inline: auto; }
-  .price-card { display: flex; flex-direction: column; padding: 2.25rem; border: 1px solid var(--color-border); border-radius: 14px; background: var(--color-surface); position: relative; }
-  .price-card--featured { border-color: var(--color-accent); box-shadow: 0 12px 35px -20px var(--color-accent-glow); }.recommended { color: var(--color-accent); font-size: .61rem; letter-spacing: .08em; position: absolute; top: .75rem; right: 1.2rem; }
-  .plan-label { font-size: 1.2rem; font-weight: 650; }.price-card__head p { font-size: .83rem; line-height: 1.75; color: var(--color-text-secondary); margin: .7rem 0 1.4rem; }
-  .price { display: flex; align-items: baseline; gap: .7rem; }.price strong { font-size: 3.1rem; line-height: 1.2; letter-spacing: -.06em; font-weight: 650; }.price span { color: var(--color-text-secondary); font-size: .76rem; }
-  .price-card ul { list-style: none; padding: 1.65rem 0; margin: 1rem 0 0; border-top: 1px solid var(--color-border); flex: 1; display: grid; gap: .9rem; }.price-card li { display: flex; gap: .6rem; font-size: .81rem; }.price-card li > span { color: var(--color-accent); }
-  .pricing-note { text-align: center; color: var(--color-text-secondary); font-size: .75rem; margin-top: 1.5rem; }
-  .security-section { border-top: 1px solid var(--color-border); }.security-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; }.security-card { display: flex; flex-direction: column; }
-  .security-card__number { font-family: var(--font-mono); font-size: .66rem; color: var(--color-accent); margin-bottom: 1rem; }.security-card h3 { font-size: .97rem; margin-bottom: .8rem; }.security-card p { color: var(--color-text-secondary); font-size: .8rem; line-height: 1.85; margin-bottom: 1rem; flex: 1; }
-  .security-card a, .text-button { font-size: .76rem; font-weight: 600; color: var(--color-accent); }.text-button { width: fit-content; padding: 0; background: none; border: none; cursor: pointer; font-family: inherit; text-align: left; }
-  .smartscreen-note { margin-top: 2.25rem; border: 1px solid var(--color-border); border-radius: 9px; background: var(--color-surface); }.smartscreen-note summary { display: flex; justify-content: space-between; gap: 1rem; padding: 1rem 1.2rem; cursor: pointer; list-style: none; font-size: .8rem; font-weight: 600; }.smartscreen-note summary::-webkit-details-marker { display: none; }.smartscreen-note[open] summary > span { transform: rotate(45deg); }
-  .smartscreen-note__body { display: grid; grid-template-columns: auto 1fr; gap: 1rem; padding: 0 1.2rem 1.2rem; color: var(--color-text-secondary); }.smartscreen-note__body p { font-size: .79rem; line-height: 1.9; margin: 0; }.smartscreen-note__icon { color: var(--color-accent); }
-  .checksum-row { display: flex; align-items: center; gap: 1rem; margin-top: .8rem; padding: .85rem 1.2rem; color: var(--color-text-secondary); font-size: .65rem; }.checksum-row code { word-break: break-all; font-size: .62rem; }.checksum-row button { margin-left: auto; border: 1px solid var(--color-border); background: var(--color-surface); color: var(--color-text-secondary); border-radius: 5px; padding: .4rem; cursor: pointer; display: flex; }
-  .formats-section { padding: 2rem 0 3rem; text-align: center; border-bottom: 1px solid var(--color-border); }.formats-section h2 { font-size: 1.2rem; margin-bottom: 1.4rem; line-height: 1.65; }.format-list { display: flex; flex-wrap: wrap; justify-content: center; gap: .55rem; }.format-list code { font-size: .71rem; border: 1px solid var(--color-border); border-radius: 6px; padding: .4rem .65rem; background: var(--color-surface); color: var(--color-text-secondary); }.format-note { font-size: .73rem; color: var(--color-text-secondary); margin: 1.2rem auto 0; max-width: 670px; line-height: 1.8; }
-  .faq-section { display: grid; grid-template-columns: .8fr 1.3fr; gap: 4rem; }.faq-section .section-heading h2 { font-size: 2rem; }.faq-list details { border-bottom: 1px solid var(--color-border); }.faq-list summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.25rem 0; font-size: .89rem; font-weight: 600; list-style: none; cursor: pointer; }.faq-list summary::-webkit-details-marker { display: none; }.faq-list summary > span { color: var(--color-accent); font-weight: 400; font-size: 1.2rem; }.faq-list details[open] summary > span { transform: rotate(45deg); }.faq-list p { color: var(--color-text-secondary); font-size: .84rem; line-height: 1.85; margin-bottom: 1.25rem; }
-  .final-cta { position: relative; padding: 4.5rem 2rem; text-align: center; border: 1px solid var(--color-border); border-radius: 16px; background: var(--color-surface); overflow: hidden; isolation: isolate; }.final-cta__glow { position: absolute; z-index: -1; inset: 0; background: radial-gradient(ellipse at 50% 100%, var(--color-accent-muted), transparent 70%); }.final-cta > p:not(.eyebrow) { color: var(--color-text-secondary); font-size: .9rem; max-width: 620px; margin: 0 auto 1.75rem; line-height: 1.8; }.resource-links { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; margin: 1.5rem 0; }.resource-links a { font-size: .73rem; color: var(--color-text-secondary); }.final-cta .final-cta__author { font-size: .67rem !important; margin-bottom: 0 !important; }
-  .copy-toast { position: fixed; bottom: 2rem; left: 50%; transform: translate(-50%, 8px); z-index: 100; padding: .75rem 1.2rem; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-surface); box-shadow: 0 10px 35px rgba(0, 0, 0, .15); color: var(--color-text); font-size: .8rem; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; }.copy-toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
-  @media (max-width: 980px) {
-    .trust-strip { grid-template-columns: 1fr; gap: 1.25rem; }.demo-section { gap: 2rem; grid-template-columns: 1fr 1.4fr; }.workflow-grid { gap: 2.5rem; }.security-grid { grid-template-columns: repeat(2, 1fr); gap: 2rem; }.faq-section { gap: 2rem; }
+  /* nav */
+  .sp-nav { position: sticky; top: 4rem; z-index: 35; border-bottom: 1px solid var(--line); background: rgba(5, 11, 22, .78); backdrop-filter: blur(18px) saturate(1.4); }
+  .sp-nav__inner { display: flex; align-items: center; gap: 1rem; min-height: 3.6rem; }
+  .sp-brand { display: flex; align-items: center; gap: .6rem; color: var(--text) !important; font-weight: 650; letter-spacing: -.02em; }
+  .sp-mark { display: flex; align-items: end; gap: 3px; height: 20px; }
+  .sp-mark i { width: 4px; border-radius: 2px; background: var(--signal); }
+  .sp-mark i:nth-child(1) { height: 7px; } .sp-mark i:nth-child(2) { height: 15px; } .sp-mark i:nth-child(3) { height: 10px; } .sp-mark i:nth-child(4) { height: 19px; background: var(--amber); }
+  .sp-nav__links { display: flex; gap: 1.6rem; margin-left: auto; }
+  .sp-nav__links a { color: var(--muted) !important; font-size: .82rem; }
+  .sp-nav__links a:hover { color: var(--text) !important; }
+  .sp-nav__cta { margin-left: 1rem; padding: .5rem .95rem; border-radius: 8px; background: var(--button); color: #fff !important; font-size: .8rem; font-weight: 600; white-space: nowrap; }
+  .sp-nav__cta:hover { background: var(--button-hover); }
+
+  /* hero */
+  .sp-hero { position: relative; overflow: hidden; isolation: isolate; padding: clamp(3rem, 6vw, 5.5rem) 0 0; }
+  .sp-hero::before { content: ''; position: absolute; inset: 0; z-index: -2; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 48px 48px; opacity: .35; mask-image: radial-gradient(ellipse 80% 70% at 60% 40%, #000 20%, transparent 75%); }
+  .sp-hero__glow { position: absolute; z-index: -1; width: 70rem; height: 70rem; left: calc(var(--gx, 65%) - 35rem); top: calc(var(--gy, 35%) - 35rem); background: radial-gradient(circle, rgba(52, 99, 236, .22), rgba(255, 181, 71, .05) 35%, transparent 62%); transition: left .9s var(--ease-out), top .9s var(--ease-out); pointer-events: none; }
+  .sp-hero__grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.25fr); gap: clamp(2rem, 4vw, 4rem); align-items: center; }
+  .sp-pill { display: inline-flex; align-items: center; gap: .55rem; padding: .35rem .8rem; border: 1px solid var(--line-2); border-radius: 999px; color: var(--muted) !important; font-size: .76rem; margin-bottom: 1.6rem; background: rgba(15, 28, 51, .6); }
+  .sp-pill:hover { color: var(--text) !important; border-color: var(--signal); }
+  .sp-pill__dot { width: 7px; height: 7px; border-radius: 50%; background: #34d399; box-shadow: 0 0 0 0 rgba(52, 211, 153, .6); animation: sp-ping 2.4s infinite; }
+  @keyframes sp-ping { 70% { box-shadow: 0 0 0 7px rgba(52, 211, 153, 0); } 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); } }
+  .sp-h1 { margin: 0 0 1.4rem; font-family: var(--font-display); font-size: clamp(2.6rem, 1.4rem + 4.2vw, 5rem); font-weight: 650; line-height: 1.04; letter-spacing: -.055em; }
+  .sp-h1__line { display: block; }
+  .sp-h1__seg { display: inline-block; }
+  .sp-h1__line:first-child { color: var(--muted); }
+  .sp-lead { max-width: 34rem; margin-bottom: 2rem; color: var(--muted); font-size: 1.05rem; line-height: 1.75; }
+  .sp-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .sp-actions--center { justify-content: center; }
+  .sp-btn { position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: .55rem; min-height: 3.2rem; padding: .85rem 1.4rem; border-radius: 10px; border: 1px solid transparent; font-size: .92rem; font-weight: 600; line-height: 1.3; transition: background .25s, border-color .25s, transform .25s var(--ease-out), box-shadow .25s; }
+  .sp-btn--primary { background: var(--button); color: #fff !important; box-shadow: 0 10px 30px -8px rgba(52, 99, 236, .7), inset 0 1px 0 rgba(255, 255, 255, .18); }
+  .sp-btn--primary::after { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, .28) 50%, transparent 65%); transform: translateX(-120%); transition: transform .7s var(--ease-out); }
+  .sp-btn--primary:hover { background: var(--button-hover); transform: translateY(-2px); box-shadow: 0 16px 40px -10px rgba(52, 99, 236, .85), inset 0 1px 0 rgba(255, 255, 255, .2); }
+  .sp-btn--primary:hover::after { transform: translateX(120%); }
+  .sp-btn--ghost { background: rgba(15, 28, 51, .6); border-color: var(--line-2); color: var(--text) !important; }
+  .sp-btn--ghost:hover { border-color: var(--signal); transform: translateY(-2px); }
+  .sp-btn--full { width: 100%; }
+  .sp-facts { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; margin: 1.4rem 0 0; padding: 0; list-style: none; color: var(--faint); font-size: .8rem; }
+  .sp-facts li { display: flex; align-items: center; gap: .4rem; }
+  .sp-facts li::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--amber); }
+
+  /* 示波器面板 */
+  .sp-scope { margin: 0; border: 1px solid var(--line-2); border-radius: 16px; background: linear-gradient(180deg, rgba(15, 28, 51, .9), rgba(8, 16, 30, .95)); box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .8), 0 0 0 1px rgba(111, 152, 255, .06), 0 0 80px -20px rgba(52, 99, 236, .35); overflow: hidden; transform: perspective(1600px) rotateY(-4deg) rotateX(2deg); transition: transform .8s var(--ease-out); }
+  .sp-scope:hover { transform: perspective(1600px) rotateY(0) rotateX(0); }
+  .sp-scope__bar { display: flex; align-items: center; gap: .8rem; padding: .6rem .9rem; border-bottom: 1px solid var(--line); font-size: .72rem; color: var(--faint); }
+  .sp-dots { display: flex; gap: 5px; } .sp-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--line-2); }
+  .sp-scope__title { font-family: var(--font-mono); }
+  .sp-scope__replay { margin-left: auto; padding: .25rem .6rem; border: 1px solid var(--line-2); border-radius: 6px; background: transparent; color: var(--muted); font: inherit; cursor: pointer; }
+  .sp-scope__replay:hover { color: var(--text); border-color: var(--signal); }
+  .sp-scope__plot { padding: .4rem .4rem 0; }
+  .sp-scope svg { display: block; width: 100%; height: auto; }
+  .sc-bg { fill: transparent; transition: fill .9s var(--ease-out); rx: 10; }
+  .sp-scope :global(.sc-grid line) { stroke: var(--line); stroke-width: 1; transition: stroke .9s; }
+  .sp-scope :global(.sc-axis text) { fill: var(--faint); font-family: var(--font-mono); font-size: 12px; transition: fill .9s; }
+  .sp-scope :global(.sc-axis line) { stroke: var(--line-2); transition: stroke .9s; }
+  .sc-line { fill: none; stroke: #8fb0ff; stroke-width: 1.6; stroke-linejoin: round; filter: drop-shadow(0 0 6px rgba(111, 152, 255, .65)); transition: stroke .9s, filter .9s; }
+  .sc-base { fill: none; stroke: var(--amber); stroke-width: 1.4; stroke-dasharray: 5 5; opacity: 0; transition: opacity .5s; }
+  .sc-resid { fill: none; stroke: #5fd3e6; stroke-width: 1; opacity: 0; transition: opacity .5s, stroke .9s; }
+  .sc-fits { opacity: 0; transition: opacity .5s; }
+  .sc-fits.on { opacity: 1; }
+  .sp-scope :global(.sc-zone) { fill: rgba(255, 181, 71, .06); stroke: var(--amber); stroke-dasharray: 4 4; stroke-width: 1; }
+  .sp-scope :global(.sc-inset) { transform-box: fill-box; transform-origin: 0% 100%; transform: scale(.85); transition: transform .6s cubic-bezier(.34, 1.56, .64, 1); }
+  .sc-fits.on :global(.sc-inset) { transform: none; }
+  .sp-scope :global(.sc-inset__bg) { fill: rgba(8, 16, 30, .94); stroke: var(--line-2); }
+  .sp-scope :global(.sc-inset__label) { fill: var(--muted); font-family: var(--font-mono); font-size: 12px; }
+  .sp-scope :global(.sc-inset__sum) { fill: none; stroke: #fff; stroke-width: 1.4; }
+  .sp-scope :global(.sc-inset__axis) { stroke: var(--line-2); }
+  .sp-scope :global(.sc-peaks circle) { fill: var(--amber); opacity: 0; transform-box: fill-box; transform-origin: center; transform: translateY(-14px) scale(.4); transition: opacity .35s, transform .5s cubic-bezier(.34, 1.56, .64, 1); }
+  .sp-scope :global(.sc-peaks circle.on) { opacity: 1; transform: none; }
+  .sp-scope :global(.sc-hkl text) { fill: var(--amber); font-family: var(--font-mono); font-size: 12px; opacity: 0; transition: opacity .4s, fill .9s; }
+  .sp-scope :global(.sc-hkl text.on) { opacity: 1; }
+  .sc-stamp { opacity: 0; transform: translateY(-6px); transition: opacity .5s .3s, transform .5s .3s; }
+  .sc-stamp rect { fill: #0f1b2d; }
+  .sc-stamp text { fill: #fff; font-family: var(--font-mono); font-size: 12px; }
+  /* 匯出：翻成白底期刊圖 */
+  .sp-scope.is-paper .sc-bg { fill: #ffffff; }
+  .sp-scope.is-paper :global(.sc-grid line) { stroke: transparent; }
+  .sp-scope.is-paper :global(.sc-axis text) { fill: #1f2937; }
+  .sp-scope.is-paper :global(.sc-axis line) { stroke: #111827; }
+  .sp-scope.is-paper .sc-line { stroke: #10213f; filter: none; }
+  .sp-scope.is-paper .sc-resid { opacity: 0; }
+  .sp-scope.is-paper .sc-fits { opacity: 0; }
+  .sp-scope.is-paper :global(.sc-peaks circle) { opacity: 0; }
+  .sp-scope.is-paper :global(.sc-hkl text) { fill: #10213f; }
+  .sp-scope.is-paper .sc-stamp { opacity: 1; transform: none; }
+  .sp-stages { display: flex; gap: .3rem; margin: 0; padding: .7rem .9rem; list-style: none; overflow-x: auto; scrollbar-width: none; border-top: 1px solid var(--line); }
+  .sp-stages li { flex: 1 0 auto; position: relative; padding: .35rem .55rem; border-radius: 6px; color: var(--faint); font-size: .72rem; white-space: nowrap; transition: color .3s, background .3s; }
+  .sp-stages li.is-done { color: var(--muted); }
+  .sp-stages li.is-active { color: #fff; background: rgba(52, 99, 236, .35); }
+  .sp-stages li.is-active::after { content: ''; position: absolute; left: .55rem; right: .55rem; bottom: .15rem; height: 2px; border-radius: 2px; background: var(--amber); transform-origin: left; animation: sp-bar var(--stage-ms, 1000ms) linear forwards; }
+  @keyframes sp-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .sp-scope__note { padding: 0 .9rem .8rem; color: var(--faint); font-size: .7rem; }
+
+  .sp-marquee { margin-top: clamp(3rem, 6vw, 4.5rem); border-block: 1px solid var(--line); overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+  .sp-marquee__track { display: flex; width: max-content; animation: sp-marquee 38s linear infinite; }
+  .sp-marquee:hover .sp-marquee__track { animation-play-state: paused; }
+  .sp-marquee ul { display: flex; margin: 0; padding: 0; list-style: none; }
+  .sp-marquee li { padding: 1rem 1.6rem; color: var(--faint); font-family: var(--font-mono); font-size: .85rem; white-space: nowrap; }
+  .sp-marquee li:nth-child(-n+5) { color: var(--text); font-family: var(--font-body); font-weight: 600; }
+  @keyframes sp-marquee { to { transform: translateX(-50%); } }
+
+  /* trust */
+  .sp-trust { display: grid; grid-template-columns: 1fr 2.2fr; gap: 2rem; align-items: center; padding: 2.6rem 0; }
+  .sp-trust__title { margin: 0; font-size: 1.05rem; font-weight: 600; color: var(--text); }
+  .sp-trust__list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; margin: 0; padding: 0; list-style: none; }
+  .sp-trust__list li { padding-left: .9rem; border-left: 2px solid var(--line-2); }
+  .sp-trust__list strong { display: block; font-size: .84rem; color: var(--text); }
+  .sp-trust__list span { font-size: .76rem; color: var(--faint); }
+
+  .sp-h2 { margin-bottom: 1rem; font-family: var(--font-display); font-size: clamp(2rem, 1.2rem + 2.4vw, 3.4rem); font-weight: 650; line-height: 1.1; letter-spacing: -.045em; text-wrap: balance; }
+  .sp-sub { max-width: 38rem; color: var(--muted); font-size: 1rem; line-height: 1.75; }
+  .sp-center { text-align: center; }
+
+  /* film */
+  .sp-film { padding: clamp(4rem, 8vw, 7rem) 0; background: radial-gradient(ellipse 60% 50% at 50% 60%, rgba(52, 99, 236, .18), transparent 70%); border-top: 1px solid var(--line); }
+  .sp-film__head { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 4rem; align-items: end; margin-bottom: 2.5rem; }
+  .sp-film__head p { margin: 0; color: var(--muted); line-height: 1.75; font-size: .95rem; }
+  .sp-film__frame { border-radius: 18px; padding: 6px; background: linear-gradient(140deg, rgba(111, 152, 255, .5), rgba(255, 181, 71, .25) 45%, rgba(27, 42, 69, .6) 70%); box-shadow: 0 50px 120px -40px rgba(52, 99, 236, .55); }
+  .sp-film__frame video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 13px; background: #000; }
+  .sp-film__credit { margin-top: 1rem; color: var(--faint); font-size: .72rem; }
+  .sp-film__credit a { color: var(--muted) !important; text-decoration: underline; text-underline-offset: 3px; }
+
+  /* flow */
+  .sp-flow { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 4rem; padding: clamp(4rem, 8vw, 7rem) 0; }
+  .sp-flow__steps { margin: 3rem 0 0; padding: 0; list-style: none; }
+  .sp-flow__step { display: grid; grid-template-columns: 3rem 1fr; gap: 1rem; min-height: 46vh; padding-top: 1.2rem; border-top: 1px solid var(--line); opacity: .35; transition: opacity .5s; }
+  .sp-flow__step:last-child { min-height: 30vh; }
+  .sp-flow__step.is-active { opacity: 1; }
+  .sp-flow__num { font-family: var(--font-mono); color: var(--amber); font-size: .85rem; padding-top: .2rem; }
+  .sp-flow__step h3 { margin-bottom: .6rem; font-size: 1.35rem; letter-spacing: -.02em; }
+  .sp-flow__step p { color: var(--muted); line-height: 1.8; font-size: .95rem; max-width: 30rem; }
+  .sp-flow__stage { position: relative; }
+  .sp-flow__screen { position: sticky; top: 30vh; display: grid; border-radius: 14px; overflow: hidden; border: 1px solid var(--line-2); background: #fff; box-shadow: 0 40px 100px -30px rgba(0, 0, 0, .9), 0 0 60px -20px rgba(52, 99, 236, .4); }
+  .sp-flow__screen :global(img) { grid-area: 1 / 1; width: 100%; height: auto; align-self: center; opacity: 0; transform: scale(1.03); transition: opacity .7s var(--ease-out), transform 1.2s var(--ease-out); }
+  .sp-flow__screen :global(img.is-on) { opacity: 1; transform: none; }
+  .sp-flow__mobile { display: none; }
+
+  /* pro bento */
+  .sp-pro { padding: clamp(4rem, 8vw, 7rem) 0; border-top: 1px solid var(--line); background: linear-gradient(180deg, var(--ink), #07101f 60%, var(--ink)); }
+  .sp-pro__head { margin-bottom: 3rem; }
+  .sp-bento { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: auto; gap: 1rem; }
+  .sp-tile { position: relative; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); overflow: hidden; isolation: isolate; }
+  .sp-tile::before { content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; border-radius: inherit; background: radial-gradient(420px circle at var(--mx, -500px) var(--my, -500px), rgba(111, 152, 255, .16), transparent 45%); }
+  .sp-tile::after { content: ''; position: absolute; inset: -1px; z-index: 3; pointer-events: none; border-radius: inherit; padding: 1px; background: radial-gradient(300px circle at var(--mx, -500px) var(--my, -500px), rgba(255, 181, 71, .7), transparent 55%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+  .sp-tile--0 { grid-column: span 2; grid-row: span 2; }
+  .sp-tile--3 { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+  .sp-tile--3 .sp-tile__body { align-self: center; padding: 2rem 2.4rem; }
+  .sp-tile--3 h3 { font-size: 1.35rem; }
+  .sp-tile__media { padding: 1rem; background: #eef1f6; flex: 1; display: grid; place-items: center; }
+  .sp-tile__media :global(img) { display: block; width: 100%; height: auto; transition: transform .8s var(--ease-out); }
+  .sp-tile:hover .sp-tile__media :global(img) { transform: scale(1.025); }
+  .sp-tile__body { padding: 1.3rem 1.4rem 1.5rem; }
+  .sp-tile--0 .sp-tile__body { padding: 1.6rem 1.8rem 1.9rem; }
+  .sp-tag { display: inline-block; margin-bottom: .7rem; padding: .15rem .5rem; border-radius: 5px; background: rgba(255, 181, 71, .14); color: var(--amber); font-size: .7rem; font-weight: 700; }
+  .sp-tile h3 { margin-bottom: .5rem; font-size: 1.1rem; }
+  .sp-tile--0 h3 { font-size: 1.5rem; letter-spacing: -.02em; }
+  .sp-tile p { margin: 0; color: var(--muted); font-size: .86rem; line-height: 1.75; }
+
+  /* pricing */
+  .sp-pricing { padding: clamp(4rem, 8vw, 7rem) 0; }
+  .sp-plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; max-width: 940px; margin: 3rem auto 0; }
+  .sp-plan { position: relative; display: flex; flex-direction: column; padding: 2.3rem; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); }
+  .sp-plan--pro { border-color: transparent; background: linear-gradient(var(--panel-2), var(--panel-2)) padding-box; box-shadow: 0 30px 80px -30px rgba(52, 99, 236, .6); }
+  .sp-plan__ring { position: absolute; inset: -1px; border-radius: inherit; padding: 1.5px; background: conic-gradient(from var(--sp-angle, 0deg), var(--signal), var(--amber), #5fd3e6, var(--signal)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: sp-spin 6s linear infinite; pointer-events: none; }
+  @property --sp-angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+  @keyframes sp-spin { to { --sp-angle: 360deg; } }
+  .sp-plan__top { display: flex; align-items: center; gap: .8rem; }
+  .sp-plan__name { margin: 0; font-size: 1.35rem; }
+  .sp-sale { padding: .2rem .6rem; border-radius: 999px; background: #dc2626; color: #fff; font-size: .72rem; font-weight: 700; }
+  .sp-plan__body { margin: .7rem 0 1.3rem; color: var(--muted); font-size: .9rem; line-height: 1.7; }
+  .sp-price { display: flex; align-items: baseline; gap: .6rem; margin-bottom: 1.4rem; }
+  .sp-price strong { font-size: 3.4rem; line-height: 1; letter-spacing: -.06em; font-weight: 650; }
+  .sp-price s { color: var(--faint); font-size: 1.2rem; }
+  .sp-price span { color: var(--muted); font-size: .85rem; }
+  .sp-plan ul { flex: 1; display: grid; gap: .8rem; align-content: start; margin: 0 0 2rem; padding: 1.4rem 0 0; border-top: 1px solid var(--line); list-style: none; }
+  .sp-plan li { position: relative; padding-left: 1.5rem; font-size: .9rem; color: var(--text); line-height: 1.5; }
+  .sp-plan li::before { content: ''; position: absolute; left: 0; top: .35rem; width: .7rem; height: .4rem; border-left: 2px solid var(--signal); border-bottom: 2px solid var(--signal); transform: rotate(-45deg); }
+  .sp-plan--pro li::before { border-color: var(--amber); }
+  .sp-plans__note { max-width: 46rem; margin: 1.6rem auto 0; text-align: center; color: var(--faint); font-size: .82rem; line-height: 1.7; }
+
+  /* trust details */
+  .sp-safe { padding: clamp(4rem, 8vw, 6rem) 0; border-top: 1px solid var(--line); }
+  .sp-safe__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; margin-top: 2.5rem; }
+  .sp-safe__card { display: flex; flex-direction: column; padding-top: 1.1rem; border-top: 2px solid var(--line-2); }
+  .sp-safe__card h3 { margin-bottom: .6rem; font-size: 1rem; }
+  .sp-safe__card p { flex: 1; margin-bottom: .9rem; color: var(--muted); font-size: .85rem; line-height: 1.75; }
+  .sp-safe__card a, .sp-textbtn { width: fit-content; padding: 0; border: 0; background: none; color: var(--signal); font: inherit; font-size: .84rem; font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+  .sp-details { margin-top: 2.5rem; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+  .sp-details summary { padding: 1rem 1.2rem; cursor: pointer; font-weight: 600; font-size: .9rem; }
+  .sp-details p { margin: 0; padding: 0 1.2rem 1.2rem; color: var(--muted); font-size: .86rem; line-height: 1.8; }
+  .sp-sha { display: flex; align-items: center; gap: 1rem; margin-top: .8rem; padding: .8rem 1.2rem; border: 1px solid var(--line); border-radius: 12px; color: var(--faint); font-size: .75rem; }
+  .sp-sha code { overflow-wrap: anywhere; color: var(--muted); font-family: var(--font-mono); font-size: .74rem; }
+  .sp-sha button { margin-left: auto; display: flex; padding: .45rem; border: 1px solid var(--line-2); border-radius: 6px; background: transparent; color: var(--muted); cursor: pointer; }
+  .sp-sha button:hover { color: var(--text); border-color: var(--signal); }
+  .sp-formats-note { margin: 1.5rem 0 0; color: var(--faint); font-size: .84rem; line-height: 1.75; }
+  .sp-formats-note strong { color: var(--text); font-weight: 600; }
+
+  /* faq */
+  .sp-faq { display: grid; grid-template-columns: .8fr 1.3fr; gap: 4rem; padding: clamp(3rem, 6vw, 5rem) 0; border-top: 1px solid var(--line); }
+  .sp-faq .sp-h2 { font-size: clamp(1.8rem, 1.2rem + 1.6vw, 2.5rem); }
+  .sp-faq__list details { border-bottom: 1px solid var(--line); }
+  .sp-faq__list summary { display: flex; justify-content: space-between; gap: 1rem; padding: 1.2rem 0; cursor: pointer; list-style: none; font-weight: 600; font-size: .98rem; }
+  .sp-faq__list summary::-webkit-details-marker { display: none; }
+  .sp-faq__list summary::after { content: '+'; color: var(--amber); font-weight: 400; font-size: 1.3rem; line-height: 1; transition: transform .3s var(--ease-out); }
+  .sp-faq__list details[open] summary::after { transform: rotate(45deg); }
+  .sp-faq__list p { margin: 0 0 1.2rem; color: var(--muted); line-height: 1.8; font-size: .92rem; }
+  .sp-news { padding-bottom: 2rem; }
+
+  /* final */
+  .sp-final { position: relative; overflow: hidden; padding: clamp(5rem, 10vw, 9rem) 0 clamp(3rem, 6vw, 5rem); text-align: center; border-top: 1px solid var(--line); background: radial-gradient(ellipse 70% 60% at 50% 100%, rgba(52, 99, 236, .3), transparent 70%); }
+  .sp-final__trace { position: absolute; left: 0; right: 0; top: 18%; width: 100%; height: 160px; opacity: .55; }
+  .sp-final__trace path { fill: none; stroke: var(--amber); stroke-width: 1.5; stroke-dasharray: var(--len, 4000); stroke-dashoffset: var(--len, 4000); transition: stroke-dashoffset 2.8s var(--ease-out); }
+  .sp-final.is-in .sp-final__trace path { stroke-dashoffset: 0; }
+  .sp-final__inner { position: relative; }
+  .sp-final__title { margin: 0 auto 1.2rem; max-width: 14ch; font-family: var(--font-display); font-size: clamp(2.6rem, 1.2rem + 5vw, 6rem); font-weight: 650; line-height: 1; letter-spacing: -.06em; }
+  .sp-final__inner > p { max-width: 34rem; margin: 0 auto 2rem; color: var(--muted); line-height: 1.75; }
+  .sp-final__links { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem 1.6rem; margin: 2rem 0 .8rem !important; font-size: .82rem; }
+  .sp-final__links a { color: var(--muted) !important; }
+  .sp-final__links a:hover { color: var(--text) !important; }
+  .sp-final__author { color: var(--faint); font-size: .75rem; margin: 0 !important; }
+
+  .copy-toast { position: fixed; bottom: 2rem; left: 50%; z-index: 100; padding: .75rem 1.2rem; border: 1px solid #2a3c5e; border-radius: 8px; background: #0f1c33; color: #e9eef7; font-size: .85rem; opacity: 0; transform: translate(-50%, 8px); pointer-events: none; transition: opacity .2s, transform .2s; }
+  .copy-toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (max-width: 1000px) {
+    .sp-hero__grid { grid-template-columns: 1fr; }
+    .sp-scope { transform: none; }
+    .sp-trust { grid-template-columns: 1fr; }
+    .sp-film__head { grid-template-columns: 1fr; }
+    .sp-flow { grid-template-columns: 1fr; gap: 2rem; }
+    .sp-flow__stage { display: none; }
+    .sp-flow__step { min-height: 0; opacity: 1; padding-bottom: 1.5rem; }
+    .sp-flow__mobile { display: block; margin: 0; }
+    .sp-flow__mobile :global(img) { width: 100%; height: auto; border-radius: 12px; background: #fff; }
+    .sp-flow__mobile figcaption { margin-top: .6rem; color: var(--faint); font-size: .78rem; }
+    .sp-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sp-tile--0 { grid-row: auto; }
+    .sp-safe__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sp-faq { grid-template-columns: 1fr; gap: 1.5rem; }
   }
-  @media (max-width: 760px) {
-    .product-nav__links { display: none; }.hero { padding-top: 3rem; }.hero h1 { font-size: clamp(2.2rem, 6vw, 3.5rem); }.hero-body { font-size: .91rem; max-width: 560px; }.hero-visual { margin-top: 2.5rem; }.trust-strip__grid { grid-template-columns: repeat(2, 1fr); gap: 1.2rem; }.demo-section, .workflow-grid, .faq-section { grid-template-columns: 1fr; }.demo-section { gap: 1.8rem; }.section-heading { margin-bottom: 2rem; }.feature-grid { gap: 1rem; }.feature-card__body { padding: 1.1rem; }.feature-card__media { padding: .65rem; }.price-card { padding: 1.6rem; }.pricing-grid { gap: 1rem; }.workflow-grid { gap: 2rem; }.faq-section { gap: .25rem; }.final-cta { padding: 3rem 1.2rem; }
+  @media (max-width: 720px) {
+    .sp-nav__links { display: none; }
+    .sp-nav__cta { margin-left: auto; }
+    .sp-trust__list { grid-template-columns: repeat(2, 1fr); }
+    .sp-bento, .sp-plans, .sp-safe__grid { grid-template-columns: 1fr; }
+    .sp-tile--0, .sp-tile--3 { grid-column: auto; grid-row: auto; }
+    .sp-tile--3 { display: flex; }
+    .sp-tile--3 .sp-tile__body { padding: 1.3rem 1.4rem 1.5rem; }
+    .sp-actions .sp-btn { width: 100%; }
+    .sp-plan { padding: 1.6rem; }
+    .sp-sha { align-items: start; }
+    .sp-final__title { font-size: 2.6rem; }
   }
-  @media (max-width: 540px) {
-    .hero { padding-top: 2rem; }.release-pill { margin-bottom: 1.35rem; }.hero .eyebrow { font-size: .6rem; letter-spacing: .08em; }.hero h1 { font-size: 2.25rem; line-height: 1.26; letter-spacing: -.065em; }.spectrum-types { gap: .4rem; font-size: .61rem; }.hero-actions { flex-direction: column; }.hero-actions .button { width: 100%; }.hero-body { line-height: 1.85; }.hero-fine { font-size: .65rem; }.hero-visual { padding-bottom: 0; margin-top: 2rem; }.app-frame { border-radius: 8px; }.app-frame__bar { padding: .5rem; font-size: .53rem; }.visual-chip { display: none; }.trust-strip { margin-top: 2rem; }.trust-item strong { font-size: .74rem; }.trust-item small { font-size: .67rem; }.section { padding-block: 3rem; }.feature-grid, .pricing-grid { grid-template-columns: 1fr; }.feature-card__body { padding: 1.5rem; }.feature-card__media { padding: 1rem; }.section-heading h2, .demo-copy h2, .final-cta h2 { font-size: 1.8rem; line-height: 1.45; }.security-grid { gap: 1.8rem 1rem; }.security-card h3 { font-size: .86rem; }.security-card p { font-size: .76rem; }.checksum-row { align-items: start; gap: .5rem; padding: .85rem 0; }.checksum-row > span { flex-shrink: 0; }.film-label { font-size: .54rem; }.resource-links { gap: .7rem 1.2rem; }.faq-section .section-heading h2 { font-size: 1.8rem; }
+  @media (prefers-reduced-motion: reduce) {
+    .sp-marquee__track, .sp-plan__ring, .sp-pill__dot { animation: none; }
+    .sp-scope, .sp-scope:hover { transform: none; transition: none; }
+    .sp-btn, .sp-btn--primary::after, .sp-hero__glow, .sp-flow__screen :global(img), .sp-tile__media :global(img) { transition: none; }
+    .sp-final__trace path { transition: none; stroke-dashoffset: 0; }
   }
-  @media (prefers-reduced-motion: reduce) { .button, .feature-card, .copy-toast { transition: none; }.button:hover { transform: none; } }
 </style>
 
 <script>
-  const buttons = document.querySelectorAll<HTMLButtonElement>('.copy-checksum');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ── SHA-256 複製 ── */
   const toast = document.querySelector<HTMLElement>('.copy-toast');
   let toastTimer = 0;
-
-  buttons.forEach((button) => {
+  document.querySelectorAll<HTMLButtonElement>('.copy-checksum').forEach((button) => {
     button.addEventListener('click', async () => {
       const checksum = button.dataset.checksum;
       if (!checksum) return;
@@ -674,15 +851,252 @@ const productSchema = {
           toastTimer = window.setTimeout(() => toast.classList.remove('is-visible'), 1800);
         }
       } catch {
+        const code = document.querySelector('.sp-sha code');
         const selection = window.getSelection();
-        const code = document.querySelector('.checksum-row code');
-        if (selection && code) {
-          const range = document.createRange();
-          range.selectNodeContents(code);
-          selection.removeAllRanges();
-          selection.addRange(range);
-        }
+        if (code && selection) { const r = document.createRange(); r.selectNodeContents(code); selection.removeAllRanges(); selection.addRange(r); }
       }
     });
   });
+
+  /* ── Hero 光暈跟著游標慢慢移動 ── */
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  if (hero && !reduceMotion) {
+    hero.addEventListener('pointermove', (e) => {
+      const r = hero.getBoundingClientRect();
+      hero.style.setProperty('--gx', `${((e.clientX - r.left) / r.width) * 100}%`);
+      hero.style.setProperty('--gy', `${((e.clientY - r.top) / r.height) * 100}%`);
+    });
+  }
+
+  /* ── Pro 功能格：游標聚光 ── */
+  document.querySelectorAll<HTMLElement>('.sp-tile').forEach((tile) => {
+    tile.addEventListener('pointermove', (e) => {
+      const r = tile.getBoundingClientRect();
+      tile.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      tile.style.setProperty('--my', `${e.clientY - r.top}px`);
+    });
+    tile.addEventListener('pointerleave', () => { tile.style.setProperty('--mx', '-500px'); tile.style.setProperty('--my', '-500px'); });
+  });
+
+  /* ── 流程：捲到哪一步，右側就換成那一步的畫面 ── */
+  const flow = document.querySelector<HTMLElement>('[data-flow]');
+  if (flow) {
+    const steps = [...flow.querySelectorAll<HTMLElement>('[data-step]')];
+    const shots = [...flow.querySelectorAll<HTMLElement>('[data-shot]')];
+    const activate = (i: number) => {
+      steps.forEach((s, k) => s.classList.toggle('is-active', k === i));
+      shots.forEach((s, k) => s.classList.toggle('is-on', k === i));
+    };
+    activate(0);
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => { if (en.isIntersecting) activate(Number((en.target as HTMLElement).dataset.step)); });
+    }, { rootMargin: '-40% 0px -50% 0px' });
+    steps.forEach((s) => io.observe(s));
+  }
+
+  /* ── 結尾的光譜線 ── */
+  const final = document.querySelector<HTMLElement>('[data-final]');
+  const finalPath = document.querySelector<SVGPathElement>('[data-final-trace]');
+  if (final && finalPath) {
+    const pts: string[] = [];
+    const peaks = [[180, 55], [330, 120], [370, 70], [410, 95], [640, 40], [800, 60], [930, 45], [1060, 50]];
+    for (let x = 0; x <= 1200; x += 3) {
+      let y = 0;
+      for (const [c, h] of peaks) y += h * Math.exp(-((x - c) ** 2) / (2 * 7 ** 2));
+      y += 4 * Math.sin(x * 0.07) * Math.sin(x * 0.013);
+      pts.push(`${x === 0 ? 'M' : 'L'}${x},${(150 - y).toFixed(1)}`);
+    }
+    finalPath.setAttribute('d', pts.join(''));
+    final.style.setProperty('--len', String(Math.ceil(finalPath.getTotalLength())));
+    new IntersectionObserver((entries, obs) => {
+      if (entries.some((e) => e.isIntersecting)) { final.classList.add('is-in'); obs.disconnect(); }
+    }, { threshold: 0.25 }).observe(final);
+  }
+
+  /* ── 示波器：模擬 AlN 圖譜從原始數據變成期刊圖 ── */
+  const scope = document.querySelector<HTMLElement>('[data-scope]');
+  if (scope) {
+    const NS = 'http://www.w3.org/2000/svg';
+    const q = <T extends Element>(s: string) => scope.querySelector<T>(s)!;
+    const line = q<SVGPathElement>('[data-line]');
+    const base = q<SVGPathElement>('[data-base]');
+    const resid = q<SVGPathElement>('[data-resid]');
+    const fitsG = q<SVGGElement>('[data-fits]');
+    const peaksG = q<SVGGElement>('[data-peaks]');
+    const hklG = q<SVGGElement>('[data-hkl]');
+    const stageItems = [...scope.querySelectorAll<HTMLElement>('[data-stage]')];
+
+    // 繪圖區與座標
+    const X0 = 58, X1 = 780, Y0 = 392, Y1 = 30, T0 = 28, T1 = 76, N = 520, YMAX = 135;
+    const xs = Array.from({ length: N }, (_, i) => T0 + ((T1 - T0) * i) / (N - 1));
+    const px = (t: number) => X0 + ((t - T0) / (T1 - T0)) * (X1 - X0);
+    const py = (v: number) => Y0 - (v / YMAX) * (Y0 - Y1);
+
+    // AlN（纖鋅礦）Cu Kα 的主要反射，強度為示意
+    const PEAKS: [number, number, string][] = [
+      [33.22, 100, '(100)'], [36.04, 62, '(002)'], [37.92, 78, '(101)'], [49.82, 24, '(102)'],
+      [59.35, 34, '(110)'], [66.05, 28, '(103)'], [69.73, 6, '(200)'], [71.44, 22, '(112)'], [72.65, 11, '(201)'],
+    ];
+    const W = 0.22;
+    const prof = (t: number, c: number, h: number) => {
+      const g = Math.exp(-((t - c) ** 2) / (2 * (W / 2.355) ** 2));
+      const l = 1 / (1 + ((t - c) / (W / 2)) ** 2);
+      return h * (0.6 * g + 0.4 * l);
+    };
+    // 固定亂數種子，每次畫出一樣的雜訊
+    let seed = 7;
+    const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    const gauss = () => Math.sqrt(-2 * Math.log(rnd() + 1e-9)) * Math.cos(2 * Math.PI * rnd());
+    const signal = xs.map((t) => PEAKS.reduce((s, [c, h]) => s + prof(t, c, h), 0));
+    const baseline = xs.map((t) => 9 + 26 * Math.exp(-(t - T0) / 7) + 6 * Math.exp(-((t - 44) ** 2) / 60));
+    const noise = xs.map(() => gauss() * 3.1);
+    const smoothNoise = noise.map((_, i) => { let s = 0, n = 0; for (let k = -4; k <= 4; k++) { const v = noise[i + k]; if (v !== undefined) { s += v; n++; } } return (s / n) * 0.45; });
+    const raw = xs.map((_, i) => signal[i] + baseline[i] + noise[i]);
+    const smooth = xs.map((_, i) => signal[i] + baseline[i] + smoothNoise[i]);
+    const flat = xs.map((_, i) => signal[i] + smoothNoise[i] * 0.35 + 2);
+    const toD = (ys: number[]) => ys.map((v, i) => `${i ? 'L' : 'M'}${px(xs[i]).toFixed(1)},${py(Math.max(v, -2)).toFixed(1)}`).join('');
+    const mix = (a: number[], b: number[], k: number) => a.map((v, i) => v + (b[i] - v) * k);
+    const ease = (k: number) => 1 - Math.pow(1 - k, 3);
+
+    // 格線與座標軸
+    const gridG = q<SVGGElement>('[data-grid]');
+    const axisG = q<SVGGElement>('[data-axis]');
+    const mk = (tag: string, attrs: Record<string, string | number>, parent: Element, text?: string) => {
+      const el = document.createElementNS(NS, tag);
+      for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
+      if (text) el.textContent = text;
+      parent.append(el);
+      return el;
+    };
+    for (let t = 30; t <= 75; t += 5) {
+      mk('line', { x1: px(t), x2: px(t), y1: Y1, y2: Y0 }, gridG);
+      mk('line', { x1: px(t), x2: px(t), y1: Y0, y2: Y0 + 6 }, axisG);
+      mk('text', { x: px(t), y: Y0 + 22, 'text-anchor': 'middle' }, axisG, String(t));
+    }
+    for (let v = 0; v <= 120; v += 30) mk('line', { x1: X0, x2: X1, y1: py(v), y2: py(v) }, gridG);
+    mk('line', { x1: X0, x2: X1, y1: Y0, y2: Y0 }, axisG);
+    mk('line', { x1: X0, x2: X0, y1: Y1, y2: Y0 }, axisG);
+    mk('text', { x: (X0 + X1) / 2, y: 436, 'text-anchor': 'middle' }, axisG, '2θ (degree)');
+    mk('text', { x: 20, y: (Y0 + Y1) / 2, 'text-anchor': 'middle', transform: `rotate(-90 20 ${(Y0 + Y1) / 2})` }, axisG, 'Intensity (a.u.)');
+
+    // 擬合：在右上角放大 32–39° 的三重峰，顯示三個分量與總和
+    const fitColors = ['#6f98ff', '#5fd3e6', '#b49cff'];
+    const A0 = 32.2, A1 = 39.2, IX0 = 452, IX1 = 768, IY0 = 206, IY1 = 46;
+    const ix = (t: number) => IX0 + ((t - A0) / (A1 - A0)) * (IX1 - IX0);
+    const iy = (v: number) => IY0 - (v / 112) * (IY0 - IY1);
+    mk('rect', { x: px(A0), y: py(110), width: px(A1) - px(A0), height: Y0 - py(110), class: 'sc-zone' }, fitsG);
+    const inset = mk('g', { class: 'sc-inset' }, fitsG);
+    mk('rect', { x: IX0 - 14, y: IY1 - 26, width: IX1 - IX0 + 28, height: IY0 - IY1 + 46, rx: 10, class: 'sc-inset__bg' }, inset);
+    mk('text', { x: IX0 - 2, y: IY1 - 8, class: 'sc-inset__label' }, inset, 'Fit · 3 components');
+    const ts = Array.from({ length: 260 }, (_, i) => A0 + ((A1 - A0) * i) / 259);
+    PEAKS.slice(0, 3).forEach(([c, h], k) => {
+      const d = `M${ix(A0).toFixed(1)},${iy(0)}` + ts.map((t) => `L${ix(t).toFixed(1)},${iy(prof(t, c, h)).toFixed(1)}`).join('') + `L${ix(A1).toFixed(1)},${iy(0)}Z`;
+      mk('path', { d, fill: fitColors[k], 'fill-opacity': 0.35, stroke: fitColors[k], 'stroke-width': 1.4 }, inset);
+    });
+    mk('path', { d: ts.map((t, i) => `${i ? 'L' : 'M'}${ix(t).toFixed(1)},${iy(PEAKS.slice(0, 3).reduce((sum, [c, h]) => sum + prof(t, c, h), 0)).toFixed(1)}`).join(''), class: 'sc-inset__sum' }, inset);
+    mk('line', { x1: IX0, x2: IX1, y1: iy(0), y2: iy(0), class: 'sc-inset__axis' }, inset);
+    resid.setAttribute('d', xs.map((t, i) => `${i ? 'L' : 'M'}${px(t).toFixed(1)},${(Y0 - 14 + smoothNoise[i] * 1.6).toFixed(1)}`).join(''));
+    const marks = PEAKS.map(([c, h]) => mk('circle', { cx: px(c), cy: py(h + 2) - 7, r: 4 }, peaksG));
+    const labels = PEAKS.map(([c, h, hkl]) => {
+      const x = px(c) + 4, y = py(h + 2) - 16;
+      return mk('text', { x, y, transform: `rotate(-90 ${x} ${y})` }, hklG, hkl);
+    });
+
+    // 時間軸：只在畫面內才前進
+    let visible = true, runId = 0;
+    const wait = (ms: number, id: number) => new Promise<void>((res, rej) => {
+      let left = ms, last = performance.now();
+      const tick = (now: number) => {
+        if (id !== runId) return rej(new Error('stop'));
+        if (visible && !document.hidden) left -= now - last;
+        last = now;
+        left <= 0 ? res() : requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+    const tween = (ms: number, id: number, fn: (k: number) => void) => new Promise<void>((res, rej) => {
+      let t = 0, last = performance.now();
+      const tick = (now: number) => {
+        if (id !== runId) return rej(new Error('stop'));
+        if (visible && !document.hidden) t += now - last;
+        last = now;
+        const k = Math.min(t / ms, 1);
+        fn(ease(k));
+        k < 1 ? requestAnimationFrame(tick) : res();
+      };
+      requestAnimationFrame(tick);
+    });
+    const setStage = (i: number, ms = 1000) => {
+      stageItems.forEach((li, k) => { li.classList.toggle('is-active', k === i); li.classList.toggle('is-done', k < i); });
+      scope.style.setProperty('--stage-ms', `${ms}ms`);
+    };
+    const reset = () => {
+      scope.classList.remove('is-paper');
+      base.style.opacity = '0'; resid.style.opacity = '0';
+      fitsG.classList.remove('on');
+      marks.forEach((m) => m.classList.remove('on'));
+      labels.forEach((l) => l.classList.remove('on'));
+      line.setAttribute('d', toD(raw));
+      line.style.strokeDasharray = ''; line.style.strokeDashoffset = '';
+    };
+    const finalState = () => {
+      reset();
+      line.setAttribute('d', toD(flat));
+      labels.forEach((l) => l.classList.add('on'));
+      scope.classList.add('is-paper');
+      setStage(stageItems.length - 1);
+      stageItems.forEach((li) => { li.classList.remove('is-active'); li.classList.add('is-done'); });
+    };
+
+    async function play() {
+      const id = ++runId;
+      try {
+        reset();
+        // 1 載入：描出原始數據
+        setStage(0, 1500);
+        const len = line.getTotalLength();
+        line.style.strokeDasharray = `${len}`;
+        await tween(1500, id, (k) => { line.style.strokeDashoffset = `${len * (1 - k)}`; });
+        line.style.strokeDasharray = ''; line.style.strokeDashoffset = '';
+        await wait(250, id);
+        // 2 平滑
+        setStage(1, 800);
+        await tween(800, id, (k) => line.setAttribute('d', toD(mix(raw, smooth, k))));
+        await wait(200, id);
+        // 3 扣基線
+        setStage(2, 1300);
+        base.setAttribute('d', toD(baseline));
+        base.style.opacity = '1';
+        await wait(450, id);
+        await tween(850, id, (k) => { line.setAttribute('d', toD(mix(smooth, flat, k))); base.setAttribute('d', toD(baseline.map((v) => v * (1 - k) + 2 * k))); });
+        base.style.opacity = '0';
+        // 4 尋峰
+        setStage(3, 900);
+        for (const m of marks) { m.classList.add('on'); await wait(80, id); }
+        await wait(250, id);
+        // 5 分峰擬合
+        setStage(4, 1000);
+        fitsG.classList.add('on');
+        resid.style.opacity = '.8';
+        await wait(1600, id);
+        // 6 標定 hkl
+        setStage(5, 1000);
+        for (const l of labels) { l.classList.add('on'); await wait(90, id); }
+        await wait(350, id);
+        // 7 匯出：翻成白底期刊圖
+        setStage(6, 1200);
+        resid.style.opacity = '0';
+        fitsG.classList.remove('on');
+        scope.classList.add('is-paper');
+        await wait(1200, id);
+        stageItems.forEach((li) => { li.classList.remove('is-active'); li.classList.add('is-done'); });
+        await wait(3800, id);
+        play();
+      } catch { /* 被重新播放或停止 */ }
+    }
+
+    new IntersectionObserver((entries) => { visible = entries.some((e) => e.isIntersecting); }, { threshold: 0.15 }).observe(scope);
+    q<HTMLButtonElement>('[data-replay]').addEventListener('click', () => (reduceMotion ? finalState() : play()));
+    if (reduceMotion) finalState(); else play();
+  }
 </script>
