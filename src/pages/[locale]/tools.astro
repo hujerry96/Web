@@ -81,6 +81,25 @@ const heading = locale === 'zh' ? '免費材料分析軟體與線上工具' : 'F
           </div>
         </div>
       </a>
+      <a class="tool-card group" href={withBase(`/${locale}/tools/d-spacing-calculator`)}>
+        <div class="tool-card__header">
+          <span class="text-[0.7rem] font-medium tracking-[0.1em] uppercase text-[var(--color-accent)]">Bragg's Law</span>
+        </div>
+        <div class="tool-card__body">
+          <h2 class="text-[1.25rem] font-display font-semibold m-0 mb-2">
+            {locale === 'zh' ? 'd 值計算器（布拉格定律）' : 'd-Spacing Calculator (Bragg’s Law)'}
+          </h2>
+          <p class="text-[var(--color-text-secondary)] m-0 mb-4 leading-relaxed">
+            {locale === 'zh'
+              ? '2θ 與 d 值互相換算，一次貼上多個峰；可選 Cu、Co、Mo 等靶材波長，並由 hkl 算出立方晶格常數。'
+              : 'Convert between 2θ and d-spacing for many peaks at once, with Cu, Co, Mo and other anode wavelengths, plus the cubic lattice parameter from hkl.'}
+          </p>
+          <div class="flex items-center justify-between border-t border-[var(--color-border-subtle)] pt-4">
+            <span class="text-[0.78rem] text-[var(--color-text-tertiary)]">Web</span>
+            <span class="text-[var(--color-accent)] text-[0.85rem] font-medium group-hover:underline">{locale === 'zh' ? '開啟計算器 →' : 'Open calculator →'}</span>
+          </div>
+        </div>
+      </a>
     </div>
 
     <NewsletterSignup locale={locale} source="tools" />

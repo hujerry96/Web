@@ -6,6 +6,7 @@ import { useTranslations } from '../../../i18n/ui';
 import { SITE, withBase, type Locale } from '../../../consts';
 import { withSlash } from '../../../lib/seo';
 import NewsletterSignup from '../../../components/NewsletterSignup.astro';
+import SpectraCta from '../../../components/SpectraCta.astro';
 
 export function getStaticPaths() {
   return (['zh', 'en'] as Locale[]).map((locale) => ({ params: { locale } }));
@@ -17,8 +18,8 @@ const path = `/${locale}/tools/crystallite-size-calculator`;
 const toolsPath = `/${locale}/tools`;
 const appPath = `/${locale}/spectra-studio`;
 const description = zh
-  ? '免費多峰 XRD 晶粒尺寸工作台。從 Excel 貼上峰位與 FWHM，選擇儀器展寬修正，比較 Scherrer 表觀尺寸並匯出完整計算紀錄。'
-  : 'Free multi-peak XRD crystallite size workbench. Paste peaks from Excel, select instrumental broadening corrections, compare Scherrer apparent sizes and export calculation records.';
+  ? '免費謝樂公式（Scherrer）計算器：貼上多個峰的 2θ 與 FWHM，扣除儀器展寬，算出 XRD 晶粒尺寸，附公式說明、K 值選擇與完整計算範例，可匯出計算紀錄。'
+  : 'Free Scherrer equation calculator for XRD crystallite size. Paste 2θ and FWHM for many peaks, correct instrumental broadening, and export the record. Includes the formula, K values and a worked example.';
 const faqItems = [
   { question: t('calc.faqQ1'), answer: t('calc.faqA1') },
   { question: t('calc.faqQ2'), answer: t('calc.faqA2') },
@@ -33,12 +34,39 @@ const structuredData = [
   <section class="calc-page">
     <Breadcrumb locale={locale} items={[{ name: t('nav.tools'), url: toolsPath }, { name: t('calc.title'), url: path }]} />
     <header class="calc-hero">
-      <div><p class="kicker">{zh ? 'XRD 分析工具' : 'XRD ANALYSIS TOOL'}</p><h1>{t('calc.title')}</h1><p class="subtitle">{zh ? '貼上峰資料、比較表觀晶粒尺寸，帶走完整計算紀錄。' : 'Paste your peaks. Compare apparent crystallite sizes. Keep the calculation record.'}</p></div>
+      <div><p class="kicker">{zh ? 'XRD 分析工具' : 'XRD ANALYSIS TOOL'}</p><h1>{zh ? 'XRD 晶粒尺寸計算器（Scherrer 謝樂公式）' : 'Scherrer Equation Calculator for XRD Crystallite Size'}</h1><p class="subtitle">{zh ? '貼上峰資料、比較表觀晶粒尺寸，帶走完整計算紀錄。' : 'Paste your peaks. Compare apparent crystallite sizes. Keep the calculation record.'}</p></div>
       <p class="formula"><code>D = Kλ / (β cosθ)</code><span>{zh ? '免費 · 本機計算 · 不需上傳' : 'Free · Local calculation · No upload'}</span></p>
     </header>
     <CrystalliteWorkbench locale={locale} />
+    <SpectraCta locale={locale} source="crystallite-calculator" focus="size" />
+    <section class="explain" aria-labelledby="scherrer-heading">
+      <h2 id="scherrer-heading">{zh ? '謝樂公式（Scherrer equation）怎麼算' : 'The Scherrer equation, step by step'}</h2>
+      <p class="eq"><code>D = Kλ / (β cos θ)</code></p>
+      <dl>
+        <div><dt>D</dt><dd>{zh ? '晶粒（相干繞射域）尺寸，單位與 λ 相同。' : 'Crystallite (coherent domain) size, in the same unit as λ.'}</dd></div>
+        <div><dt>K</dt><dd>{zh ? '形狀因子。用 FWHM 時常取 0.89–0.94，最常見是 0.9；報告中要寫明用了哪個值。' : 'Shape factor. With FWHM, values of 0.89–0.94 are typical and 0.9 is the most common; state the value you used.'}</dd></div>
+        <div><dt>λ</dt><dd>{zh ? 'X 光波長。Cu Kα 為 0.15406 nm（Kα1）。' : 'X-ray wavelength. Cu Kα1 is 0.15406 nm.'}</dd></div>
+        <div><dt>β</dt><dd>{zh ? '扣除儀器展寬後的峰寬（FWHM），必須換成弳度。' : 'Peak width (FWHM) after removing instrumental broadening, converted to radians.'}</dd></div>
+        <div><dt>θ</dt><dd>{zh ? '布拉格角，也就是 2θ 峰位的一半。' : 'Bragg angle: half of the 2θ peak position.'}</dd></div>
+      </dl>
+      <h3>{zh ? '計算範例' : 'Worked example'}</h3>
+      <p>{zh ? 'Cu Kα（λ = 0.15406 nm）、峰位 2θ = 38.2°、量得 FWHM = 0.30°、K = 0.9：' : 'Cu Kα (λ = 0.15406 nm), peak at 2θ = 38.2°, measured FWHM = 0.30°, K = 0.9:'}</p>
+      <ol>
+        <li>θ = 19.1°, cos θ = 0.9449</li>
+        <li>β = 0.30° × π / 180 = 0.005236 rad</li>
+        <li>D = 0.9 × 0.15406 / (0.005236 × 0.9449) ≈ <strong>28.0 nm</strong></li>
+      </ol>
+      <p>{zh ? '若標準樣品量得儀器峰寬 0.08°，且峰形接近 Gaussian，先扣除：β = √(0.30² − 0.08²) = 0.289°，晶粒尺寸變成約 29.1 nm。Lorentzian 峰形則直接相減。' : 'If a standard gives an instrumental width of 0.08° and the peaks are close to Gaussian, remove it first: β = √(0.30² − 0.08²) = 0.289°, and the size becomes about 29.1 nm. For Lorentzian peaks, subtract the widths directly.'}</p>
+      <h3>{zh ? '使用前要知道的限制' : 'Limits to keep in mind'}</h3>
+      <ul>
+        <li>{zh ? 'Scherrer 把所有峰寬都當成尺寸造成的；有微應變時，算出的尺寸會偏小，應以多峰 Williamson-Hall 分析區分。' : 'Scherrer treats all broadening as size broadening. Microstrain makes the size look smaller; use a multi-peak Williamson-Hall analysis to separate the two.'}</li>
+        <li>{zh ? '晶粒大於約 100–200 nm 時，峰寬接近儀器極限，結果不可靠。' : 'Above roughly 100–200 nm the peak width approaches the instrumental limit and the result is unreliable.'}</li>
+        <li>{zh ? '晶粒尺寸不等於 SEM／TEM 看到的顆粒大小，一顆顆粒可能包含多個晶粒。' : 'Crystallite size is not the particle size seen in SEM or TEM; one particle can contain several crystallites.'}</li>
+      </ul>
+      <p><a href={withBase(zh ? '/zh/guides/xrd-scherrer-williamson-hall' : '/en/guides/how-to-calculate-crystallite-size-from-xrd')}>{zh ? '閱讀 Scherrer 與 Williamson-Hall 完整教學 →' : 'Read the full Scherrer equation guide →'}</a></p>
+    </section>
     <div class="support">
-      <section aria-labelledby="workflow-heading"><h2 id="workflow-heading">{zh ? '從峰擬合到尺寸估算' : 'From fitted peaks to size estimates'}</h2><ol><li>{zh ? '先處理背景與重疊峰，再取得峰位 2θ 和 FWHM。FWHM 是 2θ 軸上的完整半高寬，不是半寬。' : 'Fit the background and resolve overlapping peaks first. Use the peak position 2θ and full width at half maximum on the 2θ axis, not the half width.'}</li><li>{zh ? '設定量測使用的波長與 K。若有標準樣品的儀器峰寬，再選擇適當的修正模型。' : 'Set the measured wavelength and K. If you have instrument widths from a standard, choose a correction consistent with the line shape.'}</li><li>{zh ? '檢查各峰結果與計算明細。匯出時會保留輸入、設定、逐峰狀態與限制說明。' : 'Inspect individual results and calculation details. Exports retain inputs, settings, per-peak status and limitations.'}</li></ol><a href={withBase('/en/guides/how-to-calculate-crystallite-size-from-xrd')}>{zh ? '閱讀 FWHM 與 Scherrer 計算教學（英文） →' : 'Read the worked FWHM and Scherrer guide →'}</a></section>
+      <section aria-labelledby="workflow-heading"><h2 id="workflow-heading">{zh ? '從峰擬合到尺寸估算' : 'From fitted peaks to size estimates'}</h2><ol><li>{zh ? '先處理背景與重疊峰，再取得峰位 2θ 和 FWHM。FWHM 是 2θ 軸上的完整半高寬，不是半寬。' : 'Fit the background and resolve overlapping peaks first. Use the peak position 2θ and full width at half maximum on the 2θ axis, not the half width.'}</li><li>{zh ? '設定量測使用的波長與 K。若有標準樣品的儀器峰寬，再選擇適當的修正模型。' : 'Set the measured wavelength and K. If you have instrument widths from a standard, choose a correction consistent with the line shape.'}</li><li>{zh ? '檢查各峰結果與計算明細。匯出時會保留輸入、設定、逐峰狀態與限制說明。' : 'Inspect individual results and calculation details. Exports retain inputs, settings, per-peak status and limitations.'}</li></ol><a href={withBase('/' + locale + '/tools/d-spacing-calculator')}>{zh ? '換算 d 值與 2θ：布拉格定律計算器 →' : 'Convert 2θ and d-spacing: Bragg’s law calculator →'}</a></section>
       <section aria-labelledby="fitting-heading"><h2 id="fitting-heading">{zh ? '需要分析原始光譜？' : 'Working with raw diffraction patterns?'}</h2><p>{zh ? '這裡使用已量得的峰位與峰寬，不自動找峰或移除微應變。原始光譜的找峰、擬合與進階分析，請使用 Spectra Studio。' : 'This workbench uses measured peak positions and widths. It does not detect peaks or remove microstrain. For raw-pattern peak detection, fitting and advanced analysis, explore Spectra Studio.'}</p><a href={withBase(appPath)}>{t('calc.ctaLink')}</a><p class="reference">{zh ? '方法與限制參考：' : 'Method and limitations: '}<a href="https://journals.iucr.org/j/issues/2004/06/00/ks0213/">IUCr size–strain analysis</a> · <a href="https://pubs.rsc.org/en/content/articlehtml/2011/nr/c0nr00561d">Scherrer interpretation pitfalls</a></p></section>
     </div>
     <NewsletterSignup locale={locale} source="tools" />
@@ -55,6 +83,7 @@ const structuredData = [
   h2 { font-family: var(--font-body); font-size: 1.1rem; margin: 0 0 1rem; }
   .support { display: grid; grid-template-columns: 1.5fr 1fr; gap: 3rem; border-top: 1px solid var(--color-border); padding-top: 2rem; margin-top: 2rem; font-size: .9rem; }
   .support p, .support li, .faq p { color: var(--color-text-secondary); line-height: 1.8; } ol { padding-left: 1.2rem; margin: 0 0 1rem; } li { padding-left: .3rem; margin-bottom: .65rem; } .reference { font-size: .76rem; margin-top: 1.5rem; }
+  .explain { max-width: 75ch; margin: 2.5rem 0 0; font-size: .92rem; } .explain h3 { font-family: var(--font-body); font-size: 1rem; margin: 1.8rem 0 .6rem; } .explain p, .explain li, .explain dd { color: var(--color-text-secondary); line-height: 1.8; } .eq code { font-family: var(--font-mono); font-size: 1.1rem; } .explain dl { display: grid; gap: .4rem; margin: 1rem 0; } .explain dl div { display: grid; grid-template-columns: 2.5rem 1fr; } .explain dt { font-family: var(--font-mono); font-weight: 600; } .explain dd { margin: 0; } .explain ul { padding-left: 1.2rem; }
   .faq { margin-top: 2.5rem; max-width: 75ch; } .faq details { border-top: 1px solid var(--color-border); padding: .9rem 0; } summary { cursor: pointer; font-size: .9rem; } summary:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; } .faq p { font-size: .9rem; }
   @media (max-width: 760px) { .calc-hero { flex-direction: column; align-items: start; gap: 1rem; } .formula { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; } .formula span { margin: 0; } .support { grid-template-columns: 1fr; gap: 2rem; } }
 </style>

@@ -11,6 +11,7 @@ import sizeImage from '../../assets/spectra-studio/feature-size.png';
 import xrdOutput from '../../assets/spectra-studio/figure-aln.png';
 import { withSlash } from '../../lib/seo';
 import NewsletterSignup from '../../components/NewsletterSignup.astro';
+import { SPECTRA, buyUrl, downloadPagePath } from '../../lib/spectra';
 
 export function getStaticPaths() {
   return (['zh', 'en'] as Locale[]).map((locale) => ({ params: { locale } }));
@@ -22,14 +23,16 @@ const path = `/${locale}/spectra-studio`;
 const promoVideo = '/videos/spectra-studio-film-v223.mp4';
 const promoPoster = '/videos/spectra-studio-film-v223-poster.jpg';
 
-const DOWNLOAD_URL = 'https://github.com/hujerry96/Web/releases/download/v2.2.3/SpectraStudio-Setup-v2.2.3.exe';
-const PORTABLE_URL = 'https://github.com/hujerry96/Web/releases/download/v2.2.3/SpectraStudio-v2.2.3-portable.exe';
-const RELEASE_URL = 'https://github.com/hujerry96/Web/releases/tag/v2.2.3';
-const RELEASES_URL = 'https://github.com/hujerry96/Web/releases';
-const BUY_URL = 'https://buy.polar.sh/polar_cl_DBZ8Ma2IljbS2HEgypycUbTTQQq3sVq3OGMvf4EKvmO';
+const DOWNLOAD_URL = SPECTRA.setupUrl;
+const PORTABLE_URL = SPECTRA.portableUrl;
+const RELEASE_URL = SPECTRA.releaseUrl;
+const RELEASES_URL = SPECTRA.releasesUrl;
+const BUY_URL = buyUrl('product-page');
 const GITHUB_URL = 'https://github.com/hujerry96';
-const ISSUES_URL = 'https://github.com/hujerry96/Web/issues';
-const SETUP_SHA = 'e9d78a215b1be57f9ef993499de63a7dd8500d57df021f0f9ce41f4a39a8af1c';
+const ISSUES_URL = SPECTRA.issuesUrl;
+const SETUP_SHA = SPECTRA.setupSha;
+const DOWNLOAD_PAGE = withBase(downloadPagePath(locale));
+const PORTABLE_PAGE = withBase(downloadPagePath(locale, 'portable'));
 const guidePath = isZh ? '/zh/guides/spectra-studio-guide' : '/en/guides/spectra-studio-guide-en';
 
 const content = {
@@ -109,7 +112,7 @@ const content = {
     proBody: '投稿與深度分析工作流程一次解鎖。',
     proFeatures: ['Gaussian / Lorentzian 分峰擬合', 'Scherrer、Williamson-Hall 與結晶度', 'Tauc 能隙與相位比對', 'Miller 指數與 PDF / SVG / EPS / TIFF', '裝置數依結帳方案、30 天退款保證'],
     proCta: '購買 Pro 金鑰',
-    noSubscription: '沒有訂閱、沒有功能加購、同一個安裝檔直接解鎖。',
+    noSubscription: '沒有訂閱、沒有功能加購、同一個安裝檔直接解鎖。$59 約新台幣 1,900 元，由 Polar 以信用卡安全結帳，30 天內不滿意可退款。',
     formatsTitle: 'XRD、FTIR、Raman、UV-Vis 與 DSC/TGA，一套工具處理。',
     formats: ['.xrdml', '.brml', '.uxd', '.xy', '.txt', '.csv', '.dat', '.asc', '.xlsx'],
     faqKicker: '常見問題',
@@ -209,7 +212,7 @@ const content = {
     proBody: 'Unlock submission and deep-analysis workflows in one license.',
     proFeatures: ['Gaussian / Lorentzian peak fitting', 'Scherrer, Williamson-Hall, and crystallinity', 'Tauc bandgap and phase matching', 'Miller indices plus PDF / SVG / EPS / TIFF', 'Device allowance per checkout plan; 30-day refund guarantee'],
     proCta: 'Buy a Pro key',
-    noSubscription: 'No subscription, no add-ons, and no second installer.',
+    noSubscription: 'No subscription and no add-ons: the same installer unlocks Pro. Secure card checkout through Polar, with a 30-day refund guarantee.',
     formatsTitle: 'XRD, FTIR, Raman, UV-Vis, and DSC/TGA in one application.',
     formats: ['.xrdml', '.brml', '.uxd', '.xy', '.txt', '.csv', '.dat', '.asc', '.xlsx'],
     faqKicker: 'FAQ',
@@ -288,7 +291,7 @@ const productSchema = {
         <a href="#trust">{c.navTrust}</a>
         <a href="#pricing">{c.navPricing}</a>
       </div>
-      <a class="product-nav__cta" href={DOWNLOAD_URL}>{c.navDownload}</a>
+      <a class="product-nav__cta" href={DOWNLOAD_PAGE}>{c.navDownload}</a>
     </nav>
 
     <section class="hero" id="top">
@@ -303,7 +306,7 @@ const productSchema = {
         <div class="spectrum-types" aria-label={isZh ? '支援數據類型' : 'Supported data types'}>XRD <span>·</span> FTIR <span>·</span> Raman <span>·</span> UV-Vis <span>·</span> DSC / TGA</div>
         <p class="hero-body">{c.heroBody}</p>
         <div class="hero-actions">
-          <a class="button button--primary" href={DOWNLOAD_URL}>
+          <a class="button button--primary" href={DOWNLOAD_PAGE}>
             <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M10 2v10m0 0l4-4m-4 4L6 8M3 15v2h14v-2"/></svg>
             {c.download}
           </a>
@@ -442,7 +445,7 @@ const productSchema = {
           <ul>
             {c.freeFeatures.map((feature) => <li><span>✓</span>{feature}</li>)}
           </ul>
-          <a class="button button--secondary button--full" href={DOWNLOAD_URL}>{c.freeCta}</a>
+          <a class="button button--secondary button--full" href={DOWNLOAD_PAGE}>{c.freeCta}</a>
         </article>
         <article class="price-card price-card--featured reveal reveal-delay-2">
           <div class="recommended">{isZh ? '最完整分析流程' : 'FULL ANALYSIS WORKFLOW'}</div>
@@ -527,8 +530,8 @@ const productSchema = {
       <h2>{c.finalTitle}</h2>
       <p>{c.finalBody}</p>
       <div class="hero-actions">
-        <a class="button button--primary" href={DOWNLOAD_URL}>{c.finalDownload}</a>
-        <a class="button button--secondary" href={PORTABLE_URL}>{c.portable}</a>
+        <a class="button button--primary" href={DOWNLOAD_PAGE}>{c.finalDownload}</a>
+        <a class="button button--secondary" href={PORTABLE_PAGE}>{c.portable}</a>
       </div>
       <div class="resource-links">
         <a href={withBase(guidePath)}>{c.fullGuide}</a>

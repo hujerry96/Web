@@ -1,0 +1,91 @@
+---
+// 工具頁與下載頁共用的 Spectra Studio 導購卡。
+// focus 決定標題與截圖：size（晶粒尺寸）、fit（分峰擬合）、bragg（d 值與相位標定）。
+// mode="pro" 用在已經下載的人（下載感謝頁），主按鈕改成購買 Pro。
+import { Image } from 'astro:assets';
+import { withBase, type Locale } from '../consts';
+import { buyUrl, downloadPagePath } from '../lib/spectra';
+import sizeImage from '../assets/spectra-studio/feature-size.png';
+import fitImage from '../assets/spectra-studio/feature-fit.png';
+import millerImage from '../assets/spectra-studio/feature-miller.png';
+
+interface Props {
+  locale: Locale;
+  source: string;
+  focus?: 'size' | 'fit' | 'bragg';
+  mode?: 'download' | 'pro';
+}
+const { locale, source, focus = 'fit', mode = 'download' } = Astro.props;
+const zh = locale === 'zh';
+
+const copy = {
+  size: {
+    kicker: zh ? '從原始光譜開始？' : 'STARTING FROM A RAW PATTERN?',
+    title: zh ? '讓 Spectra Studio 幫你找峰、擬合、算晶粒尺寸' : 'Let Spectra Studio find, fit and size your peaks',
+    body: zh
+      ? '這個計算器需要你先量好 FWHM。Spectra Studio 直接讀 .xrdml、.uxd、.xy 等儀器檔，自動尋峰與分峰擬合，再逐峰算出 Scherrer 與 Williamson-Hall 結果，圖也能直接輸出投稿用。'
+      : 'This calculator needs FWHM values you have already measured. Spectra Studio opens .xrdml, .uxd, .xy and other instrument files, detects and fits the peaks, then reports Scherrer and Williamson-Hall sizes per peak, with a journal-ready figure.',
+    image: sizeImage,
+    alt: zh ? 'Spectra Studio 的晶粒尺寸分析：逐峰列出 Scherrer 結果' : 'Spectra Studio crystallite size analysis listing Scherrer results per peak',
+  },
+  fit: {
+    kicker: zh ? 'PRO 分析' : 'PRO ANALYSIS',
+    title: zh ? '分峰擬合、晶粒尺寸、Tauc 能隙，一次解鎖' : 'Peak fitting, crystallite size and Tauc band gap in one key',
+    body: zh
+      ? '免費版已能載入、清理、尋峰與輸出期刊圖。Pro 加上 Gaussian／Lorentzian 分峰擬合、Scherrer 與 Williamson-Hall、Tauc 能隙、相位比對與 Miller 指數，並可輸出 PDF、SVG、EPS、TIFF。'
+      : 'Free already loads, cleans, finds peaks and exports journal figures. Pro adds Gaussian / Lorentzian peak fitting, Scherrer and Williamson-Hall, Tauc band gap, phase matching and Miller indices, plus PDF, SVG, EPS and TIFF export.',
+    image: fitImage,
+    alt: zh ? 'Spectra Studio 的分峰擬合結果與殘差' : 'Spectra Studio peak fitting with residuals',
+  },
+  bragg: {
+    kicker: zh ? '要標定整張圖？' : 'INDEXING A WHOLE PATTERN?',
+    title: zh ? '讓 Spectra Studio 把 hkl 直接標在圖上' : 'Let Spectra Studio put the hkl labels on the figure',
+    body: zh
+      ? '這個計算器一次換算一個峰。Spectra Studio 讀入儀器檔後自動尋峰，建議最吻合的材料、套用消光規則、辨識 Kα2 伴峰，並把 Miller 指數標在可投稿的圖上。'
+      : 'This calculator converts one peak at a time. Spectra Studio opens your instrument file, finds the peaks, suggests the best-matching phase, applies extinction rules, flags Kα2 companions and labels Miller indices on a journal-ready figure.',
+    image: millerImage,
+    alt: zh ? 'Spectra Studio 在 XRD 圖上標示 Miller 指數' : 'Spectra Studio labelling Miller indices on an XRD pattern',
+  },
+}[focus];
+
+const points = zh
+  ? ['免費版永久 $0、無浮水印', '資料只在你的電腦處理', 'Pro 一次買斷 $59（約新台幣 1,900 元），30 天內可退款']
+  : ['Free edition is $0 forever, no watermark', 'Your data stays on your computer', 'Pro is a one-time $59 with a 30-day refund guarantee'];
+---
+<aside class="spectra-cta" aria-labelledby={`spectra-cta-${source}`}>
+  <div class="spectra-cta__media">
+    <Image src={copy.image} alt={copy.alt} width={720} quality={85} />
+  </div>
+  <div class="spectra-cta__body">
+    <p class="spectra-cta__kicker">{copy.kicker}</p>
+    <h2 id={`spectra-cta-${source}`}>{copy.title}</h2>
+    <p>{copy.body}</p>
+    <ul>{points.map((p) => <li>{p}</li>)}</ul>
+    <div class="spectra-cta__actions">
+      {mode === 'pro' ? (
+        <>
+          <a class="btn btn--primary" href={buyUrl(source)}>{zh ? '購買 Pro 金鑰 $59' : 'Buy a Pro key, $59'}</a>
+          <a class="btn btn--ghost" href={withBase(`/${locale}/spectra-studio`) + '#analysis'}>{zh ? '看 Pro 功能' : 'See Pro features'}</a>
+        </>
+      ) : (
+        <>
+          <a class="btn btn--primary" href={withBase(downloadPagePath(locale))}>{zh ? '免費下載 Windows 版' : 'Download free for Windows'}</a>
+          <a class="btn btn--ghost" href={withBase(`/${locale}/spectra-studio`)}>{zh ? '了解 Spectra Studio' : 'Explore Spectra Studio'}</a>
+        </>
+      )}
+    </div>
+  </div>
+</aside>
+<style>
+  .spectra-cta { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 2rem; align-items: center; margin: 2.5rem 0; padding: 1.5rem; border: 1px solid var(--color-border); border-radius: 14px; background: var(--color-surface); }
+  .spectra-cta__media { border-radius: 10px; background: #f0f1f4; padding: .8rem; }
+  .spectra-cta__media :global(img) { display: block; width: 100%; height: auto; }
+  .spectra-cta__kicker { margin: 0 0 .5rem; color: var(--color-accent); font-family: var(--font-mono); font-size: .72rem; font-weight: 600; letter-spacing: .06em; }
+  .spectra-cta h2 { margin: 0 0 .75rem; font-family: var(--font-body); font-size: clamp(1.15rem, 1rem + .6vw, 1.45rem); line-height: 1.35; text-wrap: balance; }
+  .spectra-cta p { margin: 0 0 1rem; color: var(--color-text-secondary); font-size: .9rem; line-height: 1.8; max-width: 62ch; }
+  .spectra-cta ul { margin: 0 0 1.3rem; padding: 0; list-style: none; display: grid; gap: .4rem; }
+  .spectra-cta li { position: relative; padding-left: 1.4rem; font-size: .85rem; color: var(--color-text); }
+  .spectra-cta li::before { content: '✓'; position: absolute; left: 0; color: var(--color-accent); font-weight: 700; }
+  .spectra-cta__actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+  @media (max-width: 760px) { .spectra-cta { grid-template-columns: 1fr; gap: 1.25rem; padding: 1.1rem; } .spectra-cta__actions .btn { width: 100%; } }
+</style>

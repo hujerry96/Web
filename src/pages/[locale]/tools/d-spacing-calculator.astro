@@ -1,0 +1,241 @@
+---
+// 布拉格定律 d 值計算器：2θ ↔ d 互換，可一次貼多個峰，附 hkl 時算立方晶格常數。
+// 全部在瀏覽器計算，不上傳資料。
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import NewsletterSignup from '../../../components/NewsletterSignup.astro';
+import SpectraCta from '../../../components/SpectraCta.astro';
+import { useTranslations } from '../../../i18n/ui';
+import { SITE, withBase, type Locale } from '../../../consts';
+import { withSlash } from '../../../lib/seo';
+
+export function getStaticPaths() {
+  return (['zh', 'en'] as Locale[]).map((locale) => ({ params: { locale } }));
+}
+const { locale } = Astro.params as { locale: Locale };
+const t = useTranslations(locale);
+const zh = locale === 'zh';
+const path = `/${locale}/tools/d-spacing-calculator`;
+const toolsPath = `/${locale}/tools`;
+const name = zh ? 'd 值計算器（布拉格定律）' : 'd-Spacing Calculator (Bragg’s Law)';
+const title = zh
+  ? 'd 值計算器：布拉格定律 2θ 與 d-spacing 換算（免費 XRD 工具）| Hu Lab'
+  : 'd-Spacing Calculator: Bragg’s Law 2θ to d (Free XRD Tool) | Hu Lab';
+const description = zh
+  ? '免費 XRD d 值計算器：用布拉格定律把 2θ 換成 d-spacing（或反過來），一次貼上多個峰，可選 Cu、Co、Mo、Cr、Fe、Ag 靶材波長，輸入 hkl 時自動算出立方晶格常數。'
+  : 'Free XRD d-spacing calculator using Bragg’s law. Convert 2θ to d-spacing (or back) for many peaks at once, choose Cu, Co, Mo, Cr, Fe or Ag wavelengths, and get the cubic lattice parameter from hkl.';
+
+const wavelengths = [
+  { id: 'cu1', label: 'Cu Kα1', value: 1.54056 },
+  { id: 'cu', label: zh ? 'Cu Kα（加權平均）' : 'Cu Kα (weighted mean)', value: 1.54184 },
+  { id: 'co1', label: 'Co Kα1', value: 1.78897 },
+  { id: 'mo1', label: 'Mo Kα1', value: 0.7093 },
+  { id: 'cr1', label: 'Cr Kα1', value: 2.2897 },
+  { id: 'fe1', label: 'Fe Kα1', value: 1.93604 },
+  { id: 'ag1', label: 'Ag Kα1', value: 0.55941 },
+];
+
+const faqItems = zh
+  ? [
+      { question: '布拉格定律的公式是什麼？', answer: 'nλ = 2d sin θ。λ 是 X 光波長，d 是晶面間距，θ 是布拉格角（2θ 峰位的一半），n 是繞射級數，一般取 1。' },
+      { question: '要輸入 2θ 還是 θ？', answer: '輸入 XRD 圖上讀到的 2θ。計算器會自動除以 2 得到 θ。把 2θ 當成 θ 代入是最常見的錯誤，算出的 d 會差很多。' },
+      { question: 'Cu Kα 要用 1.5406 還是 1.5418 Å？', answer: '若峰位是 Kα1 的位置（已扣除 Kα2，或高角度可分辨 Kα1/Kα2），用 1.54056 Å；若儀器軟體用 Kα 加權平均波長，用 1.54184 Å。兩者在 d 值上的差異約 0.08%。' },
+      { question: '怎麼從 d 值算晶格常數？', answer: '立方晶系 a = d × √(h² + k² + l²)。在每一列峰位後面加上 hkl（例如「38.2 111」），計算器會列出對應的 a。非立方晶系需要多個峰一起求解。' },
+    ]
+  : [
+      { question: 'What is Bragg’s law?', answer: 'nλ = 2d sin θ, where λ is the X-ray wavelength, d is the interplanar spacing, θ is the Bragg angle (half of the 2θ peak position) and n is the diffraction order, usually 1.' },
+      { question: 'Do I enter 2θ or θ?', answer: 'Enter the 2θ value you read from the XRD pattern. The calculator halves it to get θ. Using 2θ as θ is the most common mistake and gives a very different d.' },
+      { question: 'Should I use 1.5406 or 1.5418 Å for Cu Kα?', answer: 'Use 1.54056 Å when the peak position belongs to Kα1 (Kα2 stripped or resolved at high angle). Use the weighted mean of 1.54184 Å when your software reports positions for the Kα doublet. The difference in d is about 0.08%.' },
+      { question: 'How do I get the lattice parameter from d-spacing?', answer: 'For a cubic crystal, a = d × √(h² + k² + l²). Add the hkl after each peak (for example "38.2 111") and the calculator lists a for each line. Non-cubic systems need several peaks solved together.' },
+    ];
+
+const structuredData = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name, url: `${SITE.url}${withSlash(path)}`, description, applicationCategory: 'EducationalApplication', operatingSystem: 'All', browserRequirements: 'Requires JavaScript', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, author: { '@type': 'Person', name: SITE.author }, inLanguage: zh ? 'zh-TW' : 'en-US' },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqItems.map(({ question, answer }) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })) },
+];
+
+const L = zh
+  ? { mode: '換算方向', toD: '2θ → d', toTheta: 'd → 2θ', wave: '波長', custom: '自訂（Å）', input2t: '2θ（度），每行一個峰；可在後面加 hkl', inputD: 'd（Å），每行一個；可在後面加 hkl', calc: '計算', copy: '複製為 CSV', copied: '已複製', example: '填入範例', invalid: '無法換算（sin θ 超過 1 或輸入有誤）', noUpload: '在瀏覽器內計算，不上傳任何資料。' }
+  : { mode: 'Direction', toD: '2θ → d', toTheta: 'd → 2θ', wave: 'Wavelength', custom: 'Custom (Å)', input2t: '2θ (degrees), one peak per line; optional hkl after it', inputD: 'd (Å), one per line; optional hkl after it', calc: 'Calculate', copy: 'Copy as CSV', copied: 'Copied', example: 'Load example', invalid: 'Out of range (sin θ above 1) or invalid input', noUpload: 'Calculated in your browser. Nothing is uploaded.' };
+---
+<BaseLayout title={title} description={description} path={path} wide breadcrumb={[{ name: t('nav.tools'), url: toolsPath }, { name, url: path }]} jsonLd={structuredData}>
+  <section class="bragg-page">
+    <Breadcrumb locale={locale} items={[{ name: t('nav.tools'), url: toolsPath }, { name, url: path }]} />
+    <header class="bragg-hero">
+      <div>
+        <p class="kicker">{zh ? 'XRD 分析工具' : 'XRD ANALYSIS TOOL'}</p>
+        <h1>{zh ? 'd 值計算器：布拉格定律 2θ ↔ d 換算' : 'd-Spacing Calculator: Bragg’s Law 2θ ↔ d'}</h1>
+        <p class="subtitle">{zh ? '貼上多個峰位，一次換算晶面間距；加上 hkl 就能得到立方晶格常數。' : 'Paste several peaks and convert them in one go. Add hkl to get the cubic lattice parameter.'}</p>
+      </div>
+      <p class="formula"><code>nλ = 2d sin θ</code><span>{L.noUpload}</span></p>
+    </header>
+
+    <div class="bragg-tool" data-invalid={L.invalid} data-copied={L.copied} data-copy={L.copy}>
+      <div class="controls">
+        <fieldset>
+          <legend>{L.mode}</legend>
+          <label><input type="radio" name="mode" value="toD" checked /> {L.toD}</label>
+          <label><input type="radio" name="mode" value="toTheta" /> {L.toTheta}</label>
+        </fieldset>
+        <label class="field">
+          <span>{L.wave}</span>
+          <select id="wave">
+            {wavelengths.map((w) => <option value={w.value}>{w.label} · {w.value} Å</option>)}
+            <option value="custom">{L.custom}</option>
+          </select>
+        </label>
+        <label class="field" id="custom-wrap" hidden>
+          <span>λ (Å)</span>
+          <input id="custom-wave" type="number" step="0.00001" min="0.1" value="1.54056" />
+        </label>
+      </div>
+      <label class="field field--wide">
+        <span id="input-label" data-to-d={L.input2t} data-to-theta={L.inputD}>{L.input2t}</span>
+        <textarea id="peaks" rows="6" spellcheck="false">38.2 111
+44.4 200
+64.6 220
+77.6 311</textarea>
+      </label>
+      <div class="actions">
+        <button type="button" class="btn btn--primary" id="run">{L.calc}</button>
+        <button type="button" class="btn btn--ghost" id="copy">{L.copy}</button>
+      </div>
+      <div class="table-wrap">
+        <table id="out" aria-live="polite">
+          <thead><tr><th>2θ (°)</th><th>θ (°)</th><th>d (Å)</th><th>d (nm)</th><th>hkl</th><th>{zh ? '立方 a (Å)' : 'Cubic a (Å)'}</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <SpectraCta locale={locale} source="d-spacing-calculator" focus="bragg" />
+
+    <section class="explain" aria-labelledby="bragg-heading">
+      <h2 id="bragg-heading">{zh ? '布拉格定律怎麼用' : 'How to use Bragg’s law'}</h2>
+      <p class="eq"><code>d = nλ / (2 sin θ)</code></p>
+      <p>{zh ? '從 XRD 圖讀出峰位 2θ，除以 2 得到 θ，再代入公式。n 一般取 1；高階繞射通常改寫成對應的 hkl（例如 (222) 而不是 (111) 的第二級）。' : 'Read the 2θ peak position from the pattern, halve it to get θ, and substitute. n is usually 1; higher orders are normally written as their own hkl, such as (222) instead of the second order of (111).'}</p>
+      <h3>{zh ? '計算範例：金的 (111) 峰' : 'Worked example: the gold (111) peak'}</h3>
+      <ol>
+        <li>{zh ? 'Cu Kα1，λ = 1.54056 Å；峰位 2θ = 38.2°，所以 θ = 19.1°' : 'Cu Kα1, λ = 1.54056 Å; peak at 2θ = 38.2°, so θ = 19.1°'}</li>
+        <li>d = 1.54056 / (2 × sin 19.1°) = 1.54056 / (2 × 0.3272) ≈ <strong>2.354 Å</strong></li>
+        <li>{zh ? '立方晶系 (111)：a = d × √3 ≈ 4.077 Å，與金的晶格常數 4.078 Å 相符。' : 'Cubic (111): a = d × √3 ≈ 4.077 Å, matching the gold lattice parameter of 4.078 Å.'}</li>
+      </ol>
+      <h3>{zh ? '最常見的三個錯誤' : 'Three common mistakes'}</h3>
+      <ul>
+        <li>{zh ? '把 2θ 直接當 θ 代入公式。' : 'Substituting 2θ as if it were θ.'}</li>
+        <li>{zh ? '混用 Å 和 nm：1 nm = 10 Å。PDF 卡片多以 Å 表示。' : 'Mixing Å and nm: 1 nm = 10 Å. Reference cards usually list d in Å.'}</li>
+        <li>{zh ? '波長和儀器設定不一致：Co 靶的峰位用 Cu 波長換算，d 值會全部錯掉。' : 'Using the wrong anode: converting a Co-tube pattern with the Cu wavelength shifts every d value.'}</li>
+      </ul>
+      <p><a href={withBase(`/${locale}/tools/crystallite-size-calculator`)}>{zh ? '接著用峰寬算晶粒尺寸：Scherrer 計算器 →' : 'Next, size your crystallites from the peak width: Scherrer calculator →'}</a></p>
+    </section>
+
+    <NewsletterSignup locale={locale} source="tools" />
+
+    <section class="faq" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">{zh ? '常見問題' : 'Frequently asked questions'}</h2>
+      {faqItems.map((item) => <details><summary>{item.question}</summary><p>{item.answer}</p></details>)}
+    </section>
+  </section>
+</BaseLayout>
+
+<script>
+  const root = document.querySelector<HTMLElement>('.bragg-tool');
+  if (root) {
+    const $ = <T extends Element>(sel: string) => root.querySelector<T>(sel)!;
+    const wave = $<HTMLSelectElement>('#wave');
+    const customWrap = $<HTMLElement>('#custom-wrap');
+    const customWave = $<HTMLInputElement>('#custom-wave');
+    const peaks = $<HTMLTextAreaElement>('#peaks');
+    const body = $<HTMLTableSectionElement>('#out tbody');
+    const label = $<HTMLElement>('#input-label');
+    const copyBtn = $<HTMLButtonElement>('#copy');
+    let rows: string[][] = [];
+
+    const mode = () => (root.querySelector<HTMLInputElement>('input[name=mode]:checked')?.value ?? 'toD');
+    const lambda = () => (wave.value === 'custom' ? parseFloat(customWave.value) : parseFloat(wave.value));
+    const rad = (deg: number) => (deg * Math.PI) / 180;
+    const deg = (r: number) => (r * 180) / Math.PI;
+
+    // hkl 可寫成 "111"、"1 1 1"、"2,0,0" 或 "-1 1 0"
+    function parseHkl(rest: string): number[] | null {
+      const s = rest.trim();
+      if (!s) return null;
+      const parts = s.split(/[\s,()]+/).filter(Boolean);
+      if (parts.length === 3 && parts.every((p) => /^-?\d+$/.test(p))) return parts.map(Number);
+      if (parts.length === 1 && /^-?\d-?\d-?\d$/.test(parts[0])) return (parts[0].match(/-?\d/g) ?? []).map(Number);
+      return null;
+    }
+
+    function run() {
+      const lam = lambda();
+      const toD = mode() === 'toD';
+      const invalid = root!.dataset.invalid!;
+      rows = [];
+      body.replaceChildren();
+      for (const line of peaks.value.split(/\r?\n/)) {
+        const m = line.trim().match(/^([0-9]*\.?[0-9]+)(.*)$/);
+        if (!m) continue;
+        const x = parseFloat(m[1]);
+        const hkl = parseHkl(m[2]);
+        let twoTheta = NaN, d = NaN;
+        if (toD) { twoTheta = x; const s = Math.sin(rad(x / 2)); d = s > 0 ? lam / (2 * s) : NaN; }
+        else { d = x; const s = lam / (2 * x); twoTheta = s <= 1 ? 2 * deg(Math.asin(s)) : NaN; }
+        const ok = Number.isFinite(d) && Number.isFinite(twoTheta) && lam > 0 && twoTheta > 0 && twoTheta < 180;
+        const hklText = hkl ? `(${hkl.join(' ')})` : '';
+        const a = ok && hkl ? d * Math.sqrt(hkl.reduce((sum, v) => sum + v * v, 0)) : NaN;
+        const cells = ok
+          ? [twoTheta.toFixed(3), (twoTheta / 2).toFixed(3), d.toFixed(4), (d / 10).toFixed(5), hklText, Number.isFinite(a) && a > 0 ? a.toFixed(4) : '']
+          : [toD ? x.toString() : '', '', toD ? '' : x.toString(), '', hklText, invalid];
+        rows.push(cells);
+        const tr = document.createElement('tr');
+        cells.forEach((c) => { const td = document.createElement('td'); td.textContent = c; tr.append(td); });
+        body.append(tr);
+      }
+    }
+
+    wave.addEventListener('change', () => { customWrap.hidden = wave.value !== 'custom'; run(); });
+    customWave.addEventListener('input', run);
+    root.querySelectorAll('input[name=mode]').forEach((r) => r.addEventListener('change', () => {
+      const toD = mode() === 'toD';
+      label.textContent = toD ? label.dataset.toD! : label.dataset.toTheta!;
+      peaks.value = toD ? '38.2 111\n44.4 200\n64.6 220\n77.6 311' : '2.355 111\n2.039 200\n1.442 220\n1.230 311';
+      run();
+    }));
+    peaks.addEventListener('input', run);
+    $<HTMLButtonElement>('#run').addEventListener('click', run);
+    copyBtn.addEventListener('click', async () => {
+      const header = ['2theta_deg', 'theta_deg', 'd_A', 'd_nm', 'hkl', 'cubic_a_A'];
+      const csv = [header, ...rows].map((r) => r.map((c) => `"${c}"`).join(',')).join('\n');
+      try { await navigator.clipboard.writeText(csv); copyBtn.textContent = root.dataset.copied!; setTimeout(() => { copyBtn.textContent = root.dataset.copy!; }, 1500); } catch {}
+    });
+    run();
+  }
+</script>
+
+<style>
+  .bragg-page { padding: 1rem 0 3rem; }
+  .bragg-hero { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: .6rem 0 1.2rem; }
+  .kicker { margin: 0 0 .55rem; color: var(--color-accent); font-size: .72rem; font-weight: 600; letter-spacing: .06em; }
+  h1 { font-family: var(--font-body); font-size: clamp(1.7rem, 3.2vw, 2.5rem); line-height: 1.18; letter-spacing: -.025em; margin: 0 0 .7rem; text-wrap: balance; }
+  .subtitle { font-size: .95rem; color: var(--color-text-secondary); margin: 0; max-width: 65ch; }
+  .formula { flex-shrink: 0; margin: 0; } .formula code { font-family: var(--font-mono); font-size: 1rem; } .formula span { display: block; margin-top: .6rem; color: var(--color-text-secondary); font-size: .72rem; }
+  .bragg-tool { border: 1px solid var(--color-border); border-radius: 14px; background: var(--color-surface); padding: 1.4rem; display: grid; gap: 1.1rem; }
+  .controls { display: flex; flex-wrap: wrap; gap: 1rem 1.6rem; align-items: end; }
+  fieldset { border: 0; margin: 0; padding: 0; display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+  legend { font-size: .78rem; color: var(--color-text-secondary); margin-bottom: .4rem; padding: 0; }
+  fieldset label { font-size: .9rem; display: inline-flex; gap: .35rem; align-items: center; }
+  .field { display: grid; gap: .4rem; font-size: .78rem; color: var(--color-text-secondary); }
+  .field select, .field input, .field textarea { font: inherit; font-size: .9rem; color: var(--color-text); background: var(--color-bg); border: 1px solid var(--color-border); border-radius: 6px; padding: .55rem .7rem; min-height: 2.6rem; }
+  .field textarea { font-family: var(--font-mono); resize: vertical; width: 100%; }
+  .field--wide { width: 100%; }
+  .actions { display: flex; flex-wrap: wrap; gap: .7rem; }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-family: var(--font-mono); font-size: .84rem; }
+  th, td { text-align: right; padding: .5rem .6rem; border-bottom: 1px solid var(--color-border-subtle); white-space: nowrap; }
+  th { color: var(--color-text-secondary); font-weight: 600; font-size: .75rem; }
+  td:nth-child(3) { color: var(--color-accent); font-weight: 600; }
+  .explain { max-width: 75ch; font-size: .92rem; } .explain h2 { font-family: var(--font-body); font-size: 1.25rem; margin: 0 0 .8rem; } .explain h3 { font-family: var(--font-body); font-size: 1rem; margin: 1.6rem 0 .6rem; }
+  .explain p, .explain li { color: var(--color-text-secondary); line-height: 1.8; } .eq code { font-family: var(--font-mono); font-size: 1.1rem; } .explain ul, .explain ol { padding-left: 1.2rem; }
+  .faq { margin-top: 2.5rem; max-width: 75ch; } .faq h2 { font-family: var(--font-body); font-size: 1.1rem; } .faq details { border-top: 1px solid var(--color-border); padding: .9rem 0; } summary { cursor: pointer; font-size: .9rem; } .faq p { font-size: .9rem; color: var(--color-text-secondary); line-height: 1.8; }
+  @media (max-width: 760px) { .bragg-hero { flex-direction: column; align-items: start; gap: 1rem; } .bragg-tool { padding: 1rem; } .actions .btn { flex: 1; } }
+</style>

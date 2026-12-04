@@ -1,0 +1,104 @@
+---
+// 下載感謝頁：載入後自動開始下載（?edition=portable 下載免安裝版），
+// 同時給第一次使用的步驟、SmartScreen 說明、新版本通知與 Pro 介紹。
+// 不進索引、不進 sitemap；流量統計靠這一頁的瀏覽次數估算下載數。
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import NewsletterSignup from '../../../components/NewsletterSignup.astro';
+import SpectraCta from '../../../components/SpectraCta.astro';
+import { withBase, type Locale } from '../../../consts';
+import { SPECTRA } from '../../../lib/spectra';
+
+export function getStaticPaths() {
+  return (['zh', 'en'] as Locale[]).map((locale) => ({ params: { locale } }));
+}
+const { locale } = Astro.params as { locale: Locale };
+const zh = locale === 'zh';
+const path = `/${locale}/spectra-studio/download`;
+const guidePath = zh ? '/zh/guides/spectra-studio-guide' : '/en/guides/spectra-studio-guide-en';
+
+const steps = zh
+  ? [
+      { title: '安裝並開啟', body: '執行下載的檔案。若 Windows 顯示 SmartScreen，點「其他資訊」→「仍要執行」。安裝程式不需要管理員權限。' },
+      { title: '把數據拖進視窗', body: '直接拖入 .xrdml、.uxd、.xy、.txt 或 .csv，多個檔案會自動堆疊比較。' },
+      { title: '套用期刊樣式並匯出', body: '選 Nature、ACS 或 Elsevier 樣式，按 Ctrl+E 預覽最終尺寸，輸出 300 DPI 的論文圖。' },
+    ]
+  : [
+      { title: 'Install and open', body: 'Run the downloaded file. If Windows shows SmartScreen, choose "More info" → "Run anyway". The installer needs no administrator rights.' },
+      { title: 'Drop your data in', body: 'Drag .xrdml, .uxd, .xy, .txt or .csv files into the window. Several files stack for comparison automatically.' },
+      { title: 'Apply a journal style and export', body: 'Pick a Nature, ACS or Elsevier style, press Ctrl+E to preview the final size, and export a 300 DPI figure.' },
+    ];
+---
+<BaseLayout
+  title={zh ? '下載 Spectra Studio | Hu Lab' : 'Download Spectra Studio | Hu Lab'}
+  description={zh ? 'Spectra Studio 下載頁：開始使用的三個步驟、SmartScreen 說明與 SHA-256 檢查碼。' : 'Spectra Studio download: three steps to your first figure, SmartScreen notes and the SHA-256 checksum.'}
+  path={path}
+  noindex
+  wide
+>
+  <section class="dl" data-setup={SPECTRA.setupUrl} data-portable={SPECTRA.portableUrl}>
+    <p class="dl__kicker">SPECTRA STUDIO v{SPECTRA.version}</p>
+    <h1>{zh ? '感謝下載，檔案正在準備中' : 'Thanks for downloading. Your file is on its way'}</h1>
+    <p class="dl__lead">
+      {zh ? '下載應該已經自動開始（約 120 MB）。沒有開始的話，' : 'The download should start automatically (about 120 MB). If it does not, '}
+      <a class="dl__link" href={SPECTRA.setupUrl} data-dl-link>{zh ? '點這裡手動下載' : 'download it here'}</a>{zh ? '。' : '.'}
+    </p>
+    <p class="dl__alt">
+      <a href={SPECTRA.setupUrl}>{zh ? '安裝版' : 'Installer'}</a> ·
+      <a href={SPECTRA.portableUrl}>{zh ? '免安裝版' : 'Portable'}</a> ·
+      <a href={SPECTRA.releaseUrl} target="_blank" rel="noopener noreferrer">GitHub Release</a>
+    </p>
+
+    <h2 class="dl__h2">{zh ? '5 分鐘做出第一張圖' : 'Your first figure in five minutes'}</h2>
+    <ol class="dl__steps">
+      {steps.map((s, i) => (
+        <li><span class="dl__num">0{i + 1}</span><div><h3>{s.title}</h3><p>{s.body}</p></div></li>
+      ))}
+    </ol>
+    <p class="dl__guide"><a href={withBase(guidePath)}>{zh ? '閱讀完整使用指南 →' : 'Read the full user guide →'}</a></p>
+
+    <details class="dl__sha">
+      <summary>{zh ? '核對安裝檔 SHA-256' : 'Verify the installer SHA-256'}</summary>
+      <p>{zh ? '在 PowerShell 執行 Get-FileHash，結果應與下列數值相同：' : 'Run Get-FileHash in PowerShell; the result should match:'}</p>
+      <code>{SPECTRA.setupSha}</code>
+    </details>
+  </section>
+
+  <SpectraCta locale={locale} source="download-page" focus="fit" mode="pro" />
+  <NewsletterSignup locale={locale} source="product" />
+</BaseLayout>
+
+<script>
+  // 依網址參數選安裝版或免安裝版，稍等一下再開始下載，讓頁面先顯示。
+  const box = document.querySelector<HTMLElement>('.dl');
+  if (box) {
+    const portable = new URLSearchParams(location.search).get('edition') === 'portable';
+    const url = portable ? box.dataset.portable! : box.dataset.setup!;
+    box.querySelectorAll<HTMLAnchorElement>('[data-dl-link]').forEach((a) => { a.href = url; });
+    let started = false;
+    try { started = sessionStorage.getItem('ss-dl') === url; } catch {}
+    if (!started) {
+      setTimeout(() => { location.href = url; }, 700);
+      try { sessionStorage.setItem('ss-dl', url); } catch {}
+    }
+  }
+</script>
+
+<style>
+  .dl { max-width: 760px; margin: 0 auto; padding: 3rem 0 1rem; }
+  .dl__kicker { margin: 0 0 .7rem; color: var(--color-accent); font-family: var(--font-mono); font-size: .75rem; font-weight: 600; letter-spacing: .08em; }
+  h1 { margin: 0 0 1rem; font-family: var(--font-body); font-size: clamp(1.7rem, 1.2rem + 2vw, 2.4rem); line-height: 1.25; text-wrap: balance; }
+  .dl__lead { margin: 0 0 .6rem; color: var(--color-text-secondary); font-size: 1rem; line-height: 1.8; }
+  .dl__link { font-weight: 600; }
+  .dl__alt { margin: 0 0 2.5rem; font-size: .82rem; color: var(--color-text-tertiary); }
+  .dl__h2 { margin: 0 0 1.2rem; font-family: var(--font-body); font-size: 1.25rem; }
+  .dl__steps { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; gap: 1rem; }
+  .dl__steps li { display: grid; grid-template-columns: auto 1fr; gap: 1rem; padding: 1.1rem 1.2rem; border: 1px solid var(--color-border); border-radius: 12px; background: var(--color-surface); }
+  .dl__num { font-family: var(--font-mono); font-size: .8rem; color: var(--color-accent); padding-top: .15rem; }
+  .dl__steps h3 { margin: 0 0 .35rem; font-size: 1rem; }
+  .dl__steps p { margin: 0; color: var(--color-text-secondary); font-size: .88rem; line-height: 1.75; }
+  .dl__guide { margin: 0 0 1.5rem; font-size: .9rem; }
+  .dl__sha { border-top: 1px solid var(--color-border); padding-top: .9rem; font-size: .85rem; }
+  .dl__sha summary { cursor: pointer; }
+  .dl__sha p { color: var(--color-text-secondary); margin: .6rem 0 .4rem; }
+  .dl__sha code { display: block; overflow-wrap: anywhere; font-family: var(--font-mono); font-size: .78rem; }
+</style>

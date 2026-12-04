@@ -31,7 +31,8 @@ const slug = postSlug(post);
 const path = `/${locale}/${category}/${slug}`;
 const related = await getRelated(post);
 const headings = extractHeadings(post.body);
-const showSpectraCTA = category === 'guides' && /Spectra Studio/i.test(post.body ?? '');
+// 提到 Spectra Studio 或光譜／XRD 分析的教學，文末都放產品卡。
+const showSpectraCTA = category === 'guides' && /Spectra Studio|XRD|FTIR|Raman|UV-Vis|Tauc|Scherrer/i.test(post.body ?? '');
 const topic = topicOf(post);
 const translation = await getTranslation(post);
 const alternates = translation
