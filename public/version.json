@@ -1,6 +1,6 @@
 {
-  "version": "2.2.3",
-  "url": "https://github.com/hujerry96/Web/releases/download/v2.2.3/SpectraStudio-Setup-v2.2.3.exe",
-  "notes": "v2.2.3：Miller 標籤緊貼峰頂且不再超出圖框，新增標籤旋轉 90° 選項；套用標定改為狀態列提示。",
+  "version": "2.2.4",
+  "url": "https://github.com/hujerry96/Web/releases/download/v2.2.4/SpectraStudio-Setup-v2.2.4.exe",
+  "notes": "v2.2.4：Pro 金鑰驗證固定使用 Polar API 2026-10 版，確保 2027 年 1 月 11 日 Polar 變更預設 API 後金鑰照常運作。已啟用的授權會保留，不需重新輸入金鑰。",
   "mandatory": false
 }
