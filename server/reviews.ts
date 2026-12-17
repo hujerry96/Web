@@ -3,6 +3,9 @@
 export interface Env {
   REVIEWS_DB: D1Database;
   ADMIN_PASSWORD?: string;
+  /** Resend 的 API 金鑰與收件信箱（都是 secret，沒設定就不寄通知）。 */
+  RESEND_API_KEY?: string;
+  NOTIFY_EMAIL?: string;
 }
 
 export const PRODUCTS = new Set(['spectra-studio']);
@@ -48,4 +51,40 @@ export function allowedOrigin(request: Request): boolean {
 
 export function clean(value: unknown, max: number): string {
   return typeof value === 'string' ? value.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim().slice(0, max) : '';
+}
+
+/** 有新評價時寄通知信給站長（Resend；收件人必須是 Resend 帳號的信箱）。
+ *  失敗只記錄，不影響評價本身的儲存。 */
+export async function notifyNewReview(env: Env, siteOrigin: string, review: {
+  rating: number; comment: string; name: string; field: string; locale: string;
+}): Promise<void> {
+  if (!env.RESEND_API_KEY || !env.NOTIFY_EMAIL) return;
+  const stars = '★'.repeat(review.rating) + '☆'.repeat(5 - review.rating);
+  const text = [
+    `Spectra Studio 有一則新評價等待審核。`,
+    ``,
+    `星等：${stars}（${review.rating}/5）`,
+    `名稱：${review.name || '匿名'}`,
+    `研究領域：${review.field || '（未填）'}`,
+    `語言：${review.locale}`,
+    ``,
+    review.comment,
+    ``,
+    `審核：${siteOrigin}/admin/reviews/`,
+  ].join('\n');
+  try {
+    const res = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        from: 'Hu Lab Reviews <onboarding@resend.dev>',
+        to: [env.NOTIFY_EMAIL],
+        subject: `新評價待審核 ${stars} Spectra Studio`,
+        text,
+      }),
+    });
+    if (!res.ok) console.error('review notify failed', res.status, await res.text());
+  } catch (err) {
+    console.error('review notify error', err);
+  }
 }

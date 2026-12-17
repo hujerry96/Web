@@ -1,6 +1,6 @@
 // GET  /api/reviews?product=spectra-studio  → 已通過的評價與統計
 // POST /api/reviews                         → 送出評價（先進待審核）
-import { type Env, PRODUCTS, json, dailyIpHash, allowedOrigin, clean } from '../../server/reviews';
+import { type Env, PRODUCTS, json, dailyIpHash, allowedOrigin, clean, notifyNewReview } from '../../server/reviews';
 
 const MAX_PER_DAY = 3;
 
@@ -24,7 +24,8 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   );
 };
 
-export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
+export const onRequestPost: PagesFunction<Env> = async (context) => {
+  const { request, env } = context;
   if (!allowedOrigin(request)) return json({ error: 'forbidden' }, 403);
   if (!(request.headers.get('Content-Type') ?? '').includes('application/json')) return json({ error: 'bad_request' }, 415);
   if (Number(request.headers.get('Content-Length') ?? 0) > 8000) return json({ error: 'too_large' }, 413);
@@ -59,5 +60,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   await env.REVIEWS_DB.prepare(
     `INSERT INTO reviews (product, rating, comment, name, field, locale, ip_hash) VALUES (?, ?, ?, ?, ?, ?, ?)`,
   ).bind(product, rating, comment, name, field, locale, ipHash).run();
+  // 寄通知信在回應之後背景進行，不讓訪客等。
+  context.waitUntil(notifyNewReview(env, new URL(request.url).origin, { rating, comment, name, field, locale }));
   return json({ ok: true }, 201);
 };
