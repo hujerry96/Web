@@ -1,0 +1,113 @@
+---
+// 評價審核頁（不進索引、不進 sitemap）。密碼是 Cloudflare Pages 的 ADMIN_PASSWORD secret。
+---
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>評價審核 | Hu Lab</title>
+  <style is:global>
+    :root { color-scheme: light dark; --line: #d9dde2; --muted: #5a616b; --bg: #f4f5f7; --card: #fff; --text: #131518; --accent: #16181b; }
+    @media (prefers-color-scheme: dark) { :root { --line: #2c3036; --muted: #a4a9b1; --bg: #0b0c0e; --card: #15171a; --text: #eceef1; --accent: #e4e7eb; } }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; padding: 2rem 1.2rem 4rem; background: var(--bg); color: var(--text); font: 15px/1.6 system-ui, -apple-system, "Segoe UI", "Noto Sans TC", sans-serif; }
+    main { max-width: 860px; margin: 0 auto; }
+    h1 { margin: 0 0 1.2rem; font-size: 1.5rem; }
+    form.login, .bar { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin-bottom: 1.2rem; }
+    input[type=password] { flex: 1; min-width: 14rem; padding: .6rem .8rem; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--text); font: inherit; }
+    button { padding: .55rem .95rem; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--text); font: inherit; cursor: pointer; }
+    button.primary { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+    button[aria-pressed=true] { outline: 2px solid var(--text); }
+    button.danger { color: #b91c1c; }
+    button:focus-visible, input:focus-visible { outline: 2px solid #5b7590; outline-offset: 2px; }
+    .msg { color: var(--muted); }
+    ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .9rem; }
+    li { padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+    .meta { display: flex; flex-wrap: wrap; gap: .3rem .9rem; color: var(--muted); font-size: .82rem; }
+    .stars { color: #b7791f; letter-spacing: .1em; }
+    .text { margin: .5rem 0 .8rem; white-space: pre-line; overflow-wrap: anywhere; }
+    .actions { display: flex; gap: .5rem; flex-wrap: wrap; }
+    .note { margin-top: 2rem; color: var(--muted); font-size: .82rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>評價審核</h1>
+    <form class="login" id="login">
+      <label for="pw" class="msg">審核密碼</label>
+      <input id="pw" type="password" autocomplete="current-password" required />
+      <button class="primary" type="submit">登入</button>
+    </form>
+    <div class="bar" id="bar" hidden>
+      <button type="button" data-status="pending" aria-pressed="true">待審核</button>
+      <button type="button" data-status="approved" aria-pressed="false">已通過</button>
+      <button type="button" data-status="rejected" aria-pressed="false">已退回</button>
+      <button type="button" id="logout">登出</button>
+    </div>
+    <p class="msg" id="msg" role="status" aria-live="polite"></p>
+    <ul id="list"></ul>
+    <p class="note">只能因為垃圾訊息、與產品無關、辱罵或洩漏個資而退回評價；不要因為星數低就退回。</p>
+  </main>
+  <script>
+    const KEY = 'hulab-admin-pw';
+    const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
+    const msg = $('#msg'), list = $<HTMLUListElement>('#list'), bar = $('#bar'), login = $<HTMLFormElement>('#login');
+    let status = 'pending';
+    const pw = () => sessionStorage.getItem(KEY) || '';
+
+    async function api(method: string, body?: unknown) {
+      const res = await fetch(`/api/admin/reviews${method === 'GET' ? `?status=${status}` : ''}`, {
+        method,
+        headers: { Authorization: `Bearer ${pw()}`, ...(body ? { 'Content-Type': 'application/json' } : {}) },
+        body: body ? JSON.stringify(body) : undefined,
+      });
+      if (res.status === 401) { sessionStorage.removeItem(KEY); showLogin('密碼不正確。'); throw new Error('401'); }
+      if (res.status === 503) { showLogin('還沒設定審核密碼（ADMIN_PASSWORD）。'); throw new Error('503'); }
+      if (!res.ok) throw new Error(String(res.status));
+      return res.json();
+    }
+
+    function showLogin(text = '') { login.hidden = false; bar.hidden = true; list.replaceChildren(); msg.textContent = text; }
+
+    async function load() {
+      login.hidden = true; bar.hidden = false; msg.textContent = '載入中…';
+      bar.querySelectorAll<HTMLButtonElement>('[data-status]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.status === status)));
+      const { reviews } = await api('GET');
+      list.replaceChildren();
+      msg.textContent = reviews.length ? `${reviews.length} 則` : '目前沒有評價。';
+      for (const r of reviews) {
+        const li = document.createElement('li');
+        const meta = document.createElement('div'); meta.className = 'meta';
+        const st = document.createElement('span'); st.className = 'stars'; st.textContent = '★'.repeat(r.rating) + '☆'.repeat(5 - r.rating);
+        const who = document.createElement('span'); who.textContent = [r.name || '匿名', r.field, r.locale].filter(Boolean).join(' · ');
+        const when = document.createElement('span'); when.textContent = new Date(r.created_at).toLocaleString('zh-TW');
+        meta.append(st, who, when);
+        const text = document.createElement('p'); text.className = 'text'; text.textContent = r.comment;
+        const actions = document.createElement('div'); actions.className = 'actions';
+        const add = (label: string, action: string, cls = '') => {
+          const b = document.createElement('button'); b.type = 'button'; b.textContent = label; if (cls) b.className = cls;
+          b.addEventListener('click', async () => {
+            if (action === 'delete' && !confirm('確定永久刪除這則評價？刪除後無法復原。')) return;
+            b.disabled = true;
+            try { await api('POST', { id: r.id, action }); await load(); } catch { b.disabled = false; msg.textContent = '操作失敗，請再試一次。'; }
+          });
+          actions.append(b);
+        };
+        if (r.status !== 'approved') add('通過並公開', 'approve', 'primary');
+        if (r.status !== 'rejected') add(r.status === 'approved' ? '取消公開' : '退回', 'reject');
+        add('刪除', 'delete', 'danger');
+        li.append(meta, text, actions);
+        list.append(li);
+      }
+    }
+
+    login.addEventListener('submit', (e) => { e.preventDefault(); sessionStorage.setItem(KEY, $<HTMLInputElement>('#pw').value); $<HTMLInputElement>('#pw').value = ''; load().catch(() => {}); });
+    bar.querySelectorAll<HTMLButtonElement>('[data-status]').forEach((b) => b.addEventListener('click', () => { status = b.dataset.status!; load().catch(() => {}); }));
+    $('#logout').addEventListener('click', () => { sessionStorage.removeItem(KEY); showLogin('已登出。'); });
+    if (pw()) load().catch(() => {}); else showLogin();
+  </script>
+</body>
+</html>

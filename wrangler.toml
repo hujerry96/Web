@@ -1,0 +1,11 @@
+# Cloudflare Pages 設定（hulab）。部署：npx wrangler pages deploy dist --project-name hulab
+# 評價區用 D1 資料庫；審核密碼是 secret（ADMIN_PASSWORD），不寫在這裡。
+name = "hulab"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-08-06"
+
+[[d1_databases]]
+binding = "REVIEWS_DB"
+database_name = "hulab-reviews"
+database_id = "3fec9cdb-4f32-42d9-acf4-5ada99897b08"
+migrations_dir = "migrations"

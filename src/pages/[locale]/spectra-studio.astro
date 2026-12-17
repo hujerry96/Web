@@ -11,7 +11,7 @@ import sizeImage from '../../assets/spectra-studio/feature-size.png';
 import xrdOutput from '../../assets/spectra-studio/figure-aln.png';
 import { withSlash } from '../../lib/seo';
 import NewsletterSignup from '../../components/NewsletterSignup.astro';
-import { SPECTRA, buyUrl, downloadPagePath, feedbackUrl, getDownloadCount } from '../../lib/spectra';
+import { SPECTRA, buyUrl, downloadPagePath, getDownloadCount } from '../../lib/spectra';
 
 export function getStaticPaths() {
   return (['zh', 'en'] as Locale[]).map((locale) => ({ params: { locale } }));
@@ -28,7 +28,6 @@ const PORTABLE_URL = SPECTRA.portableUrl;
 const RELEASE_URL = SPECTRA.releaseUrl;
 const RELEASES_URL = SPECTRA.releasesUrl;
 const BUY_URL = buyUrl('product-page');
-const FEEDBACK_URL = feedbackUrl(locale);
 const DOWNLOADS = await getDownloadCount();
 const GITHUB_URL = 'https://github.com/hujerry96';
 const ISSUES_URL = SPECTRA.issuesUrl;
@@ -129,9 +128,26 @@ const content = {
     ],
     proofLabel: '次下載',
     proofNote: 'GitHub Releases 上各版本安裝檔的累積下載次數，包含版本更新。',
-    feedbackTitle: '用過了嗎？說說它幫上了什麼忙。',
-    feedbackBody: '你的使用心得會直接影響下一版要做什麼。同意公開的心得會放在這一頁，也可以匿名。',
-    feedbackCta: '分享使用心得',
+    feedbackTitle: '用過了嗎？留下你的評價。',
+    feedbackBody: '你的評價會直接影響下一版要做什麼。送出後經過審核就會顯示在這一頁，不需要註冊，也不收集 email。',
+    ratingLegend: '你給幾顆星？',
+    starLabels: ['1 顆星：很不滿意', '2 顆星：不太滿意', '3 顆星：普通', '4 顆星：滿意', '5 顆星：非常滿意'],
+    commentLabel: '使用心得',
+    commentHint: '用它做什麼、幫上了什麼忙，或哪裡還不夠好（至少 10 個字）。',
+    fieldLabel: '研究領域或身分（選填）',
+    fieldPlaceholder: '例如：材料所博士生，XRD 與 FTIR',
+    nameLabel: '顯示名稱（選填，留空會顯示為匿名）',
+    submit: '送出評價',
+    sending: '送出中…',
+    thanks: '感謝你的評價！審核通過後會顯示在這一頁。',
+    errRating: '請先選擇星等。',
+    errComment: '心得請至少寫 10 個字。',
+    errRate: '今天已經送出太多次評價，請明天再試。',
+    errGeneric: '送出失敗，請稍後再試。',
+    anonymous: '匿名使用者',
+    reviewsTitle: '使用者評價',
+    ratingCount: '則評價',
+    ratingOutOf: '平均星等（滿分 5）',
     finalKicker: '開始你的下一張研究圖',
     finalTitle: '讓數據，說出更清楚的故事。',
     finalBody: '下載免費版，載入你的第一份光譜。需要進階分析時，再解鎖 Pro。',
@@ -239,9 +255,26 @@ const content = {
     ],
     proofLabel: 'downloads',
     proofNote: 'Total installer downloads across all versions on GitHub Releases, updates included.',
-    feedbackTitle: 'Used it already? Tell us what it helped with.',
-    feedbackBody: 'Your experience shapes what the next version does. With your permission, we will quote it on this page, anonymously if you prefer.',
-    feedbackCta: 'Share your experience',
+    feedbackTitle: 'Used it already? Leave a review.',
+    feedbackBody: 'Your review shapes what the next version does. It appears on this page once it has been checked. No sign-up and no email needed.',
+    ratingLegend: 'Your rating',
+    starLabels: ['1 star: very dissatisfied', '2 stars: dissatisfied', '3 stars: okay', '4 stars: satisfied', '5 stars: very satisfied'],
+    commentLabel: 'Your review',
+    commentHint: 'What you use it for, how it helped, or what still falls short (at least 10 characters).',
+    fieldLabel: 'Field or role (optional)',
+    fieldPlaceholder: 'e.g. materials PhD student, XRD and FTIR',
+    nameLabel: 'Display name (optional; left blank shows as anonymous)',
+    submit: 'Submit review',
+    sending: 'Sending…',
+    thanks: 'Thank you! Your review will appear here once it has been checked.',
+    errRating: 'Please choose a star rating.',
+    errComment: 'Please write at least 10 characters.',
+    errRate: 'You have sent several reviews today. Please try again tomorrow.',
+    errGeneric: 'Your review could not be sent. Please try again later.',
+    anonymous: 'Anonymous user',
+    reviewsTitle: 'User reviews',
+    ratingCount: 'reviews',
+    ratingOutOf: 'Average rating out of 5',
     finalKicker: 'YOUR NEXT FIGURE STARTS HERE',
     finalTitle: 'Give your data a clearer story.',
     finalBody: 'Download Free and load your first spectrum. Unlock Pro when your research needs deeper analysis.',
@@ -467,16 +500,52 @@ const productSchema = {
       </div>
     </section>
 
-    <!-- ── 下載數與使用心得邀請（收到真實評價後改成評價區）── -->
-    <section class="sp-wrap sp-proof" aria-labelledby="proof-title" data-proof>
+    <!-- ── 評價：滿 5 則評價才顯示平均星數，之前先顯示下載數；評價經審核才公開 ── -->
+    <section class="sp-wrap sp-proof" id="reviews" aria-labelledby="proof-title" data-reviews data-locale={locale}
+      data-msg={JSON.stringify({ sending: c.sending, submit: c.submit, thanks: c.thanks, errRating: c.errRating, errComment: c.errComment, errRate: c.errRate, errGeneric: c.errGeneric, anonymous: c.anonymous })}>
       <div class="sp-proof__stat">
-        <p class="sp-proof__num"><span data-count={DOWNLOADS}>{DOWNLOADS}</span>+ <span class="sp-proof__label">{c.proofLabel}</span></p>
-        <p class="sp-proof__note">{c.proofNote}</p>
+        <div data-stat-downloads>
+          <p class="sp-proof__num"><span data-count={DOWNLOADS}>{DOWNLOADS}</span>+ <span class="sp-proof__label">{c.proofLabel}</span></p>
+          <p class="sp-proof__note">{c.proofNote}</p>
+        </div>
+        <div class="sp-rating" data-stat-rating hidden>
+          <p class="sp-proof__num"><span data-avg>0.0</span><span class="sr-only"> / 5</span></p>
+          <p class="sp-rating__stars" aria-hidden="true"><span class="sp-rating__fill" data-avg-fill></span></p>
+          <p class="sp-proof__note">{c.ratingOutOf} · <span data-review-count>0</span> {c.ratingCount}</p>
+        </div>
       </div>
       <div class="sp-proof__ask">
         <h2 id="proof-title" class="sp-proof__title">{c.feedbackTitle}</h2>
         <p class="sp-sub">{c.feedbackBody}</p>
-        <a class="sp-btn sp-btn--ghost" href={FEEDBACK_URL} target="_blank" rel="noopener noreferrer">{c.feedbackCta}</a>
+        <form class="sp-review-form" data-review-form novalidate>
+          <fieldset class="sp-stars">
+            <legend>{c.ratingLegend}</legend>
+            <div class="sp-stars__row">
+              {[5, 4, 3, 2, 1].map((n) => (
+                <>
+                  <input type="radio" name="rating" id={`rate-${n}`} value={n} />
+                  <label for={`rate-${n}`} title={c.starLabels[n - 1]}><span class="sr-only">{c.starLabels[n - 1]}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" /></svg></label>
+                </>
+              ))}
+            </div>
+          </fieldset>
+          <label class="sp-field">
+            <span>{c.commentLabel}</span>
+            <textarea name="comment" rows="4" maxlength="1000" required aria-describedby="review-hint"></textarea>
+            <small id="review-hint">{c.commentHint}</small>
+          </label>
+          <div class="sp-field-row">
+            <label class="sp-field"><span>{c.fieldLabel}</span><input name="field" maxlength="80" placeholder={c.fieldPlaceholder} /></label>
+            <label class="sp-field"><span>{c.nameLabel}</span><input name="name" maxlength="40" autocomplete="nickname" /></label>
+          </div>
+          <div class="sp-hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off" /></label></div>
+          <button type="submit" class="sp-btn sp-btn--primary">{c.submit}</button>
+          <p class="sp-review-form__status" role="status" aria-live="polite" data-review-status></p>
+        </form>
+      </div>
+      <div class="sp-reviews" data-review-list-wrap hidden>
+        <h3 class="sp-reviews__title">{c.reviewsTitle}</h3>
+        <ul class="sp-reviews__list" data-review-list></ul>
       </div>
     </section>
 
@@ -769,12 +838,44 @@ const productSchema = {
   .sp-tile p { margin: 0; color: var(--muted); font-size: .86rem; line-height: 1.75; }
 
   /* 下載數與心得邀請 */
-  .sp-proof { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; padding: clamp(3.5rem, 7vw, 6rem) 0; border-top: 1px solid var(--line); }
+  .sp-proof { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; padding: clamp(3.5rem, 7vw, 6rem) 0; border-top: 1px solid var(--line); }
   .sp-proof__num { margin: 0 0 .8rem; font-family: var(--font-display); font-size: clamp(4rem, 2rem + 7vw, 7.5rem); font-weight: 650; line-height: .95; letter-spacing: -.06em; font-variant-numeric: tabular-nums; color: var(--text); }
   .sp-proof__label { font-family: var(--font-body); font-size: clamp(1rem, .8rem + .6vw, 1.35rem); font-weight: 500; letter-spacing: 0; color: var(--muted); }
   .sp-proof__note { max-width: 26rem; margin: 0; color: var(--faint); font-size: .8rem; line-height: 1.7; }
   .sp-proof__title { margin-bottom: .8rem; font-family: var(--font-display); font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.1rem); font-weight: 650; line-height: 1.2; letter-spacing: -.03em; text-wrap: balance; }
-  .sp-proof__ask .sp-sub { margin-bottom: 1.5rem; }
+  .sp-proof__ask .sp-sub { margin-bottom: 0; }
+  .sp-rating__stars { position: relative; display: inline-block; margin: 0 0 .8rem; font-size: 1.6rem; letter-spacing: .15em; color: var(--line-2); line-height: 1; }
+  .sp-rating__stars::before { content: '★★★★★'; }
+  .sp-rating__fill { position: absolute; inset: 0 auto 0 0; overflow: hidden; white-space: nowrap; color: var(--amber); width: var(--pct, 0%); }
+  .sp-rating__fill::before { content: '★★★★★'; }
+  .sp-review-form { display: grid; gap: 1.1rem; margin-top: 1.6rem; }
+  .sp-stars { margin: 0; padding: 0; border: 0; }
+  .sp-stars legend { margin-bottom: .4rem; font-size: .85rem; font-weight: 600; color: var(--text); }
+  .sp-stars__row { display: inline-flex; flex-direction: row-reverse; gap: .2rem; }
+  .sp-stars input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .sp-stars label { cursor: pointer; padding: .15rem; border-radius: 6px; }
+  .sp-stars svg { display: block; width: 2rem; height: 2rem; fill: transparent; stroke: var(--faint); stroke-width: 1.4; stroke-linejoin: round; transition: fill .15s, stroke .15s, transform .15s var(--ease-out); }
+  .sp-stars label:hover svg, .sp-stars label:hover ~ label svg, .sp-stars input:checked ~ label svg { fill: var(--amber); stroke: var(--amber); }
+  .sp-stars label:hover svg { transform: scale(1.12); }
+  .sp-stars input:focus-visible + label { outline: 2px solid var(--amber); outline-offset: 2px; }
+  .sp-field { display: grid; gap: .35rem; font-size: .85rem; font-weight: 600; color: var(--text); }
+  .sp-field small { font-weight: 400; color: var(--faint); font-size: .76rem; }
+  .sp-field textarea, .sp-field input { width: 100%; padding: .7rem .85rem; border: 1px solid var(--line-2); border-radius: 10px; background: var(--panel); color: var(--text); font: inherit; font-weight: 400; font-size: .92rem; resize: vertical; }
+  .sp-field textarea:focus, .sp-field input:focus { outline: 2px solid var(--amber); outline-offset: 1px; border-color: transparent; }
+  .sp-field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .sp-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .sp-review-form .sp-btn { justify-self: start; }
+  .sp-review-form__status { margin: 0; min-height: 1.4em; font-size: .86rem; color: var(--muted); }
+  .sp-review-form__status.is-error { color: #c2410c; }
+  :global([data-theme='dark']) .sp-review-form__status.is-error { color: #fb923c; }
+  .sp-reviews { grid-column: 1 / -1; padding-top: 1rem; }
+  .sp-reviews__title { margin-bottom: 1.2rem; font-size: 1.1rem; }
+  .sp-reviews__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+  .sp-reviews__list :global(li) { display: flex; flex-direction: column; gap: .6rem; padding: 1.3rem 1.4rem; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+  .sp-reviews__list :global(.sp-r__stars) { color: var(--amber); letter-spacing: .12em; font-size: .95rem; }
+  .sp-reviews__list :global(.sp-r__text) { margin: 0; color: var(--text); font-size: .92rem; line-height: 1.75; white-space: pre-line; overflow-wrap: anywhere; }
+  .sp-reviews__list :global(.sp-r__who) { margin: auto 0 0; color: var(--faint); font-size: .78rem; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
   /* pricing */
   .sp-pricing { padding: clamp(4rem, 8vw, 7rem) 0; }
@@ -858,6 +959,7 @@ const productSchema = {
     .sp-safe__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .sp-faq { grid-template-columns: 1fr; gap: 1.5rem; }
     .sp-proof { grid-template-columns: 1fr; }
+    .sp-field-row { grid-template-columns: 1fr; }
   }
   @media (max-width: 720px) {
     .sp-nav__links { display: none; }
@@ -886,6 +988,73 @@ const productSchema = {
 
 <script>
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ── 評價：讀取已通過的評價、送出新評價 ── */
+  const reviewBox = document.querySelector<HTMLElement>('[data-reviews]');
+  if (reviewBox) {
+    const msg = JSON.parse(reviewBox.dataset.msg || '{}') as Record<string, string>;
+    const loc = reviewBox.dataset.locale === 'zh' ? 'zh' : 'en';
+    const MIN_FOR_AVERAGE = 5;
+    const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(5 - n);
+
+    fetch('/api/reviews?product=spectra-studio')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data: { count: number; average: number | null; reviews: { rating: number; comment: string; name: string; field: string; created_at: string }[] } | null) => {
+        if (!data) return;
+        if (data.count >= MIN_FOR_AVERAGE && data.average) {
+          reviewBox.querySelector<HTMLElement>('[data-stat-downloads]')!.hidden = true;
+          const box = reviewBox.querySelector<HTMLElement>('[data-stat-rating]')!;
+          box.hidden = false;
+          box.querySelector('[data-avg]')!.textContent = data.average.toFixed(1);
+          box.querySelector<HTMLElement>('[data-avg-fill]')!.style.setProperty('--pct', `${(data.average / 5) * 100}%`);
+          box.querySelector('[data-review-count]')!.textContent = String(data.count);
+        }
+        if (!data.reviews.length) return;
+        const list = reviewBox.querySelector<HTMLUListElement>('[data-review-list]')!;
+        const fmt = new Intl.DateTimeFormat(loc === 'zh' ? 'zh-TW' : 'en', { year: 'numeric', month: 'short' });
+        for (const r of data.reviews) {
+          const li = document.createElement('li');
+          const s = document.createElement('p'); s.className = 'sp-r__stars'; s.textContent = stars(r.rating);
+          s.setAttribute('aria-label', `${r.rating} / 5`);
+          const t = document.createElement('p'); t.className = 'sp-r__text'; t.textContent = r.comment;
+          const w = document.createElement('p'); w.className = 'sp-r__who';
+          w.textContent = [r.name || msg.anonymous, r.field, fmt.format(new Date(r.created_at))].filter(Boolean).join(' · ');
+          li.append(s, t, w);
+          list.append(li);
+        }
+        reviewBox.querySelector<HTMLElement>('[data-review-list-wrap]')!.hidden = false;
+      })
+      .catch(() => { /* 讀不到評價時維持顯示下載數 */ });
+
+    const form = reviewBox.querySelector<HTMLFormElement>('[data-review-form]');
+    const status = reviewBox.querySelector<HTMLElement>('[data-review-status]');
+    form?.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!status) return;
+      const fd = new FormData(form);
+      const rating = Number(fd.get('rating'));
+      const comment = String(fd.get('comment') || '').trim();
+      const show = (text: string, error = false) => { status.textContent = text; status.classList.toggle('is-error', error); };
+      if (!rating) return show(msg.errRating, true);
+      if ([...comment].length < 10) return show(msg.errComment, true);
+      const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+      button.disabled = true; button.textContent = msg.sending; show('');
+      try {
+        const res = await fetch('/api/reviews', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ product: 'spectra-studio', rating, comment, field: fd.get('field'), name: fd.get('name'), website: fd.get('website'), locale: loc }),
+        });
+        if (res.ok) { form.reset(); show(msg.thanks); }
+        else if (res.status === 429) show(msg.errRate, true);
+        else show(msg.errGeneric, true);
+      } catch {
+        show(msg.errGeneric, true);
+      } finally {
+        button.disabled = false; button.textContent = msg.submit;
+      }
+    });
+  }
 
   /* ── 下載數：進入畫面時從 0 數到實際數字 ── */
   const countEl = document.querySelector<HTMLElement>('[data-count]');
