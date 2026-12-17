@@ -11,7 +11,7 @@ import sizeImage from '../../assets/spectra-studio/feature-size.png';
 import xrdOutput from '../../assets/spectra-studio/figure-aln.png';
 import { withSlash } from '../../lib/seo';
 import NewsletterSignup from '../../components/NewsletterSignup.astro';
-import { SPECTRA, buyUrl, downloadPagePath } from '../../lib/spectra';
+import { SPECTRA, buyUrl, downloadPagePath, feedbackUrl, getDownloadCount } from '../../lib/spectra';
 
 export function getStaticPaths() {
   return (['zh', 'en'] as Locale[]).map((locale) => ({ params: { locale } }));
@@ -28,6 +28,8 @@ const PORTABLE_URL = SPECTRA.portableUrl;
 const RELEASE_URL = SPECTRA.releaseUrl;
 const RELEASES_URL = SPECTRA.releasesUrl;
 const BUY_URL = buyUrl('product-page');
+const FEEDBACK_URL = feedbackUrl(locale);
+const DOWNLOADS = await getDownloadCount();
 const GITHUB_URL = 'https://github.com/hujerry96';
 const ISSUES_URL = SPECTRA.issuesUrl;
 const SETUP_SHA = SPECTRA.setupSha;
@@ -125,6 +127,11 @@ const content = {
       { q: '購買 Pro 後需要重新下載嗎？', a: '不用。同一個安裝檔包含 Free 與 Pro。付款後把 Polar 寄來的金鑰貼進程式即可解鎖。' },
       { q: '目前支援 macOS 或 Linux 嗎？', a: '目前正式版支援 Windows 10 / 11 64 位元。macOS 仍在評估中。' },
     ],
+    proofLabel: '次下載',
+    proofNote: 'GitHub Releases 上各版本安裝檔的累積下載次數，包含版本更新。',
+    feedbackTitle: '用過了嗎？說說它幫上了什麼忙。',
+    feedbackBody: '你的使用心得會直接影響下一版要做什麼。同意公開的心得會放在這一頁，也可以匿名。',
+    feedbackCta: '分享使用心得',
     finalKicker: '開始你的下一張研究圖',
     finalTitle: '讓數據，說出更清楚的故事。',
     finalBody: '下載免費版，載入你的第一份光譜。需要進階分析時，再解鎖 Pro。',
@@ -230,6 +237,11 @@ const content = {
       { q: 'Do I need another installer after buying Pro?', a: 'No. Free and Pro are in the same installer. Paste the key delivered by Polar into the application to unlock Pro.' },
       { q: 'Does it support macOS or Linux?', a: 'The current release supports 64-bit Windows 10 and 11. A macOS build is still under evaluation.' },
     ],
+    proofLabel: 'downloads',
+    proofNote: 'Total installer downloads across all versions on GitHub Releases, updates included.',
+    feedbackTitle: 'Used it already? Tell us what it helped with.',
+    feedbackBody: 'Your experience shapes what the next version does. With your permission, we will quote it on this page, anonymously if you prefer.',
+    feedbackCta: 'Share your experience',
     finalKicker: 'YOUR NEXT FIGURE STARTS HERE',
     finalTitle: 'Give your data a clearer story.',
     finalBody: 'Download Free and load your first spectrum. Unlock Pro when your research needs deeper analysis.',
@@ -452,6 +464,19 @@ const productSchema = {
             </article>
           ))}
         </div>
+      </div>
+    </section>
+
+    <!-- ── 下載數與使用心得邀請（收到真實評價後改成評價區）── -->
+    <section class="sp-wrap sp-proof" aria-labelledby="proof-title" data-proof>
+      <div class="sp-proof__stat">
+        <p class="sp-proof__num"><span data-count={DOWNLOADS}>{DOWNLOADS}</span>+ <span class="sp-proof__label">{c.proofLabel}</span></p>
+        <p class="sp-proof__note">{c.proofNote}</p>
+      </div>
+      <div class="sp-proof__ask">
+        <h2 id="proof-title" class="sp-proof__title">{c.feedbackTitle}</h2>
+        <p class="sp-sub">{c.feedbackBody}</p>
+        <a class="sp-btn sp-btn--ghost" href={FEEDBACK_URL} target="_blank" rel="noopener noreferrer">{c.feedbackCta}</a>
       </div>
     </section>
 
@@ -743,6 +768,14 @@ const productSchema = {
   .sp-tile--0 h3 { font-size: 1.5rem; letter-spacing: -.02em; }
   .sp-tile p { margin: 0; color: var(--muted); font-size: .86rem; line-height: 1.75; }
 
+  /* 下載數與心得邀請 */
+  .sp-proof { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; padding: clamp(3.5rem, 7vw, 6rem) 0; border-top: 1px solid var(--line); }
+  .sp-proof__num { margin: 0 0 .8rem; font-family: var(--font-display); font-size: clamp(4rem, 2rem + 7vw, 7.5rem); font-weight: 650; line-height: .95; letter-spacing: -.06em; font-variant-numeric: tabular-nums; color: var(--text); }
+  .sp-proof__label { font-family: var(--font-body); font-size: clamp(1rem, .8rem + .6vw, 1.35rem); font-weight: 500; letter-spacing: 0; color: var(--muted); }
+  .sp-proof__note { max-width: 26rem; margin: 0; color: var(--faint); font-size: .8rem; line-height: 1.7; }
+  .sp-proof__title { margin-bottom: .8rem; font-family: var(--font-display); font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.1rem); font-weight: 650; line-height: 1.2; letter-spacing: -.03em; text-wrap: balance; }
+  .sp-proof__ask .sp-sub { margin-bottom: 1.5rem; }
+
   /* pricing */
   .sp-pricing { padding: clamp(4rem, 8vw, 7rem) 0; }
   .sp-plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; max-width: 940px; margin: 3rem auto 0; }
@@ -824,6 +857,7 @@ const productSchema = {
     .sp-tile--0 { grid-row: auto; }
     .sp-safe__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .sp-faq { grid-template-columns: 1fr; gap: 1.5rem; }
+    .sp-proof { grid-template-columns: 1fr; }
   }
   @media (max-width: 720px) {
     .sp-nav__links { display: none; }
@@ -852,6 +886,25 @@ const productSchema = {
 
 <script>
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ── 下載數：進入畫面時從 0 數到實際數字 ── */
+  const countEl = document.querySelector<HTMLElement>('[data-count]');
+  if (countEl && !reduceMotion && 'IntersectionObserver' in window) {
+    const target = Number(countEl.dataset.count) || 0;
+    countEl.textContent = '0';
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      const start = performance.now();
+      const step = (now: number) => {
+        const t = Math.min(1, (now - start) / 1400);
+        countEl.textContent = String(Math.round(target * (1 - Math.pow(1 - t, 3))));
+        if (t < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }, { threshold: 0.6 });
+    io.observe(countEl);
+  }
 
   /* ── SHA-256 複製 ── */
   const toast = document.querySelector<HTMLElement>('.copy-toast');
