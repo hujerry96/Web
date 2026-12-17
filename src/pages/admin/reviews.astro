@@ -1,5 +1,5 @@
 ---
-// 評價審核頁（不進索引、不進 sitemap）。密碼是 Cloudflare Pages 的 ADMIN_PASSWORD secret。
+// 評價管理頁（不進索引、不進 sitemap）。一般評價自動公開，這裡處理可疑評價與事後下架。密碼是 Cloudflare Pages 的 ADMIN_PASSWORD secret。
 ---
 <!doctype html>
 <html lang="zh-Hant">
@@ -49,7 +49,7 @@
     </div>
     <p class="msg" id="msg" role="status" aria-live="polite"></p>
     <ul id="list"></ul>
-    <p class="note">只能因為垃圾訊息、與產品無關、辱罵或洩漏個資而退回評價；不要因為星數低就退回。</p>
+    <p class="note">一般評價會自動公開；含網址、email、大量重複字元或廣告字詞的評價會留在「待審核」。<br />只能因為垃圾訊息、與產品無關、辱罵或洩漏個資而退回或取消公開；不要因為星數低就退回。</p>
   </main>
   <script>
     const KEY = 'hulab-admin-pw';

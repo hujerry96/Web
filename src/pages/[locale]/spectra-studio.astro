@@ -129,7 +129,7 @@ const content = {
     proofLabel: '次下載',
     proofNote: 'GitHub Releases 上各版本安裝檔的累積下載次數，包含版本更新。',
     feedbackTitle: '用過了嗎？留下你的評價。',
-    feedbackBody: '你的評價會直接影響下一版要做什麼。送出後經過審核就會顯示在這一頁，不需要註冊，也不收集 email。',
+    feedbackBody: '你的評價會直接影響下一版要做什麼。送出後會直接顯示在這一頁，不需要註冊，也不收集 email。',
     ratingLegend: '你給幾顆星？',
     starLabels: ['1 顆星：很不滿意', '2 顆星：不太滿意', '3 顆星：普通', '4 顆星：滿意', '5 顆星：非常滿意'],
     commentLabel: '使用心得',
@@ -139,7 +139,8 @@ const content = {
     nameLabel: '顯示名稱（選填，留空會顯示為匿名）',
     submit: '送出評價',
     sending: '送出中…',
-    thanks: '感謝你的評價！審核通過後會顯示在這一頁。',
+    thanks: '感謝你的評價！這則評價需要人工確認，確認後會顯示在這一頁。',
+    thanksPublished: '感謝你的評價！已經顯示在下方。',
     errRating: '請先選擇星等。',
     errComment: '心得請至少寫 10 個字。',
     errRate: '今天已經送出太多次評價，請明天再試。',
@@ -256,7 +257,7 @@ const content = {
     proofLabel: 'downloads',
     proofNote: 'Total installer downloads across all versions on GitHub Releases, updates included.',
     feedbackTitle: 'Used it already? Leave a review.',
-    feedbackBody: 'Your review shapes what the next version does. It appears on this page once it has been checked. No sign-up and no email needed.',
+    feedbackBody: 'Your review shapes what the next version does. It appears on this page as soon as you send it. No sign-up and no email needed.',
     ratingLegend: 'Your rating',
     starLabels: ['1 star: very dissatisfied', '2 stars: dissatisfied', '3 stars: okay', '4 stars: satisfied', '5 stars: very satisfied'],
     commentLabel: 'Your review',
@@ -266,7 +267,8 @@ const content = {
     nameLabel: 'Display name (optional; left blank shows as anonymous)',
     submit: 'Submit review',
     sending: 'Sending…',
-    thanks: 'Thank you! Your review will appear here once it has been checked.',
+    thanks: 'Thank you! This review needs a quick manual check and will appear here after that.',
+    thanksPublished: 'Thank you! Your review is now shown below.',
     errRating: 'Please choose a star rating.',
     errComment: 'Please write at least 10 characters.',
     errRate: 'You have sent several reviews today. Please try again tomorrow.',
@@ -500,9 +502,9 @@ const productSchema = {
       </div>
     </section>
 
-    <!-- ── 評價：滿 5 則評價才顯示平均星數，之前先顯示下載數；評價經審核才公開 ── -->
+    <!-- ── 評價：滿 5 則評價才顯示平均星數，之前先顯示下載數；一般評價直接公開，可疑內容留待審核 ── -->
     <section class="sp-wrap sp-proof" id="reviews" aria-labelledby="proof-title" data-reviews data-locale={locale}
-      data-msg={JSON.stringify({ sending: c.sending, submit: c.submit, thanks: c.thanks, errRating: c.errRating, errComment: c.errComment, errRate: c.errRate, errGeneric: c.errGeneric, anonymous: c.anonymous })}>
+      data-msg={JSON.stringify({ sending: c.sending, submit: c.submit, thanks: c.thanks, thanksPublished: c.thanksPublished, errRating: c.errRating, errComment: c.errComment, errRate: c.errRate, errGeneric: c.errGeneric, anonymous: c.anonymous })}>
       <div class="sp-proof__stat">
         <div data-stat-downloads>
           <p class="sp-proof__num"><span data-count={DOWNLOADS}>{DOWNLOADS}</span>+ <span class="sp-proof__label">{c.proofLabel}</span></p>
@@ -996,10 +998,24 @@ const productSchema = {
     const loc = reviewBox.dataset.locale === 'zh' ? 'zh' : 'en';
     const MIN_FOR_AVERAGE = 5;
     const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(5 - n);
+    type Review = { rating: number; comment: string; name: string; field: string; created_at: string };
+    const list = reviewBox.querySelector<HTMLUListElement>('[data-review-list]')!;
+    const listWrap = reviewBox.querySelector<HTMLElement>('[data-review-list-wrap]')!;
+    const fmt = new Intl.DateTimeFormat(loc === 'zh' ? 'zh-TW' : 'en', { year: 'numeric', month: 'short' });
+    const renderReview = (r: Review) => {
+      const li = document.createElement('li');
+      const s = document.createElement('p'); s.className = 'sp-r__stars'; s.textContent = stars(r.rating);
+      s.setAttribute('aria-label', `${r.rating} / 5`);
+      const t = document.createElement('p'); t.className = 'sp-r__text'; t.textContent = r.comment;
+      const w = document.createElement('p'); w.className = 'sp-r__who';
+      w.textContent = [r.name || msg.anonymous, r.field, fmt.format(new Date(r.created_at))].filter(Boolean).join(' · ');
+      li.append(s, t, w);
+      return li;
+    };
 
     fetch('/api/reviews?product=spectra-studio')
       .then((r) => (r.ok ? r.json() : null))
-      .then((data: { count: number; average: number | null; reviews: { rating: number; comment: string; name: string; field: string; created_at: string }[] } | null) => {
+      .then((data: { count: number; average: number | null; reviews: Review[] } | null) => {
         if (!data) return;
         if (data.count >= MIN_FOR_AVERAGE && data.average) {
           reviewBox.querySelector<HTMLElement>('[data-stat-downloads]')!.hidden = true;
@@ -1010,19 +1026,8 @@ const productSchema = {
           box.querySelector('[data-review-count]')!.textContent = String(data.count);
         }
         if (!data.reviews.length) return;
-        const list = reviewBox.querySelector<HTMLUListElement>('[data-review-list]')!;
-        const fmt = new Intl.DateTimeFormat(loc === 'zh' ? 'zh-TW' : 'en', { year: 'numeric', month: 'short' });
-        for (const r of data.reviews) {
-          const li = document.createElement('li');
-          const s = document.createElement('p'); s.className = 'sp-r__stars'; s.textContent = stars(r.rating);
-          s.setAttribute('aria-label', `${r.rating} / 5`);
-          const t = document.createElement('p'); t.className = 'sp-r__text'; t.textContent = r.comment;
-          const w = document.createElement('p'); w.className = 'sp-r__who';
-          w.textContent = [r.name || msg.anonymous, r.field, fmt.format(new Date(r.created_at))].filter(Boolean).join(' · ');
-          li.append(s, t, w);
-          list.append(li);
-        }
-        reviewBox.querySelector<HTMLElement>('[data-review-list-wrap]')!.hidden = false;
+        for (const r of data.reviews) list.append(renderReview(r));
+        listWrap.hidden = false;
       })
       .catch(() => { /* 讀不到評價時維持顯示下載數 */ });
 
@@ -1045,7 +1050,17 @@ const productSchema = {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ product: 'spectra-studio', rating, comment, field: fd.get('field'), name: fd.get('name'), website: fd.get('website'), locale: loc }),
         });
-        if (res.ok) { form.reset(); show(msg.thanks); }
+        if (res.ok) {
+          const data = await res.json().catch(() => ({})) as { status?: string; review?: Review };
+          form.reset();
+          if (data.status === 'approved' && data.review) {
+            list.prepend(renderReview(data.review));
+            listWrap.hidden = false;
+            show(msg.thanksPublished);
+          } else {
+            show(msg.thanks);
+          }
+        }
         else if (res.status === 429) show(msg.errRate, true);
         else show(msg.errGeneric, true);
       } catch {
