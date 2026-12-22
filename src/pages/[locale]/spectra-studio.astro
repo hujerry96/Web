@@ -31,8 +31,8 @@ export function getStaticPaths() {
 const { locale } = Astro.params as { locale: Locale };
 const isZh = locale === 'zh';
 const path = `/${locale}/spectra-studio`;
-const promoVideo = `/videos/spectra-studio-film-v226-${locale}.mp4`;
-const promoPoster = `/videos/spectra-studio-film-v226-${locale}-poster.jpg`;
+const promoVideo = `/videos/spectra-studio-film-v227-${locale}.mp4`;
+const promoPoster = `/videos/spectra-studio-film-v227-${locale}-poster.jpg`;
 // 截圖依頁面語言切換，中文頁看到中文介面
 const appScreenshot = isZh ? appZh : appEn;
 const [peakFitImage, taucImage, phaseImage, sizeImage] = isZh ? [fitZh, taucZh, millerZh, sizeZh] : [fitEn, taucEn, millerEn, sizeEn];
@@ -98,19 +98,19 @@ const content = {
       { number: '02', title: '清理與分析', body: '分析分頁以功能卡片呈現：自動尋峰、分峰擬合、晶粒尺寸、Miller 指數與 Tauc 能隙，每項都附一句說明與前置提示。' },
       { number: '03', title: '匯出論文圖', body: '選一種出圖風格，或套用 Nature、ACS、Elsevier 樣式，按 Ctrl+E 預覽最終像素、列印尺寸與檔案大小再匯出。免費版 PNG/JPG，Pro 另有 PDF、SVG、EPS、TIFF。' },
     ],
-    outputAlt: 'Spectra Studio 實際匯出的 AlN-Cu 複合材料 XRD 圖，兩種材料分別以圓點與方塊標示 hkl',
+    outputAlt: 'Spectra Studio 實際匯出的 XRD 圖：AlN-Cu、AlN 與 Cu 三條曲線，下方為兩張 PDF# 標準卡，峰上以同色符號標示 hkl',
     resultsKicker: 'Pro 分析功能',
     resultsTitle: '讓圖表背後的分析，同樣清楚。',
     resultsBody: '需要進階分析時再升級。免費版仍可完整處理日常繪圖流程。',
     features: [
       { title: '分峰擬合', body: 'Gaussian、Lorentzian 與混合峰型，初始值自動估計，只擬合選定範圍；輸出峰位、FWHM、面積、R² 與殘差。', alt: 'Spectra Studio 分峰擬合對話框：AlN 四峰 Gaussian 擬合，R² = 0.98' },
       { title: 'Scherrer 與 Williamson-Hall', body: '逐峰計算晶粒尺寸，可勾選排除雜訊峰；多峰 W-H 估算微應變，擬合不穩定時會明確提醒。', alt: 'Spectra Studio 晶粒尺寸對話框：Scherrer 表格與 Williamson-Hall 圖' },
-      { title: '材料辨識與 Miller 指數', body: '自動建議最吻合的材料，複合樣品也能找出第二種材料，並分別精修晶格常數；hkl 標註直接放上圖。', alt: 'Spectra Studio Miller 指數對話框：AlN-Cu 複合樣品，12 個峰中標定 11 個，並列出兩種材料的晶格常數' },
+      { title: '材料辨識與 Miller 指數', body: '有 PDF# 標準卡就直接標上卡片裡的 hkl；沒有卡片時，自動建議最吻合的材料，複合樣品也能找出第二種，並分別精修晶格常數。', alt: 'Spectra Studio 圖表預覽：載入 AlN 與 Cu 標準卡後，AlN-Cu 複合樣品的 10 個峰直接標上卡片裡的 hkl' },
       { title: 'Tauc 能隙', body: '%T、%R 或吸光度都能直接分析，自動換算吸收量並選出合理的線性區；可切換直接或間接能隙。', alt: 'Spectra Studio Tauc 能隙對話框：吸收邊線性外插 Eg = 3.81 eV，R² = 0.97' },
     ],
     demoKicker: '60 秒產品影片',
     demoTitle: '看看你的下一個研究工作流程。',
-    demoBody: '60 秒看完 2.2.6 版，全程使用軟體實際畫面：拖入數據自動出圖、六種風格一鍵切換、複合樣品標定、分峰擬合、晶粒尺寸與能隙，最後預覽並匯出。',
+    demoBody: '60 秒看完 Spectra Studio，全程使用軟體實際畫面：拖入數據自動出圖、六種風格一鍵切換、複合樣品標定、分峰擬合、晶粒尺寸與能隙，最後預覽並匯出。',
     videoFallback: '瀏覽器無法播放影片，請直接下載影片。',
     securityKicker: '透明交付',
     securityTitle: '安心下載，清楚知道軟體如何運作。',
@@ -243,19 +243,19 @@ const content = {
       { number: '02', title: 'Clean and analyze', body: 'Analysis cards for peak detection, fitting, crystallite size, Miller indices, and Tauc bandgap, each with a one-line explanation and prerequisite hints.' },
       { number: '03', title: 'Export the paper figure', body: 'Pick a figure look or a Nature, ACS, or Elsevier style, then press Ctrl+E to preview final pixels, print size, and file size. Free exports PNG/JPG; Pro adds PDF, SVG, EPS, and TIFF.' },
     ],
-    outputAlt: 'XRD figure of an AlN-Cu composite exported by Spectra Studio, with hkl labels marked by dots and squares for each material',
+    outputAlt: 'XRD figure exported by Spectra Studio: AlN-Cu, AlN and Cu patterns above two PDF# reference cards, with hkl labels in matching colors',
     resultsKicker: 'Pro analysis',
     resultsTitle: 'Clear figures. Deeper analysis.',
     resultsBody: 'Upgrade only when you reach an advanced-analysis bottleneck. The free edition still covers everyday plotting.',
     features: [
       { title: 'Peak fitting', body: 'Gaussian, Lorentzian, and mixed profiles with automatic initial guesses, fitted only within your range: position, FWHM, area, R², and residuals.', alt: 'Spectra Studio peak fitting dialog: four-peak Gaussian fit of AlN, R² = 0.98' },
       { title: 'Scherrer & Williamson-Hall', body: 'Per-peak crystallite size with tick boxes to exclude noisy peaks; multi-peak W-H estimates microstrain and warns when the fit is unstable.', alt: 'Spectra Studio crystallite size dialog with Scherrer table and Williamson-Hall plot' },
-      { title: 'Material ID & Miller indices', body: 'Suggests the best-matching material, finds a second one in composite samples, refines each lattice separately, and places hkl labels on the figure.', alt: 'Spectra Studio Miller dialog indexing 11 of 12 peaks in an AlN-Cu composite and listing both lattices' },
+      { title: 'Material ID & Miller indices', body: 'Labels hkl straight from your PDF# cards. Without cards, it suggests the best-matching material, finds a second one in composite samples, and refines each lattice separately.', alt: 'Spectra Studio figure preview: with AlN and Cu reference cards loaded, 10 peaks of an AlN-Cu composite carry the hkl values from the cards' },
       { title: 'Tauc bandgap', body: 'Works with %T, %R, or absorbance: converts to absorption, picks a physical linear region, and switches between direct and indirect gaps.', alt: 'Spectra Studio Tauc dialog: linear extrapolation of the absorption edge, Eg = 3.81 eV, R² = 0.97' },
     ],
     demoKicker: 'THE 60-SECOND PRODUCT FILM',
     demoTitle: 'Meet your next research workflow.',
-    demoBody: 'Version 2.2.6 in 60 seconds, all recorded in the app: drop in data and get a figure, switch between six looks, index a composite sample, fit peaks, calculate crystallite size and bandgap, then preview and export.',
+    demoBody: 'Spectra Studio in 60 seconds, all recorded in the app: drop in data and get a figure, switch between six looks, index a composite sample, fit peaks, calculate crystallite size and bandgap, then preview and export.',
     videoFallback: 'Your browser cannot play this video. Download the video instead.',
     securityKicker: 'Transparent delivery',
     securityTitle: 'A transparent tool for your research.',
@@ -501,10 +501,7 @@ const productSchema = {
           </video>
         </div>
         <p class="sp-film__credit">
-          {isZh ? '配樂：' : 'Music: '}
-          <a href="https://www.scottbuckley.com.au/library/helios/" target="_blank" rel="noopener noreferrer">“Helios”, Scott Buckley</a>
-          {', '}<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
-          {isZh ? '。' : '. '}<a href={withBase(guidePath)}>{c.fullGuide}</a>
+          <a href={withBase(guidePath)}>{c.fullGuide}</a>
         </p>
       </div>
     </section>
@@ -905,8 +902,9 @@ const productSchema = {
   .sp-flow__step h3 { margin-bottom: .6rem; font-size: 1.35rem; letter-spacing: -.02em; }
   .sp-flow__step p { color: var(--muted); line-height: 1.8; font-size: .95rem; max-width: 30rem; }
   .sp-flow__stage { position: relative; }
-  .sp-flow__screen { position: sticky; top: 30vh; display: grid; border-radius: 14px; overflow: hidden; border: 1px solid var(--line-2); background: #fff; box-shadow: 0 40px 100px -30px var(--sh-1), 0 0 60px -20px rgba(var(--glow-rgb), .4); }
-  .sp-flow__screen :global(img) { grid-area: 1 / 1; width: 100%; height: auto; align-self: center; opacity: 0; transform: scale(1.03); transition: opacity .7s var(--ease-out), transform 1.2s var(--ease-out); }
+  .sp-flow__screen { position: sticky; top: 30vh; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); aspect-ratio: 1600 / 1236; border-radius: 14px; overflow: hidden; border: 1px solid var(--line-2); background: #fff; box-shadow: 0 40px 100px -30px var(--sh-1), 0 0 60px -20px rgba(var(--glow-rgb), .4); }
+  .sp-flow__screen :global(img) { grid-area: 1 / 1; width: 100%; height: 100%; object-fit: contain; opacity: 0; transform: scale(1.03); transition: opacity .7s var(--ease-out), transform 1.2s var(--ease-out); }
+  .sp-flow__screen :global(img[data-shot='2']) { padding: 2.5%; }
   .sp-flow__screen :global(img.is-on) { opacity: 1; transform: none; }
   .sp-flow__mobile { display: none; }
 

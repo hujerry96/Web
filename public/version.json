@@ -1,6 +1,6 @@
 {
-  "version": "2.2.6",
-  "url": "https://github.com/hujerry96/Web/releases/download/v2.2.6/SpectraStudio-Setup-v2.2.6.exe",
-  "notes": "v2.2.6：新增六種一鍵出圖風格，樣品名稱自動避開曲線，多筆數據自動堆疊。米勒指數支援兩種材料的複合樣品，自動尋峰不再把雜訊當成峰，匯出預覽與存檔一致。介面全面更新。已啟用的授權與試用會保留。",
+  "version": "2.2.7",
+  "url": "https://github.com/hujerry96/Web/releases/download/v2.2.7/SpectraStudio-Setup-v2.2.7.exe",
+  "notes": "v2.2.7：把 PDF# 標準卡和數據一起拖進來就能出圖，每張卡一列，並自動標上物相符號。米勒指數直接使用標準卡檔案裡的 hkl，不必再選材料。修正 Jade 標準卡讀不到 hkl 的問題。已啟用的授權與試用會保留。",
   "mandatory": false
 }

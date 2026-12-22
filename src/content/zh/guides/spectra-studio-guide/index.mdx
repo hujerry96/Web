@@ -105,7 +105,7 @@ import gallery10 from './gallery-10.png';
 
 ## 成品展示：畫出來長這樣
 
-以下 10 張都由 2.2.6 版直接匯出，沒有另外修圖。數據涵蓋 XRD、FTIR、UV-Vis 與 DSC/TGA。
+以下 10 張都由軟體直接匯出，沒有另外修圖。數據涵蓋 XRD、FTIR、UV-Vis 與 DSC/TGA。
 
 <div data-spectra-gallery="true" style={{ columns: '3 260px', columnGap: '0.9rem', margin: '1rem 0 1.5rem' }}>
   <figure style={{ breakInside: 'avoid', margin: '0 0 0.9rem', borderRadius: '12px', overflow: 'hidden', border: '1px solid var(--color-border)', background: '#fff', boxShadow: '0 6px 20px rgba(15,23,42,0.08)' }}>
@@ -193,12 +193,10 @@ import gallery10 from './gallery-10.png';
 
 <a id="demo"></a>
 
-<video controls playsinline data-lazy-video preload="none" poster={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/videos/spectra-studio-film-v226-zh-poster.jpg`} style={{ width: '100%', borderRadius: '12px', border: '1px solid var(--color-border)', background: '#000' }}>
-  <source src={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/videos/spectra-studio-film-v226-zh.mp4`} type="video/mp4" />
-  您的瀏覽器不支援影片播放，可直接<a href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/videos/spectra-studio-film-v226-zh.mp4`}>下載影片</a>。
+<video controls playsinline data-lazy-video preload="none" poster={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/videos/spectra-studio-film-v227-zh-poster.jpg`} style={{ width: '100%', borderRadius: '12px', border: '1px solid var(--color-border)', background: '#000' }}>
+  <source src={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/videos/spectra-studio-film-v227-zh.mp4`} type="video/mp4" />
+  您的瀏覽器不支援影片播放，可直接<a href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/videos/spectra-studio-film-v227-zh.mp4`}>下載影片</a>。
 </video>
-
-<p style={{ fontSize: '0.75rem' }}>配樂：<a href="https://www.scottbuckley.com.au/library/helios/">“Helios” by Scott Buckley</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
 
 <a id="free"></a>
 
@@ -315,9 +313,9 @@ import gallery10 from './gallery-10.png';
 
 ### Step 5：選出圖風格
 
-在「外觀」分頁點一張縮圖，整張圖立刻換好。也可以套用 Nature / ACS / Elsevier 樣式，再細調配色、字型、線寬與圖例。Pro 額外支援 Miller 指數標註，複合樣品會用 ● 和 ■ 區分兩種材料。
+在「外觀」分頁點一張縮圖，整張圖立刻換好。也可以套用 Nature / ACS / Elsevier 樣式，再細調配色、字型、線寬與圖例。Pro 額外支援 Miller 指數標註，複合樣品會用不同符號區分各材料。
 
-![AlN-Cu 複合材料的 XRD 圖，兩種材料的 Miller 指數分別標示](./scene_4_style_miller.png)
+![載入 AlN 與 Cu 標準卡後，AlN-Cu 複合材料的峰直接標上卡片裡的 Miller 指數](./scene_4_style_miller.png)
 
 ### Step 6：匯出
 
@@ -376,7 +374,7 @@ v2.1 新增 **UV-Vis 光譜**支援（波長 nm 自動偵測）。載入吸收�
 | RAMAN | .txt / .xy / .csv | 與 XRD 相同載入流程 |
 | UV-Vis 吸收 | .txt / .xy / .csv | 波長 nm 自動偵測（190–1200 nm），供 Tauc 分析 |
 | DSC / TGA | .xlsx / .xls | 直接讀取 Excel 工作表 |
-| PDF# 參考卡 | 內建格式 | 與樣品疊圖對照峰位（免費版可用） |
+| PDF# 標準卡 | Jade 等匯出的 `.txt` | 和數據一起拖進視窗：每張卡一列，自動在樣品峰上標 ●◆■▲ 物相符號（免費版可用） |
 
 ### 峰值分析
 
@@ -388,6 +386,8 @@ v2.1 新增 **UV-Vis 光譜**支援（波長 nm 自動偵測）。載入吸收�
 ### 材料辨識與 Miller 指數（Pro）
 
 依樣品峰位從內建材料中建議最吻合的一種，套用消光規則後把 Miller 指數 (hkl) 標在峰上，也可以自己選材料。複合樣品會再找出第二種材料，並分別精修晶格常數。這項功能不會自動拿匯入的 PDF# 參考卡做相鑑定；物相請疊上參考卡或查文獻確認。
+
+手上有 PDF# 標準卡時更簡單：把卡片檔拖進來，按「米勒標定」，就會直接標上檔案裡的 (hkl)，不用選材料或輸入晶格常數。主要強線對不上的卡片不會標，並會在狀態列列出。
 
 ### 期刊樣式
 
@@ -436,8 +436,8 @@ Spectra Studio 只有兩種版本：**免費版**與 **Pro**——兩者都在�
 
 ## 安裝與下載
 
-- **安裝程式（建議）**：[下載 SpectraStudio-Setup-v2.2.6.exe（120 MB）](/zh/spectra-studio/download/)——雙擊安裝到目前使用者目錄（不需管理員權限），含開始功能表捷徑與解除安裝程式
-- **免安裝版**：[下載 SpectraStudio-v2.2.6-portable.exe（120 MB）](/zh/spectra-studio/download/?edition=portable)——雙擊直接執行，不需安裝
+- **安裝程式（建議）**：[下載 SpectraStudio-Setup-v2.2.7.exe（120 MB）](/zh/spectra-studio/download/)——雙擊安裝到目前使用者目錄（不需管理員權限），含開始功能表捷徑與解除安裝程式
+- **免安裝版**：[下載 SpectraStudio-v2.2.7-portable.exe（120 MB）](/zh/spectra-studio/download/?edition=portable)——雙擊直接執行，不需安裝
 - **Release 頁面**：[GitHub 全部版本](https://github.com/hujerry96/Web/releases)——最新版本永遠先發布在這裡
 - **系統**：Windows 10 / 11（64 位元）。安裝檔約 120 MB，不需要 Python 或任何執行環境
 - **驗證完整性**（建議）：每個 release 頁面都列出安裝檔的 SHA-256 檢查碼。在 PowerShell 執行：

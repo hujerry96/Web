@@ -105,7 +105,7 @@ import gallery10 from './gallery-10.png';
 
 ## Gallery: What Comes Out
 
-All ten figures were exported straight from version 2.2.6 with no retouching. The data covers XRD, FTIR, UV-Vis and DSC/TGA.
+All ten figures were exported straight from the app with no retouching. The data covers XRD, FTIR, UV-Vis and DSC/TGA.
 
 <div data-spectra-gallery="true" style={{ columns: '3 260px', columnGap: '0.9rem', margin: '1rem 0 1.5rem' }}>
   <figure style={{ breakInside: 'avoid', margin: '0 0 0.9rem', borderRadius: '12px', overflow: 'hidden', border: '1px solid var(--color-border)', background: '#fff', boxShadow: '0 6px 20px rgba(15,23,42,0.08)' }}>
@@ -193,12 +193,10 @@ The gallery above was exported straight from the app. The clips below show the f
 
 <a id="demo"></a>
 
-<video controls playsinline data-lazy-video preload="none" poster={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/videos/spectra-studio-film-v226-en-poster.jpg`} style={{ width: '100%', borderRadius: '12px', border: '1px solid var(--color-border)', background: '#000' }}>
-  <source src={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/videos/spectra-studio-film-v226-en.mp4`} type="video/mp4" />
-  Your browser does not support video playback — <a href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/videos/spectra-studio-film-v226-en.mp4`}>download the video</a> instead.
+<video controls playsinline data-lazy-video preload="none" poster={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/videos/spectra-studio-film-v227-en-poster.jpg`} style={{ width: '100%', borderRadius: '12px', border: '1px solid var(--color-border)', background: '#000' }}>
+  <source src={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/videos/spectra-studio-film-v227-en.mp4`} type="video/mp4" />
+  Your browser does not support video playback — <a href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/videos/spectra-studio-film-v227-en.mp4`}>download the video</a> instead.
 </video>
-
-<p style={{ fontSize: '0.75rem' }}>Music: <a href="https://www.scottbuckley.com.au/library/helios/">“Helios” by Scott Buckley</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
 
 <a id="free"></a>
 
@@ -315,9 +313,9 @@ For overlapping peaks, use peak fitting: the tool seeds initial values from the 
 
 ### Step 5: Pick a Figure Look
 
-Click a thumbnail in the Appearance tab and the whole figure changes. You can also apply a Nature / ACS / Elsevier style, then adjust colors, fonts, line width and legend. Pro adds Miller-index labels, and marks the two materials in a composite sample with ● and ■.
+Click a thumbnail in the Appearance tab and the whole figure changes. You can also apply a Nature / ACS / Elsevier style, then adjust colors, fonts, line width and legend. Pro adds Miller-index labels, and gives each material in a composite sample its own symbol.
 
-![XRD pattern of an AlN-Cu composite with Miller indices marked for each material](./scene_4_style_miller.png)
+![AlN-Cu composite with AlN and Cu reference cards loaded; the Miller indices on the peaks come from the cards](./scene_4_style_miller.png)
 
 ### Step 6: Export
 
@@ -376,7 +374,7 @@ v2.1 adds **UV-Vis spectra** support (wavelength in nm, auto-detected). Load abs
 | RAMAN | .txt / .xy / .csv | same loading flow as XRD |
 | UV-Vis absorption | .txt / .xy / .csv | wavelength in nm auto-detected (190–1200 nm), for Tauc bandgap analysis |
 | DSC / TGA | .xlsx / .xls | read Excel sheets directly |
-| PDF# reference cards | built-in format | overlaid on your sample to compare positions (Free) |
+| PDF# reference cards | `.txt` exported from Jade and similar | drop them in with your data: one row per card, with ●◆■▲ phase symbols placed on your peaks (Free) |
 
 ### Peak Analysis
 
@@ -388,6 +386,8 @@ v2.1 adds **UV-Vis spectra** support (wavelength in nm, auto-detected). Load abs
 ### Material Suggestion and Miller Indices (Pro)
 
 Suggests the best-matching built-in material from your peak positions, applies extinction rules and labels the peaks with Miller indices (hkl). For composite samples it also finds a second material and refines each lattice separately. You can also choose the material yourself. It does not run automatic phase identification against imported PDF# cards; confirm phases by overlaying a reference card or checking the literature.
+
+With PDF# reference cards it is simpler: drop the card files in and click Miller Indexing. The (hkl) values come straight from the files, so there is no material to pick and no lattice constants to enter. Cards whose main lines are not found are left unmarked and listed in the status bar.
 
 ### Journal Styles
 
@@ -436,8 +436,8 @@ Spectra Studio comes in two editions only: **Free** and **Pro** — both live in
 
 ## Installation & Download
 
-- **Setup program** (recommended): [Download SpectraStudio-Setup-v2.2.6.exe (120 MB)](/en/spectra-studio/download/) — double-click to install into the current user's directory (no administrator rights needed), with a Start-menu shortcut and uninstaller.
-- **Portable build**: [Download SpectraStudio-v2.2.6-portable.exe (120 MB)](/en/spectra-studio/download/?edition=portable) — double-click to run, no installation.
+- **Setup program** (recommended): [Download SpectraStudio-Setup-v2.2.7.exe (120 MB)](/en/spectra-studio/download/) — double-click to install into the current user's directory (no administrator rights needed), with a Start-menu shortcut and uninstaller.
+- **Portable build**: [Download SpectraStudio-v2.2.7-portable.exe (120 MB)](/en/spectra-studio/download/?edition=portable) — double-click to run, no installation.
 - **Release page**: [All versions on GitHub](https://github.com/hujerry96/Web/releases) — newest versions always ship there first.
 - **System**: Windows 10 / 11 (64-bit). The installer is about 120 MB; no Python or other runtime is required.
 - **Verify integrity** (optional but recommended): every release page lists the SHA-256 checksum of the installer. In PowerShell:
