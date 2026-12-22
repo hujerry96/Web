@@ -88,7 +88,7 @@ Free 版支援無浮水印的 PNG/JPG，解析度最高 300 DPI，足以應付�
 - Williamson–Hall plot 與 microstrain
 - crystallinity 計算
 - UV-Vis Tauc bandgap
-- PDF reference card phase matching 與 Miller indices
+- 材料建議與 Miller indices 標註
 - PDF/SVG/EPS/TIFF 向量輸出與較高解析度
 
 Pro 是一次性授權，不是月租；同一個 key 可解鎖全部 Pro 功能。購買後不需要重新下載安裝程式，輸入 key 即可啟用。

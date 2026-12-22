@@ -89,7 +89,7 @@ Peak broadening can come from more than crystallite size. Important sources incl
 
 The Scherrer equation is useful for a rapid apparent-size estimate, but it does not automatically separate all of these effects.
 
-![XRD phase matching with reference cards, phase labels and Miller-index markers.](../spectra-studio-guide-en/examples/xrd-phase-matching.png)
+![XRD pattern overlaid with reference cards, phase labels and Miller-index markers.](../spectra-studio-guide-en/examples/xrd-phase-matching.png)
 
 ## How to make a Williamson–Hall plot
 

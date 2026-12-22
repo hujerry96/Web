@@ -86,7 +86,7 @@ XRD 峰變寬不只可能來自微晶尺寸，還可能受到以下因素影響�
 
 Scherrer 方程把主要展寬視為尺寸效應，因此適合作為快速估算，但不一定能單獨分離尺寸與應變效應。
 
-![XRD 相別比對結果，包含參考卡、相別與 Miller index 標註。](../spectra-studio-guide/examples/xrd-phase-matching.png)
+![XRD 圖疊上參考卡，並標示相別與 Miller index 標註。](../spectra-studio-guide/examples/xrd-phase-matching.png)
 
 ## Williamson–Hall plot 怎麼畫？
 

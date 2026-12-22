@@ -27,7 +27,7 @@ const DOWNLOAD_URL = SPECTRA.setupUrl;
 const PORTABLE_URL = SPECTRA.portableUrl;
 const RELEASE_URL = SPECTRA.releaseUrl;
 const RELEASES_URL = SPECTRA.releasesUrl;
-const BUY_URL = buyUrl('product-page');
+const BUY_URL = buyUrl('product-page', locale);
 const DOWNLOADS = await getDownloadCount();
 const GITHUB_URL = 'https://github.com/hujerry96';
 const ISSUES_URL = SPECTRA.issuesUrl;
@@ -80,8 +80,8 @@ const content = {
     features: [
       { title: '分峰擬合', body: 'Gaussian、Lorentzian 與混合峰型，初始值自動估計，只擬合選定範圍；輸出峰位、FWHM、面積、R² 與殘差。', alt: 'Spectra Studio 分峰擬合對話框：AlN 四峰 Gaussian 擬合，R² = 0.98' },
       { title: 'Scherrer 與 Williamson-Hall', body: '逐峰計算晶粒尺寸，可勾選排除雜訊峰；多峰 W-H 估算微應變，擬合不穩定時會明確提醒。', alt: 'Spectra Studio 晶粒尺寸對話框：Scherrer 表格與 Williamson-Hall 圖' },
-      { title: '相位與 Miller 指數', body: '自動建議最吻合的材料、套用鑽石與纖鋅礦消光規則，並辨識 Kα2／Kβ 伴峰；hkl 標註直接放上圖。', alt: 'Spectra Studio Miller 指數對話框：自動辨識 AlN 並標定 9 個峰' },
-      { title: 'Tauc 能隙', body: '%T、%R 或吸光度都能直接分析，自動換算吸收量並選出合理的線性區；可切換直接或間接能隙。', alt: 'Spectra Studio Tauc 能隙對話框：吸收邊線性外插 Eg = 1.60 eV' },
+      { title: '材料辨識與 Miller 指數', body: '自動建議最吻合的材料、套用鑽石與纖鋅礦消光規則，並辨識 Kα2／Kβ 伴峰；hkl 標註直接放上圖。', alt: 'Spectra Studio Miller 指數對話框：自動辨識 AlN 並標定 9 個峰' },
+      { title: 'Tauc 能隙', body: '%T、%R 或吸光度都能直接分析，自動換算吸收量並選出合理的線性區；可切換直接或間接能隙。', alt: 'Spectra Studio Tauc 能隙對話框：吸收邊線性外插 Eg = 3.82 eV，R² = 0.98' },
     ],
     demoKicker: '60 秒產品影片',
     demoTitle: '看看你的下一個研究工作流程。',
@@ -111,7 +111,7 @@ const content = {
     proSale: '限時特價',
     proTerm: '一次買斷',
     proBody: '投稿與深度分析工作流程一次解鎖。',
-    proFeatures: ['Gaussian / Lorentzian 分峰擬合', 'Scherrer、Williamson-Hall 與結晶度', 'Tauc 能隙與相位比對', 'Miller 指數與 PDF / SVG / EPS / TIFF', '裝置數依結帳方案、30 天退款保證'],
+    proFeatures: ['Gaussian / Lorentzian 分峰擬合', 'Scherrer、Williamson-Hall 與結晶度', 'Tauc 能隙與微積分', '自動辨識材料並標定 Miller 指數', 'PDF / SVG / EPS / TIFF 與高 DPI 匯出', '1 台電腦永久使用，含所有 2.x 更新'],
     proCta: '購買 Pro 金鑰',
     noSubscription: '沒有訂閱、沒有功能加購、同一個安裝檔直接解鎖。$59 約新台幣 1,900 元，由 Polar 以信用卡安全結帳，30 天內不滿意可退款。',
     formatsTitle: 'XRD、FTIR、Raman、UV-Vis 與 DSC/TGA，一套工具處理。',
@@ -124,6 +124,9 @@ const content = {
       { q: '為什麼 Windows 會顯示 SmartScreen？', a: '目前安裝檔尚未使用付費程式碼簽章，所以 Windows 可能對新發行者顯示警告。你可以從 GitHub Release 下載並核對頁面提供的 SHA-256。' },
       { q: '免費版做的圖可以放進論文嗎？', a: '可以。免費版輸出的圖片無浮水印，也沒有署名要求，可用於論文、簡報與報告。' },
       { q: '購買 Pro 後需要重新下載嗎？', a: '不用。同一個安裝檔包含 Free 與 Pro。付款後把 Polar 寄來的金鑰貼進程式即可解鎖。' },
+      { q: '一張金鑰可以用在幾台電腦？可以換電腦嗎？', a: '一張金鑰同時啟用 1 台電腦。要換電腦時，先在舊電腦的授權視窗按「停用授權」，再到新電腦啟用同一張金鑰。' },
+      { q: '一次買斷包含哪些更新？', a: '包含所有 2.x 版本的更新，已買的版本可以一直使用，沒有月費。未來若推出 3.0，升級需另外購買。' },
+      { q: '買了不適合怎麼辦？', a: '購買後 30 天內不滿意可以退款。建議先用免費版確認讀得到你的儀器檔，再決定要不要買 Pro。' },
       { q: '目前支援 macOS 或 Linux 嗎？', a: '目前正式版支援 Windows 10 / 11 64 位元。macOS 仍在評估中。' },
     ],
     proofLabel: '次下載',
@@ -208,8 +211,8 @@ const content = {
     features: [
       { title: 'Peak fitting', body: 'Gaussian, Lorentzian, and mixed profiles with automatic initial guesses, fitted only within your range: position, FWHM, area, R², and residuals.', alt: 'Spectra Studio peak fitting dialog: four-peak Gaussian fit of AlN, R² = 0.98' },
       { title: 'Scherrer & Williamson-Hall', body: 'Per-peak crystallite size with tick boxes to exclude noisy peaks; multi-peak W-H estimates microstrain and warns when the fit is unstable.', alt: 'Spectra Studio crystallite size dialog with Scherrer table and Williamson-Hall plot' },
-      { title: 'Phase & Miller indices', body: 'Suggests the best-matching material, applies diamond and wurtzite extinction rules, flags Kα2/Kβ satellites, and places hkl labels on the figure.', alt: 'Spectra Studio Miller dialog automatically identifying AlN and indexing nine peaks' },
-      { title: 'Tauc bandgap', body: 'Works with %T, %R, or absorbance: converts to absorption, picks a physical linear region, and switches between direct and indirect gaps.', alt: 'Spectra Studio Tauc dialog: linear extrapolation of the absorption edge, Eg = 1.60 eV' },
+      { title: 'Material ID & Miller indices', body: 'Suggests the best-matching material, applies diamond and wurtzite extinction rules, flags Kα2/Kβ satellites, and places hkl labels on the figure.', alt: 'Spectra Studio Miller dialog automatically identifying AlN and indexing nine peaks' },
+      { title: 'Tauc bandgap', body: 'Works with %T, %R, or absorbance: converts to absorption, picks a physical linear region, and switches between direct and indirect gaps.', alt: 'Spectra Studio Tauc dialog: linear extrapolation of the absorption edge, Eg = 3.82 eV, R² = 0.98' },
     ],
     demoKicker: 'THE 60-SECOND PRODUCT FILM',
     demoTitle: 'Meet your next research workflow.',
@@ -239,7 +242,7 @@ const content = {
     proSale: 'Limited-time sale',
     proTerm: 'one-time',
     proBody: 'Unlock submission and deep-analysis workflows in one license.',
-    proFeatures: ['Gaussian / Lorentzian peak fitting', 'Scherrer, Williamson-Hall, and crystallinity', 'Tauc bandgap and phase matching', 'Miller indices plus PDF / SVG / EPS / TIFF', 'Device allowance per checkout plan; 30-day refund guarantee'],
+    proFeatures: ['Gaussian / Lorentzian peak fitting', 'Scherrer, Williamson-Hall, and crystallinity', 'Tauc bandgap, derivatives and integrals', 'Material suggestion and Miller index labels', 'PDF / SVG / EPS / TIFF and high-DPI export', 'One computer, yours to keep, all 2.x updates included'],
     proCta: 'Buy a Pro key',
     noSubscription: 'No subscription and no add-ons: the same installer unlocks Pro. Secure card checkout through Polar, with a 30-day refund guarantee.',
     formatsTitle: 'XRD, FTIR, Raman, UV-Vis, and DSC/TGA in one application.',
@@ -252,6 +255,9 @@ const content = {
       { q: 'Why might Windows show a SmartScreen warning?', a: 'The installer is not using a paid code-signing certificate yet, so Windows may warn about a new publisher. Download from GitHub Releases and compare the supplied SHA-256 if you want to verify the file.' },
       { q: 'Can I use figures from the Free edition in a paper?', a: 'Yes. Free exports have no watermark and no attribution requirement. You may use them in papers, presentations, and reports.' },
       { q: 'Do I need another installer after buying Pro?', a: 'No. Free and Pro are in the same installer. Paste the key delivered by Polar into the application to unlock Pro.' },
+      { q: 'How many computers does one key cover? Can I move it?', a: 'One key activates one computer at a time. To move, choose Deactivate in the license window on the old computer, then activate the same key on the new one.' },
+      { q: 'Which updates does the one-time price include?', a: 'Every 2.x update. The version you bought keeps working and there is no monthly fee. If a 3.0 is released later, upgrading to it is a separate purchase.' },
+      { q: 'What if Pro is not right for me?', a: 'You can get a refund within 30 days of purchase. We suggest checking that the Free edition opens your instrument files before you buy.' },
       { q: 'Does it support macOS or Linux?', a: 'The current release supports 64-bit Windows 10 and 11. A macOS build is still under evaluation.' },
     ],
     proofLabel: 'downloads',
@@ -321,7 +327,7 @@ const productSchema = {
   author: { '@type': 'Person', name: SITE.author, url: GITHUB_URL },
   offers: [
     { '@type': 'Offer', name: 'Spectra Studio Free', price: '0', priceCurrency: 'USD', availability: 'https://schema.org/InStock' },
-    { '@type': 'Offer', name: 'Spectra Studio Pro', price: '59', priceCurrency: 'USD', availability: 'https://schema.org/InStock', url: BUY_URL },
+    { '@type': 'Offer', name: 'Spectra Studio Pro', price: '59', priceCurrency: 'USD', availability: 'https://schema.org/InStock', url: `${SITE.url}${withSlash(path)}#pricing` },
   ],
 };
 ---
@@ -574,7 +580,7 @@ const productSchema = {
             <strong>{c.proPrice}</strong><span>{c.proTerm}</span>
           </p>
           <ul>{c.proFeatures.map((f) => <li>{f}</li>)}</ul>
-          <a class="sp-btn sp-btn--primary sp-btn--full" href={BUY_URL}>{c.proCta}</a>
+          <a class="sp-btn sp-btn--primary sp-btn--full" href={BUY_URL} rel="nofollow">{c.proCta}</a>
         </article>
       </div>
       <p class="sp-plans__note">{c.noSubscription}</p>

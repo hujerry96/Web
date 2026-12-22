@@ -3,7 +3,7 @@ title: 'Spectra Studio: Turn XRD, FTIR, Raman & UV-Vis Data Into Publication-Rea
 seoTitle: 'Spectra Studio: Free XRD & Spectroscopy Plotting Software'
 slug: 'spectra-studio-guide-en'
 description: 'Free Windows software that turns XRD, FTIR, Raman, UV-Vis and DSC/TGA data into journal-ready figures with no Origin, no Python and no watermark. Full guide.'
-keywords: ['XRD', 'FTIR', 'RAMAN', 'UV-Vis', 'DSC', 'spectral analysis', 'plotting tool', 'Origin alternative', 'plot without Python', 'peak fitting', 'crystallite size', 'Scherrer', 'Williamson-Hall', 'crystallinity', 'Tauc bandgap', 'bandgap analysis', 'phase matching', 'Miller indices', 'journal figures', 'Spectra Studio']
+keywords: ['XRD', 'FTIR', 'RAMAN', 'UV-Vis', 'DSC', 'spectral analysis', 'plotting tool', 'Origin alternative', 'plot without Python', 'peak fitting', 'crystallite size', 'Scherrer', 'Williamson-Hall', 'crystallinity', 'Tauc bandgap', 'bandgap analysis', 'Miller indices', 'journal figures', 'Spectra Studio']
 author: 'Jerry Hu'
 date: 2026-08-08
 updated: 2026-10-20
@@ -232,7 +232,7 @@ The installer is the complete application — **all Free-edition features work i
   </div>
   <div>
     <strong>Pro is for the next bottleneck:</strong>
-    <span>Gaussian fitting, Scherrer/Williamson-Hall, Tauc, phase matching and PDF/SVG/EPS/TIFF export</span>
+    <span>Gaussian fitting, Scherrer/Williamson-Hall, Tauc, Miller indices and PDF/SVG/EPS/TIFF export</span>
   </div>
 </div>
 
@@ -269,8 +269,8 @@ These are the steps that eat your evenings — and the ones Pro compresses into 
       <source src={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/videos/spectra-demo-miller.mp4`} type="video/mp4" />
     </video>
     <div style={{ padding: '0.85rem 1rem' }}>
-      <div style={{ fontWeight: 700 }}>Phase matching &amp; Miller indices <span style={{ fontSize: '0.72rem', fontWeight: 600, color: 'var(--color-accent)', border: '1px solid var(--color-accent)', borderRadius: '999px', padding: '0.1rem 0.5rem', marginLeft: '0.3rem', verticalAlign: 'middle' }}>PRO</span></div>
-      <div style={{ fontSize: '0.9rem', color: 'var(--color-text-secondary)', marginTop: '0.3rem' }}>Sample peaks matched against PDF reference cards, <strong>(hkl) labels drawn on the peaks</strong>. "α phase or β phase?" — answered in seconds.</div>
+      <div style={{ fontWeight: 700 }}>Material suggestion &amp; Miller indices <span style={{ fontSize: '0.72rem', fontWeight: 600, color: 'var(--color-accent)', border: '1px solid var(--color-accent)', borderRadius: '999px', padding: '0.1rem 0.5rem', marginLeft: '0.3rem', verticalAlign: 'middle' }}>PRO</span></div>
+      <div style={{ fontSize: '0.9rem', color: 'var(--color-text-secondary)', marginTop: '0.3rem' }}>Suggests the best-matching material from your peak positions, with <strong>(hkl) labels drawn on the peaks</strong>. Confirm the phase with a reference card or the literature.</div>
     </div>
   </div>
 
@@ -323,7 +323,7 @@ For overlapping peaks, use peak fitting: the tool seeds initial values from the 
 
 ### Step 5: Apply a Journal Style
 
-Switch between Nature / ACS / Elsevier styles with one click; legend position, fonts, line widths and tick directions are all fine-tunable. Pro adds Miller-index annotation and phase-matching labels on the plot.
+Switch between Nature / ACS / Elsevier styles with one click; legend position, fonts, line widths and tick directions are all fine-tunable. Pro adds Miller-index annotation on the plot.
 
 ![Journal-style output with Miller index annotation](./scene_4_style_miller.png)
 
@@ -384,7 +384,7 @@ v2.1 adds **UV-Vis spectra** support (wavelength in nm, auto-detected). Load abs
 | RAMAN | .txt / .xy / .csv | same loading flow as XRD |
 | UV-Vis absorption | .txt / .xy / .csv | wavelength in nm auto-detected (190–1200 nm), for Tauc bandgap analysis |
 | DSC / TGA | .xlsx / .xls | read Excel sheets directly |
-| PDF# reference cards | built-in format | used for phase matching (Pro) |
+| PDF# reference cards | built-in format | overlaid on your sample to compare positions (Free) |
 
 ### Peak Analysis
 
@@ -393,9 +393,9 @@ v2.1 adds **UV-Vis spectra** support (wavelength in nm, auto-detected). Load abs
 - **Crystallite size (Pro)**: Scherrer crystallite size, Williamson-Hall strain, crystallinity, Tauc bandgap (see section above)
 - **Calculus (Pro)**: first derivative (inflection/phase-transition points) and integration (area/crystallinity)
 
-### Phase Matching (Pro)
+### Material Suggestion and Miller Indices (Pro)
 
-Sample peaks are matched against PDF reference cards, with the corresponding phase and Miller indices (hkl) annotated directly on the peaks, including a tolerance setting. "Is this the α phase or the β phase?" — answered in seconds.
+Suggests the best-matching built-in material from your peak positions, applies extinction rules and labels the peaks with Miller indices (hkl). You can also choose the material yourself. It does not run automatic phase identification against imported PDF# cards; confirm phases by overlaying a reference card or checking the literature.
 
 ### Journal Styles
 
@@ -421,7 +421,7 @@ Every style remains fine-tunable: fonts, sizes, line widths, tick direction/leng
 
 Spectra Studio comes in two editions only: **Free** and **Pro** — both live in the same installer. **Download once and use the free edition immediately**: no time limits, no watermarks. When you are ready, buying a key unlocks Pro in seconds — nothing to re-download.
 
-**One license. All Pro features included.** Peak fitting, crystallite size, Williamson–Hall, crystallinity, Tauc bandgap, phase matching, Miller indices, vector export — every Pro feature unlocks with a single key. No tiers, no add-ons, no monthly fees.
+**One license. All Pro features included.** Peak fitting, crystallite size, Williamson–Hall, crystallinity, Tauc bandgap, Miller indices, vector export — every Pro feature unlocks with a single key. No tiers, no add-ons, no monthly fees.
 
 **Pro pays for itself in the hours it gives back**: the evenings spent stretching baselines in Excel, guessing peak widths, and screenshotting figures into Word are exactly what Pro removes. On the night before submission, vector figures at 600 DPI go straight from the app into your manuscript — no re-drawing.
 
@@ -434,11 +434,11 @@ Spectra Studio comes in two editions only: **Free** and **Pro** — both live in
 | Peak fitting (with R² and residuals) | — | ✅ |
 | Crystallite size: Scherrer / Williamson-Hall / crystallinity | — | ✅ |
 | Tauc bandgap analysis (UV-Vis) | — | ✅ |
-| Phase matching & Miller indices | — | ✅ |
+| Material suggestion & Miller indices | — | ✅ |
 | Vector export: PDF / SVG / EPS / TIFF (≤600 DPI) | — | ✅ |
 | Watermarks / time limits | none | none |
 
-> 🛒 **Get Pro**: [Buy on Polar ($59 sale, one-time)](https://hulab.pages.dev/en/spectra-studio/#pricing) — pay once, receive the key immediately, and paste it into the app. One license covers all Pro features and updates within the licensed major version. The device allowance is shown at checkout. Not sure? Start free, hit a Pro feature, and decide when it actually matters.
+> 🛒 **Get Pro**: [Buy on Polar ($59 sale, one-time)](https://hulab.pages.dev/en/spectra-studio/#pricing) — pay once, receive the key immediately, and paste it into the app. One license covers all Pro features and updates within the licensed major version. One key activates one computer at a time. Not sure? Start free, hit a Pro feature, and decide when it actually matters.
 
 ## Installation & Download
 

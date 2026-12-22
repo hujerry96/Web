@@ -32,8 +32,8 @@ const copy = {
     kicker: zh ? 'PRO 分析' : 'PRO ANALYSIS',
     title: zh ? '分峰擬合、晶粒尺寸、Tauc 能隙，一次解鎖' : 'Peak fitting, crystallite size and Tauc band gap in one key',
     body: zh
-      ? '免費版已能載入、清理、尋峰與輸出期刊圖。Pro 加上 Gaussian／Lorentzian 分峰擬合、Scherrer 與 Williamson-Hall、Tauc 能隙、相位比對與 Miller 指數，並可輸出 PDF、SVG、EPS、TIFF。'
-      : 'Free already loads, cleans, finds peaks and exports journal figures. Pro adds Gaussian / Lorentzian peak fitting, Scherrer and Williamson-Hall, Tauc band gap, phase matching and Miller indices, plus PDF, SVG, EPS and TIFF export.',
+      ? '免費版已能載入、清理、尋峰與輸出期刊圖。Pro 加上 Gaussian／Lorentzian 分峰擬合、Scherrer 與 Williamson-Hall、Tauc 能隙與 Miller 指數標定，並可輸出 PDF、SVG、EPS、TIFF。'
+      : 'Free already loads, cleans, finds peaks and exports journal figures. Pro adds Gaussian / Lorentzian peak fitting, Scherrer and Williamson-Hall, Tauc band gap and Miller indices, plus PDF, SVG, EPS and TIFF export.',
     image: fitImage,
     alt: zh ? 'Spectra Studio 的分峰擬合結果與殘差' : 'Spectra Studio peak fitting with residuals',
   },
@@ -64,7 +64,7 @@ const points = zh
     <div class="spectra-cta__actions">
       {mode === 'pro' ? (
         <>
-          <a class="btn btn--primary" href={buyUrl(source)}>{zh ? '購買 Pro 金鑰 $59' : 'Buy a Pro key, $59'}</a>
+          <a class="btn btn--primary" href={buyUrl(source, locale)} rel="nofollow">{zh ? '購買 Pro 金鑰 $59' : 'Buy a Pro key, $59'}</a>
           <a class="btn btn--ghost" href={withBase(`/${locale}/spectra-studio`) + '#analysis'}>{zh ? '看 Pro 功能' : 'See Pro features'}</a>
         </>
       ) : (

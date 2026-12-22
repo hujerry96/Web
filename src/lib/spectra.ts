@@ -14,9 +14,9 @@ export const SPECTRA = {
   buyUrl: 'https://buy.polar.sh/polar_cl_DBZ8Ma2IljbS2HEgypycUbTTQQq3sVq3OGMvf4EKvmO',
 } as const;
 
-/** Polar 結帳連結加上來源，之後在 Polar 的結帳紀錄看得出是哪一頁帶來的。 */
-export function buyUrl(source: string): string {
-  return `${SPECTRA.buyUrl}?utm_source=hulab&utm_medium=site&utm_campaign=${encodeURIComponent(source)}`;
+/** 購買連結先經過 /go/pro（functions/go/pro.ts）累計來源次數，再轉到 Polar 結帳。 */
+export function buyUrl(source: string, locale: string): string {
+  return `/go/pro?src=${encodeURIComponent(source)}&lang=${locale}`;
 }
 
 /** 下載先經過感謝頁：頁面會自動開始下載，同時提供上手步驟、訂閱與 Pro 介紹。 */

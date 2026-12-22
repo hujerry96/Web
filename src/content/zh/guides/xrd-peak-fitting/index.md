@@ -98,7 +98,7 @@ Spectra Studio 適合想快速完成常見 XRD 工作流程的人：
 - 自動偵測結果可作為峰擬合初始值
 - Gaussian、Lorentzian 與 mixed profile 集中在同一個介面
 - 一次查看個別峰、總擬合曲線與 residuals
-- Pro 可進一步做 Scherrer、Williamson–Hall、phase matching 與 Miller index 標註
+- Pro 可進一步做 Scherrer、Williamson–Hall、材料建議與 Miller index 標註
 - Nature、ACS、Elsevier 樣式可一鍵切換，再微調字體、線寬、座標軸與圖例
 
 Free 版可以先完成載入、平滑、基線校正、峰偵測與 PNG/JPG 圖片輸出；峰擬合與進階定量分析則由 Pro 解鎖。資料在本機處理，不需要建立帳戶，也不會把光譜上傳到雲端。

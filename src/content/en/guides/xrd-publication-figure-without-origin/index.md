@@ -89,7 +89,7 @@ Pro adds:
 - Williamson–Hall plot and microstrain;
 - crystallinity calculation;
 - UV-Vis Tauc bandgap analysis;
-- PDF reference-card phase matching and Miller indices;
+- material suggestion and Miller-index labels;
 - PDF/SVG/EPS/TIFF output and higher resolution.
 
 Both editions use the same installer. Pro is a one-time key rather than a monthly subscription, and activating it does not require downloading a second application.

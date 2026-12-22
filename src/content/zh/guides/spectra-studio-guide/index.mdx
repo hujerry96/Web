@@ -3,7 +3,7 @@ title: 'Spectra Studio 光譜分析繪圖工具：把 XRD / FTIR / Raman / UV-Vi
 seoTitle: 'Spectra Studio 教學：免費 XRD／光譜繪圖與分析軟體'
 slug: 'spectra-studio-guide'
 description: '免費 Windows 光譜分析軟體完整教學：直接讀取 XRD、FTIR、Raman、UV-Vis、DSC/TGA 儀器檔，尋峰、分峰擬合、晶粒尺寸與 Tauc 能隙，輸出無浮水印期刊圖。'
-keywords: ['XRD', 'FTIR', 'RAMAN', 'UV-Vis', 'DSC', '光譜分析', '繪圖工具', 'Origin 替代', '不用 Python 畫圖', '分峰擬合', '晶粒尺寸', 'Scherrer', 'Williamson-Hall', '結晶度', 'Tauc 能隙', '能隙分析', '相位比對', 'Miller 指數', '期刊出圖', 'Spectra Studio']
+keywords: ['XRD', 'FTIR', 'RAMAN', 'UV-Vis', 'DSC', '光譜分析', '繪圖工具', 'Origin 替代', '不用 Python 畫圖', '分峰擬合', '晶粒尺寸', 'Scherrer', 'Williamson-Hall', '結晶度', 'Tauc 能隙', '能隙分析', 'Miller 指數', '期刊出圖', 'Spectra Studio']
 author: 'Jerry Hu'
 date: 2026-08-08
 updated: 2026-10-20
@@ -232,7 +232,7 @@ import gallery10 from './gallery-10.png';
   </div>
   <div>
     <strong>Pro 從下一個瓶頸開始：</strong>
-    <span>分峰擬合、Scherrer/Williamson-Hall、Tauc、相位比對與 PDF/SVG/EPS/TIFF 匯出</span>
+    <span>分峰擬合、Scherrer/Williamson-Hall、Tauc、Miller 指數與 PDF/SVG/EPS/TIFF 匯出</span>
   </div>
 </div>
 
@@ -269,8 +269,8 @@ import gallery10 from './gallery-10.png';
       <source src={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/videos/spectra-demo-miller.mp4`} type="video/mp4" />
     </video>
     <div style={{ padding: '0.85rem 1rem' }}>
-      <div style={{ fontWeight: 700 }}>相位比對與 Miller 指數 <span style={{ fontSize: '0.72rem', fontWeight: 600, color: 'var(--color-accent)', border: '1px solid var(--color-accent)', borderRadius: '999px', padding: '0.1rem 0.5rem', marginLeft: '0.3rem', verticalAlign: 'middle' }}>PRO</span></div>
-      <div style={{ fontSize: '0.9rem', color: 'var(--color-text-secondary)', marginTop: '0.3rem' }}>樣品峰與 PDF 參考卡比對，<strong>(hkl) 標註直接畫在峰上</strong>。「這是 α 相還是 β 相？」——幾秒鐘有答案。</div>
+      <div style={{ fontWeight: 700 }}>材料辨識與 Miller 指數 <span style={{ fontSize: '0.72rem', fontWeight: 600, color: 'var(--color-accent)', border: '1px solid var(--color-accent)', borderRadius: '999px', padding: '0.1rem 0.5rem', marginLeft: '0.3rem', verticalAlign: 'middle' }}>PRO</span></div>
+      <div style={{ fontSize: '0.9rem', color: 'var(--color-text-secondary)', marginTop: '0.3rem' }}>依峰位建議最吻合的材料，<strong>(hkl) 標註直接畫在峰上</strong>。物相仍請用參考卡或文獻確認。</div>
     </div>
   </div>
 
@@ -323,7 +323,7 @@ import gallery10 from './gallery-10.png';
 
 ### Step 5：套用期刊樣式
 
-Nature / ACS / Elsevier 一鍵切換；圖例位置、字型、線寬、刻度方向皆可細調。Pro 額外支援 Miller 指數與相位比對標註。
+Nature / ACS / Elsevier 一鍵切換；圖例位置、字型、線寬、刻度方向皆可細調。Pro 額外支援 Miller 指數標註。
 
 ![套用期刊樣式並標註 Miller 指數](./scene_4_style_miller.png)
 
@@ -384,7 +384,7 @@ v2.1 新增 **UV-Vis 光譜**支援（波長 nm 自動偵測）。載入吸收�
 | RAMAN | .txt / .xy / .csv | 與 XRD 相同載入流程 |
 | UV-Vis 吸收 | .txt / .xy / .csv | 波長 nm 自動偵測（190–1200 nm），供 Tauc 分析 |
 | DSC / TGA | .xlsx / .xls | 直接讀取 Excel 工作表 |
-| PDF# 參考卡 | 內建格式 | 供相位比對使用（Pro） |
+| PDF# 參考卡 | 內建格式 | 與樣品疊圖對照峰位（免費版可用） |
 
 ### 峰值分析
 
@@ -393,9 +393,9 @@ v2.1 新增 **UV-Vis 光譜**支援（波長 nm 自動偵測）。載入吸收�
 - **晶粒尺寸（Pro）**：Scherrer 晶粒尺寸、Williamson-Hall 應變、結晶度、Tauc 能隙（見上節）
 - **微積分（Pro）**：一階微分（反曲點/相變點）與積分（面積/結晶度）
 
-### 相位比對（Pro）
+### 材料辨識與 Miller 指數（Pro）
 
-樣品峰與 PDF 參考卡比對，對應相與 Miller 指數 (hkl) 直接標註在峰上，含容差設定。「這是 α 相還是 β 相？」——幾秒鐘有答案。
+依樣品峰位從內建材料中建議最吻合的一種，套用消光規則後把 Miller 指數 (hkl) 標在峰上，也可以自己選材料。這項功能不會自動拿匯入的 PDF# 參考卡做相鑑定；物相請疊上參考卡或查文獻確認。
 
 ### 期刊樣式
 
@@ -421,7 +421,7 @@ v2.1 新增 **UV-Vis 光譜**支援（波長 nm 自動偵測）。載入吸收�
 
 Spectra Studio 只有兩種版本：**免費版**與 **Pro**——兩者都在同一個安裝檔裡。**下載一次，免費版立即可用**：無時間限制、無浮水印。準備好了再買金鑰，幾秒鐘解鎖 Pro，不需要重新下載。
 
-**一張金鑰，全部 Pro 功能。** 分峰擬合、晶粒尺寸、Williamson–Hall、結晶度、Tauc 能隙、相位比對、Miller 指數、向量匯出——單一金鑰解鎖所有 Pro 功能。沒有分級、沒有加購、沒有月費。
+**一張金鑰，全部 Pro 功能。** 分峰擬合、晶粒尺寸、Williamson–Hall、結晶度、Tauc 能隙、Miller 指數、向量匯出——單一金鑰解鎖所有 Pro 功能。沒有分級、沒有加購、沒有月費。
 
 **Pro 用省下的時間就回本了**：那些在 Excel 裡拉基線、猜峰寬、把圖截進 Word 的夜晚，正是 Pro 替你拿掉的東西。投稿前一晚，600 DPI 向量圖直接從程式進稿件——不用重畫。
 
@@ -434,11 +434,11 @@ Spectra Studio 只有兩種版本：**免費版**與 **Pro**——兩者都在�
 | 分峰擬合（含 R² 與殘差） | — | ✅ |
 | 晶粒尺寸：Scherrer / Williamson-Hall / 結晶度 | — | ✅ |
 | Tauc 能隙分析（UV-Vis） | — | ✅ |
-| 相位比對與 Miller 指數 | — | ✅ |
+| 材料辨識與 Miller 指數 | — | ✅ |
 | 向量匯出：PDF / SVG / EPS / TIFF（≤600 DPI） | — | ✅ |
 | 浮水印 / 時間限制 | 無 | 無 |
 
-> 🛒 **購買 Pro**：在 [Polar 購買（限時特價 $59 一次買斷）](https://hulab.pages.dev/zh/spectra-studio/#pricing)付款後，Polar 立即寄送金鑰（`SS_-XXXX-...`，裝置數依結帳方案）；換機前請先停用舊裝置授權。一張金鑰涵蓋所有 Pro 功能與所屬 major 版本內的更新。不確定？先用免費版，真的碰到 Pro 功能再決定。
+> 🛒 **購買 Pro**：在 [Polar 購買（限時特價 $59 一次買斷）](https://hulab.pages.dev/zh/spectra-studio/#pricing)付款後，Polar 立即寄送金鑰（`SS_-XXXX-...`，一張金鑰啟用 1 台電腦）；換機前請先停用舊裝置授權。一張金鑰涵蓋所有 Pro 功能與所屬 major 版本內的更新。不確定？先用免費版，真的碰到 Pro 功能再決定。
 
 ## 安裝與下載
 

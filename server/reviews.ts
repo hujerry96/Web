@@ -102,3 +102,15 @@ export async function notifyNewReview(env: Env, siteOrigin: string, review: {
     console.error('review notify error', err);
   }
 }
+
+/** 管理 API 共用的密碼檢查；通過回傳 null，否則回傳錯誤回應。 */
+export async function authorized(request: Request, env: Env): Promise<Response | null> {
+  if (!env.ADMIN_PASSWORD) return json({ error: 'admin_not_configured' }, 503);
+  const header = request.headers.get('Authorization') ?? '';
+  const given = header.startsWith('Bearer ') ? header.slice(7) : '';
+  if (!given || !(await passwordMatches(given, env.ADMIN_PASSWORD))) {
+    await new Promise((r) => setTimeout(r, 800)); // 拖慢暴力猜密碼
+    return json({ error: 'unauthorized' }, 401);
+  }
+  return null;
+}

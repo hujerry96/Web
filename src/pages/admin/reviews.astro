@@ -30,6 +30,11 @@
     .stars { color: #b7791f; letter-spacing: .1em; }
     .text { margin: .5rem 0 .8rem; white-space: pre-line; overflow-wrap: anywhere; }
     .actions { display: flex; gap: .5rem; flex-wrap: wrap; }
+    h2 { margin: 2.4rem 0 .8rem; font-size: 1.15rem; }
+    table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    th, td { padding: .5rem .4rem; border-bottom: 1px solid var(--line); text-align: left; }
+    th:nth-child(n+3), td:nth-child(n+3) { text-align: right; }
+    #clicks .note { margin-top: .8rem; }
     .note { margin-top: 2rem; color: var(--muted); font-size: .82rem; }
   </style>
 </head>
@@ -49,6 +54,14 @@
     </div>
     <p class="msg" id="msg" role="status" aria-live="polite"></p>
     <ul id="list"></ul>
+    <section id="clicks" hidden>
+      <h2>購買按鈕點擊</h2>
+      <table>
+        <thead><tr><th>來源</th><th>語言</th><th>近 30 天</th><th>近 90 天</th></tr></thead>
+        <tbody id="click-rows"></tbody>
+      </table>
+      <p class="note">拿這裡的次數和 Polar 的訂單數相比，就知道有多少人停在結帳頁。只累計次數，不記錄訪客身分；已排除自稱爬蟲的連線。</p>
+    </section>
     <p class="note">一般評價會自動公開；含網址、email、大量重複字元或廣告字詞的評價會留在「待審核」。<br />只能因為垃圾訊息、與產品無關、辱罵或洩漏個資而退回或取消公開；不要因為星數低就退回。</p>
   </main>
   <script>
@@ -70,7 +83,20 @@
       return res.json();
     }
 
-    function showLogin(text = '') { login.hidden = false; bar.hidden = true; list.replaceChildren(); msg.textContent = text; }
+    const SRC: Record<string, string> = { 'product-page': '產品頁', 'download-page': '下載頁', app: '軟體內', other: '其他' };
+    async function loadClicks() {
+      const res = await fetch('/api/admin/clicks', { headers: { Authorization: `Bearer ${pw()}` } });
+      if (!res.ok) return;
+      const { clicks } = await res.json();
+      $('#click-rows').replaceChildren(...(clicks.length ? clicks : [{ src: '還沒有點擊紀錄', locale: '', d30: 0, d90: 0 }]).map((c: { src: string; locale: string; d30: number; d90: number }) => {
+        const tr = document.createElement('tr');
+        for (const v of [SRC[c.src] ?? c.src, c.locale, c.d30, c.d90]) { const td = document.createElement('td'); td.textContent = String(v); tr.append(td); }
+        return tr;
+      }));
+      $('#clicks').hidden = false;
+    }
+
+    function showLogin(text = '') { $('#clicks').hidden = true; login.hidden = false; bar.hidden = true; list.replaceChildren(); msg.textContent = text; }
 
     async function load() {
       login.hidden = true; bar.hidden = false; msg.textContent = '載入中…';
@@ -104,10 +130,11 @@
       }
     }
 
-    login.addEventListener('submit', (e) => { e.preventDefault(); sessionStorage.setItem(KEY, $<HTMLInputElement>('#pw').value); $<HTMLInputElement>('#pw').value = ''; load().catch(() => {}); });
+    const open = () => load().then(loadClicks).catch(() => {});
+    login.addEventListener('submit', (e) => { e.preventDefault(); sessionStorage.setItem(KEY, $<HTMLInputElement>('#pw').value); $<HTMLInputElement>('#pw').value = ''; open(); });
     bar.querySelectorAll<HTMLButtonElement>('[data-status]').forEach((b) => b.addEventListener('click', () => { status = b.dataset.status!; load().catch(() => {}); }));
     $('#logout').addEventListener('click', () => { sessionStorage.removeItem(KEY); showLogin('已登出。'); });
-    if (pw()) load().catch(() => {}); else showLogin();
+    if (pw()) open(); else showLogin();
   </script>
 </body>
 </html>

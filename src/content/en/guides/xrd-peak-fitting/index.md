@@ -100,7 +100,7 @@ Spectra Studio is designed for the common laboratory workflow:
 - Automatic detection values available as fitting starts
 - Gaussian, Lorentzian and mixed profiles in one interface
 - Total curve, individual components and residuals visible together
-- Pro tools for Scherrer, Williamson–Hall, phase matching and Miller-index labels
+- Pro tools for Scherrer, Williamson–Hall, material suggestion and Miller-index labels
 - Nature, ACS and Elsevier styles with adjustable fonts, axes, lines and legends
 
 The Free edition covers loading, smoothing, baseline correction, peak detection and watermark-free PNG/JPG export. Peak fitting and advanced quantitative analysis are unlocked in Pro. Local processing means spectra remain on the machine during analysis.

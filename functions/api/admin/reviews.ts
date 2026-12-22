@@ -1,18 +1,7 @@
 // 審核 API（需要 Authorization: Bearer <ADMIN_PASSWORD>）
 // GET  /api/admin/reviews?status=pending|approved|rejected|all
 // POST /api/admin/reviews  { id, action: 'approve' | 'reject' | 'delete' }
-import { type Env, json, passwordMatches } from '../../../server/reviews';
-
-async function authorized(request: Request, env: Env): Promise<Response | null> {
-  if (!env.ADMIN_PASSWORD) return json({ error: 'admin_not_configured' }, 503);
-  const header = request.headers.get('Authorization') ?? '';
-  const given = header.startsWith('Bearer ') ? header.slice(7) : '';
-  if (!given || !(await passwordMatches(given, env.ADMIN_PASSWORD))) {
-    await new Promise((r) => setTimeout(r, 800)); // 拖慢暴力猜密碼
-    return json({ error: 'unauthorized' }, 401);
-  }
-  return null;
-}
+import { type Env, authorized, json } from '../../../server/reviews';
 
 export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   const denied = await authorized(request, env);
