@@ -6,7 +6,7 @@ description: '免費 Windows 光譜分析軟體完整教學：直接讀取 XRD�
 keywords: ['XRD', 'FTIR', 'RAMAN', 'UV-Vis', 'DSC', '光譜分析', '繪圖工具', 'Origin 替代', '不用 Python 畫圖', '分峰擬合', '晶粒尺寸', 'Scherrer', 'Williamson-Hall', '結晶度', 'Tauc 能隙', '能隙分析', 'Miller 指數', '期刊出圖', 'Spectra Studio']
 author: 'Jerry Hu'
 date: 2026-08-08
-updated: 2026-10-20
+updated: 2026-12-22
 cover: ./spectra-studio-gui.png
 category: 'guides'
 tags: ['Python', 'XRD', '光譜', '資料視覺化']
@@ -105,48 +105,42 @@ import gallery10 from './gallery-10.png';
 
 ## 成品展示：畫出來長這樣
 
-以下 10 張全部來自你提供的繪圖成品範例，採 responsive masonry 拼貼排版：
+以下 10 張都由 2.2.6 版直接匯出，沒有另外修圖。數據涵蓋 XRD、FTIR、UV-Vis 與 DSC/TGA。
 
 <div data-spectra-gallery="true" style={{ columns: '3 260px', columnGap: '0.9rem', margin: '1rem 0 1.5rem' }}>
   <figure style={{ breakInside: 'avoid', margin: '0 0 0.9rem', borderRadius: '12px', overflow: 'hidden', border: '1px solid var(--color-border)', background: '#fff', boxShadow: '0 6px 20px rgba(15,23,42,0.08)' }}>
     <div style={{ position: 'relative', background: '#fff' }}>
       <Image src={gallery01} alt="真實匯出成品 01 from Spectra Studio" style={{ width: '100%', height: 'auto', display: 'block' }} />
-      <span style={{ position: 'absolute', top: '0.55rem', left: '0.55rem', padding: '0.2rem 0.45rem', borderRadius: '999px', background: 'rgba(15,23,42,0.78)', color: '#fff', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.04em' }}>01</span>
     </div>
     <figcaption style={{ padding: '0.5rem 0.7rem', fontSize: '0.78rem', color: 'var(--color-text-secondary)' }}>成品 01</figcaption>
   </figure>
   <figure style={{ breakInside: 'avoid', margin: '0 0 0.9rem', borderRadius: '12px', overflow: 'hidden', border: '1px solid var(--color-border)', background: '#fff', boxShadow: '0 6px 20px rgba(15,23,42,0.08)' }}>
     <div style={{ position: 'relative', background: '#fff' }}>
       <Image src={gallery02} alt="真實匯出成品 02 from Spectra Studio" style={{ width: '100%', height: 'auto', display: 'block' }} />
-      <span style={{ position: 'absolute', top: '0.55rem', left: '0.55rem', padding: '0.2rem 0.45rem', borderRadius: '999px', background: 'rgba(15,23,42,0.78)', color: '#fff', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.04em' }}>02</span>
     </div>
     <figcaption style={{ padding: '0.5rem 0.7rem', fontSize: '0.78rem', color: 'var(--color-text-secondary)' }}>成品 02</figcaption>
   </figure>
   <figure style={{ breakInside: 'avoid', margin: '0 0 0.9rem', borderRadius: '12px', overflow: 'hidden', border: '1px solid var(--color-border)', background: '#fff', boxShadow: '0 6px 20px rgba(15,23,42,0.08)' }}>
     <div style={{ position: 'relative', background: '#fff' }}>
       <Image src={gallery03} alt="真實匯出成品 03 from Spectra Studio" style={{ width: '100%', height: 'auto', display: 'block' }} />
-      <span style={{ position: 'absolute', top: '0.55rem', left: '0.55rem', padding: '0.2rem 0.45rem', borderRadius: '999px', background: 'rgba(15,23,42,0.78)', color: '#fff', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.04em' }}>03</span>
     </div>
     <figcaption style={{ padding: '0.5rem 0.7rem', fontSize: '0.78rem', color: 'var(--color-text-secondary)' }}>成品 03</figcaption>
   </figure>
   <figure style={{ breakInside: 'avoid', margin: '0 0 0.9rem', borderRadius: '12px', overflow: 'hidden', border: '1px solid var(--color-border)', background: '#fff', boxShadow: '0 6px 20px rgba(15,23,42,0.08)' }}>
     <div style={{ position: 'relative', background: '#fff' }}>
       <Image src={gallery04} alt="真實匯出成品 04 from Spectra Studio" style={{ width: '100%', height: 'auto', display: 'block' }} />
-      <span style={{ position: 'absolute', top: '0.55rem', left: '0.55rem', padding: '0.2rem 0.45rem', borderRadius: '999px', background: 'rgba(15,23,42,0.78)', color: '#fff', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.04em' }}>04</span>
     </div>
     <figcaption style={{ padding: '0.5rem 0.7rem', fontSize: '0.78rem', color: 'var(--color-text-secondary)' }}>成品 04</figcaption>
   </figure>
   <figure style={{ breakInside: 'avoid', margin: '0 0 0.9rem', borderRadius: '12px', overflow: 'hidden', border: '1px solid var(--color-border)', background: '#fff', boxShadow: '0 6px 20px rgba(15,23,42,0.08)' }}>
     <div style={{ position: 'relative', background: '#fff' }}>
       <Image src={gallery05} alt="真實匯出成品 05 from Spectra Studio" style={{ width: '100%', height: 'auto', display: 'block' }} />
-      <span style={{ position: 'absolute', top: '0.55rem', left: '0.55rem', padding: '0.2rem 0.45rem', borderRadius: '999px', background: 'rgba(15,23,42,0.78)', color: '#fff', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.04em' }}>05</span>
     </div>
     <figcaption style={{ padding: '0.5rem 0.7rem', fontSize: '0.78rem', color: 'var(--color-text-secondary)' }}>成品 05</figcaption>
   </figure>
   <figure style={{ breakInside: 'avoid', margin: '0 0 0.9rem', borderRadius: '12px', overflow: 'hidden', border: '1px solid var(--color-border)', background: '#fff', boxShadow: '0 6px 20px rgba(15,23,42,0.08)' }}>
     <div style={{ position: 'relative', background: '#fff' }}>
       <Image src={gallery06} alt="真實匯出成品 06 from Spectra Studio" style={{ width: '100%', height: 'auto', display: 'block' }} />
-      <span style={{ position: 'absolute', top: '0.55rem', left: '0.55rem', padding: '0.2rem 0.45rem', borderRadius: '999px', background: 'rgba(15,23,42,0.78)', color: '#fff', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.04em' }}>06</span>
     </div>
     <figcaption style={{ padding: '0.5rem 0.7rem', fontSize: '0.78rem', color: 'var(--color-text-secondary)' }}>成品 06</figcaption>
   </figure>
@@ -159,28 +153,24 @@ import gallery10 from './gallery-10.png';
   <figure style={{ breakInside: 'avoid', margin: '0 0 0.9rem', borderRadius: '12px', overflow: 'hidden', border: '1px solid var(--color-border)', background: '#fff', boxShadow: '0 6px 20px rgba(15,23,42,0.08)' }}>
     <div style={{ position: 'relative', background: '#fff' }}>
       <Image src={gallery07} alt="真實匯出成品 07 from Spectra Studio" style={{ width: '100%', height: 'auto', display: 'block' }} />
-      <span style={{ position: 'absolute', top: '0.55rem', left: '0.55rem', padding: '0.2rem 0.45rem', borderRadius: '999px', background: 'rgba(15,23,42,0.78)', color: '#fff', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.04em' }}>07</span>
     </div>
     <figcaption style={{ padding: '0.5rem 0.7rem', fontSize: '0.78rem', color: 'var(--color-text-secondary)' }}>成品 07</figcaption>
   </figure>
   <figure style={{ breakInside: 'avoid', margin: '0 0 0.9rem', borderRadius: '12px', overflow: 'hidden', border: '1px solid var(--color-border)', background: '#fff', boxShadow: '0 6px 20px rgba(15,23,42,0.08)' }}>
     <div style={{ position: 'relative', background: '#fff' }}>
       <Image src={gallery08} alt="真實匯出成品 08 from Spectra Studio" style={{ width: '100%', height: 'auto', display: 'block' }} />
-      <span style={{ position: 'absolute', top: '0.55rem', left: '0.55rem', padding: '0.2rem 0.45rem', borderRadius: '999px', background: 'rgba(15,23,42,0.78)', color: '#fff', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.04em' }}>08</span>
     </div>
     <figcaption style={{ padding: '0.5rem 0.7rem', fontSize: '0.78rem', color: 'var(--color-text-secondary)' }}>成品 08</figcaption>
   </figure>
   <figure style={{ breakInside: 'avoid', margin: '0 0 0.9rem', borderRadius: '12px', overflow: 'hidden', border: '1px solid var(--color-border)', background: '#fff', boxShadow: '0 6px 20px rgba(15,23,42,0.08)' }}>
     <div style={{ position: 'relative', background: '#fff' }}>
       <Image src={gallery09} alt="真實匯出成品 09 from Spectra Studio" style={{ width: '100%', height: 'auto', display: 'block' }} />
-      <span style={{ position: 'absolute', top: '0.55rem', left: '0.55rem', padding: '0.2rem 0.45rem', borderRadius: '999px', background: 'rgba(15,23,42,0.78)', color: '#fff', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.04em' }}>09</span>
     </div>
     <figcaption style={{ padding: '0.5rem 0.7rem', fontSize: '0.78rem', color: 'var(--color-text-secondary)' }}>成品 09</figcaption>
   </figure>
   <figure style={{ breakInside: 'avoid', margin: '0 0 0.9rem', borderRadius: '12px', overflow: 'hidden', border: '1px solid var(--color-border)', background: '#fff', boxShadow: '0 6px 20px rgba(15,23,42,0.08)' }}>
     <div style={{ position: 'relative', background: '#fff' }}>
       <Image src={gallery10} alt="真實匯出成品 10 from Spectra Studio" style={{ width: '100%', height: 'auto', display: 'block' }} />
-      <span style={{ position: 'absolute', top: '0.55rem', left: '0.55rem', padding: '0.2rem 0.45rem', borderRadius: '999px', background: 'rgba(15,23,42,0.78)', color: '#fff', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.04em' }}>10</span>
     </div>
     <figcaption style={{ padding: '0.5rem 0.7rem', fontSize: '0.78rem', color: 'var(--color-text-secondary)' }}>成品 10</figcaption>
   </figure>
@@ -191,7 +181,7 @@ import gallery10 from './gallery-10.png';
 
 ## 先看證據，再決定要不要付費
 
-上面的成品全部來自你提供的 sample folder；下面的實機片段則直接展示 4 個 Pro 步驟，先看清楚輸出再決定。
+上面是軟體直接匯出的成品，下面的實機片段展示 4 個 Pro 步驟，看清楚輸出再決定。
 
 <div class="spectra-proof-strip" aria-label="本頁可直接確認的證據">
   <div><strong>10</strong><span>張真實匯出成品</span></div>
@@ -203,9 +193,9 @@ import gallery10 from './gallery-10.png';
 
 <a id="demo"></a>
 
-<video controls playsinline data-lazy-video preload="none" poster={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/videos/spectra-studio-film-v223-poster.jpg`} style={{ width: '100%', borderRadius: '12px', border: '1px solid var(--color-border)', background: '#000' }}>
-  <source src={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/videos/spectra-studio-film-v223.mp4`} type="video/mp4" />
-  您的瀏覽器不支援影片播放，可直接<a href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/videos/spectra-studio-film-v223.mp4`}>下載影片</a>。
+<video controls playsinline data-lazy-video preload="none" poster={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/videos/spectra-studio-film-v226-zh-poster.jpg`} style={{ width: '100%', borderRadius: '12px', border: '1px solid var(--color-border)', background: '#000' }}>
+  <source src={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/videos/spectra-studio-film-v226-zh.mp4`} type="video/mp4" />
+  您的瀏覽器不支援影片播放，可直接<a href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/videos/spectra-studio-film-v226-zh.mp4`}>下載影片</a>。
 </video>
 
 <p style={{ fontSize: '0.75rem' }}>配樂：<a href="https://www.scottbuckley.com.au/library/helios/">“Helios” by Scott Buckley</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
@@ -220,7 +210,9 @@ import gallery10 from './gallery-10.png';
 - **多筆數據管理**：同時顯示、堆疊、歸一化、垂直偏移、批次上色
 - **預處理**：Savitzky-Golay 平滑、ALS 基線校正——每次調整都即時預覽
 - **峰值分析**：自動尋峰（高度/形狀判斷，靈敏度可調）
-- **期刊繪圖樣式**：Nature / ACS / Elsevier 一鍵切換、圖例與刻度細調
+- **出圖風格**：六種風格縮圖，點一下就換好配色、線寬與外框；也能自己調整，再存成「我的風格」
+- **自動排版**：樣品名稱與圖例避開曲線，化學式自動加下標（SiO2 → SiO₂），多筆數據自動堆疊
+- **期刊繪圖樣式**：Nature / ACS / Elsevier 一鍵切換，輸出尺寸一起設定
 - **匯出**：PNG / JPG（最高 300 DPI），無浮水印，可自由用於論文與報告
 
 ![Spectra Studio 主畫面：左側樣品清單與工具，右側即時預覽堆疊光譜](./spectra-studio-gui.png)
@@ -246,7 +238,7 @@ import gallery10 from './gallery-10.png';
 
   <div style={{ borderRadius: '12px', overflow: 'hidden', border: '1px solid var(--color-border)', background: 'var(--color-surface)' }}>
     <video controls playsinline data-lazy-video data-autoplay="true" muted loop playsInline preload="none" style={{ width: '100%', display: 'block', background: '#000' }}>
-      <source src={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/videos/spectra-demo-fit.mp4`} type="video/mp4" />
+      <source src={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/videos/spectra-demo-fit-v226-zh.mp4`} type="video/mp4" />
     </video>
     <div style={{ padding: '0.85rem 1rem' }}>
       <div style={{ fontWeight: 700 }}>分峰擬合 <span style={{ fontSize: '0.72rem', fontWeight: 600, color: 'var(--color-accent)', border: '1px solid var(--color-accent)', borderRadius: '999px', padding: '0.1rem 0.5rem', marginLeft: '0.3rem', verticalAlign: 'middle' }}>PRO</span></div>
@@ -256,7 +248,7 @@ import gallery10 from './gallery-10.png';
 
   <div style={{ borderRadius: '12px', overflow: 'hidden', border: '1px solid var(--color-border)', background: 'var(--color-surface)' }}>
     <video controls playsinline data-lazy-video data-autoplay="true" muted loop playsInline preload="none" style={{ width: '100%', display: 'block', background: '#000' }}>
-      <source src={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/videos/spectra-demo-grain.mp4`} type="video/mp4" />
+      <source src={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/videos/spectra-demo-grain-v226-zh.mp4`} type="video/mp4" />
     </video>
     <div style={{ padding: '0.85rem 1rem' }}>
       <div style={{ fontWeight: 700 }}>晶粒尺寸與微應變 <span style={{ fontSize: '0.72rem', fontWeight: 600, color: 'var(--color-accent)', border: '1px solid var(--color-accent)', borderRadius: '999px', padding: '0.1rem 0.5rem', marginLeft: '0.3rem', verticalAlign: 'middle' }}>PRO</span></div>
@@ -266,17 +258,17 @@ import gallery10 from './gallery-10.png';
 
   <div style={{ borderRadius: '12px', overflow: 'hidden', border: '1px solid var(--color-border)', background: 'var(--color-surface)' }}>
     <video controls playsinline data-lazy-video data-autoplay="true" muted loop playsInline preload="none" style={{ width: '100%', display: 'block', background: '#000' }}>
-      <source src={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/videos/spectra-demo-miller.mp4`} type="video/mp4" />
+      <source src={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/videos/spectra-demo-miller-v226-zh.mp4`} type="video/mp4" />
     </video>
     <div style={{ padding: '0.85rem 1rem' }}>
       <div style={{ fontWeight: 700 }}>材料辨識與 Miller 指數 <span style={{ fontSize: '0.72rem', fontWeight: 600, color: 'var(--color-accent)', border: '1px solid var(--color-accent)', borderRadius: '999px', padding: '0.1rem 0.5rem', marginLeft: '0.3rem', verticalAlign: 'middle' }}>PRO</span></div>
-      <div style={{ fontSize: '0.9rem', color: 'var(--color-text-secondary)', marginTop: '0.3rem' }}>依峰位建議最吻合的材料，<strong>(hkl) 標註直接畫在峰上</strong>。物相仍請用參考卡或文獻確認。</div>
+      <div style={{ fontSize: '0.9rem', color: 'var(--color-text-secondary)', marginTop: '0.3rem' }}>依峰位建議最吻合的材料，複合樣品也能找出第二種，<strong>(hkl) 標註直接畫在峰上</strong>。物相仍請用參考卡或文獻確認。</div>
     </div>
   </div>
 
   <div style={{ borderRadius: '12px', overflow: 'hidden', border: '1px solid var(--color-border)', background: 'var(--color-surface)' }}>
     <video controls playsinline data-lazy-video data-autoplay="true" muted loop playsInline preload="none" style={{ width: '100%', display: 'block', background: '#000' }}>
-      <source src={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/videos/spectra-demo-export.mp4`} type="video/mp4" />
+      <source src={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/videos/spectra-demo-export-v226-zh.mp4`} type="video/mp4" />
     </video>
     <div style={{ padding: '0.85rem 1rem' }}>
       <div style={{ fontWeight: 700 }}>向量格式匯出 <span style={{ fontSize: '0.72rem', fontWeight: 600, color: 'var(--color-accent)', border: '1px solid var(--color-accent)', borderRadius: '999px', padding: '0.1rem 0.5rem', marginLeft: '0.3rem', verticalAlign: 'middle' }}>PRO</span></div>
@@ -295,11 +287,11 @@ import gallery10 from './gallery-10.png';
 <details class="spectra-disclosure">
 <summary>展開 6 步驟完整流程</summary>
 
-下面以「六組 CO3Ap（碳酸鈣磷灰石）XRD 樣品 → ACS 期刊樣式投稿圖」為例，走完整個流程。
+下面以四份 XRD 數據（AlN、Cu 與兩份複合材料）為例，走完整個流程。
 
 ### Step 1：載入數據
 
-按「載入數據」選檔（或直接把檔案拖進視窗）。多檔同時載入——左側樣品清單自動填入，曲線立即顯示。堆疊、歸一化、垂直偏移讓多樣品比較一目了然。
+按「匯入數據」選檔，或直接把檔案拖進視窗。可以一次載入多個檔案，左側樣品清單會自動填入，曲線自動堆疊並標上名稱。
 
 ![載入多筆樣品後的主視窗](./scene_0_main.png)
 
@@ -321,11 +313,11 @@ import gallery10 from './gallery-10.png';
 
 ![分峰擬合完成：擬合曲線、各峰與殘差同時顯示](./scene_2_fit_done.png)
 
-### Step 5：套用期刊樣式
+### Step 5：選出圖風格
 
-Nature / ACS / Elsevier 一鍵切換；圖例位置、字型、線寬、刻度方向皆可細調。Pro 額外支援 Miller 指數標註。
+在「外觀」分頁點一張縮圖，整張圖立刻換好。也可以套用 Nature / ACS / Elsevier 樣式，再細調配色、字型、線寬與圖例。Pro 額外支援 Miller 指數標註，複合樣品會用 ● 和 ■ 區分兩種材料。
 
-![套用期刊樣式並標註 Miller 指數](./scene_4_style_miller.png)
+![AlN-Cu 複合材料的 XRD 圖，兩種材料的 Miller 指數分別標示](./scene_4_style_miller.png)
 
 ### Step 6：匯出
 
@@ -395,7 +387,7 @@ v2.1 新增 **UV-Vis 光譜**支援（波長 nm 自動偵測）。載入吸收�
 
 ### 材料辨識與 Miller 指數（Pro）
 
-依樣品峰位從內建材料中建議最吻合的一種，套用消光規則後把 Miller 指數 (hkl) 標在峰上，也可以自己選材料。這項功能不會自動拿匯入的 PDF# 參考卡做相鑑定；物相請疊上參考卡或查文獻確認。
+依樣品峰位從內建材料中建議最吻合的一種，套用消光規則後把 Miller 指數 (hkl) 標在峰上，也可以自己選材料。複合樣品會再找出第二種材料，並分別精修晶格常數。這項功能不會自動拿匯入的 PDF# 參考卡做相鑑定；物相請疊上參考卡或查文獻確認。
 
 ### 期刊樣式
 
@@ -444,8 +436,8 @@ Spectra Studio 只有兩種版本：**免費版**與 **Pro**——兩者都在�
 
 ## 安裝與下載
 
-- **安裝程式（建議）**：[下載 SpectraStudio-Setup-v2.2.5.exe（120 MB）](/zh/spectra-studio/download/)——雙擊安裝到目前使用者目錄（不需管理員權限），含開始功能表捷徑與解除安裝程式
-- **免安裝版**：[下載 SpectraStudio-v2.2.5-portable.exe（120 MB）](/zh/spectra-studio/download/?edition=portable)——雙擊直接執行，不需安裝
+- **安裝程式（建議）**：[下載 SpectraStudio-Setup-v2.2.6.exe（120 MB）](/zh/spectra-studio/download/)——雙擊安裝到目前使用者目錄（不需管理員權限），含開始功能表捷徑與解除安裝程式
+- **免安裝版**：[下載 SpectraStudio-v2.2.6-portable.exe（120 MB）](/zh/spectra-studio/download/?edition=portable)——雙擊直接執行，不需安裝
 - **Release 頁面**：[GitHub 全部版本](https://github.com/hujerry96/Web/releases)——最新版本永遠先發布在這裡
 - **系統**：Windows 10 / 11（64 位元）。安裝檔約 120 MB，不需要 Python 或任何執行環境
 - **驗證完整性**（建議）：每個 release 頁面都列出安裝檔的 SHA-256 檢查碼。在 PowerShell 執行：
@@ -461,7 +453,7 @@ Get-FileHash .\SpectraStudio-Setup.exe -Algorithm SHA256
 ## 隱私
 
 - **100% 本機處理。** Spectra Studio 在你的電腦上分析數據；你的光譜、樣品與實驗數據不會離開你的電腦。
-- 程式內無分析、無遙測、執行時不會連網。唯一的網路功能是啟用 Pro 時的金鑰驗證。
+- 程式不含使用分析或遙測。會連網的只有兩件事：啟動時查詢最新版本號，以及啟用與定期驗證 Pro 金鑰。
 - **免費版不需帳號**——下載、安裝、使用。
 
 ## 常見問題

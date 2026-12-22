@@ -3,12 +3,23 @@ import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { SITE, withBase, type Locale } from '../../consts';
 
-import appScreenshot from '../../assets/spectra-studio/interface.png';
-import peakFitImage from '../../assets/spectra-studio/feature-fit.png';
-import taucImage from '../../assets/spectra-studio/feature-tauc.png';
-import phaseImage from '../../assets/spectra-studio/feature-miller.png';
-import sizeImage from '../../assets/spectra-studio/feature-size.png';
-import xrdOutput from '../../assets/spectra-studio/figure-aln.png';
+import appZh from '../../assets/spectra-studio/zh/interface.png';
+import fitZh from '../../assets/spectra-studio/zh/feature-fit.png';
+import taucZh from '../../assets/spectra-studio/zh/feature-tauc.png';
+import millerZh from '../../assets/spectra-studio/zh/feature-miller.png';
+import sizeZh from '../../assets/spectra-studio/zh/feature-size.png';
+import appEn from '../../assets/spectra-studio/en/interface.png';
+import fitEn from '../../assets/spectra-studio/en/feature-fit.png';
+import taucEn from '../../assets/spectra-studio/en/feature-tauc.png';
+import millerEn from '../../assets/spectra-studio/en/feature-miller.png';
+import sizeEn from '../../assets/spectra-studio/en/feature-size.png';
+import xrdOutput from '../../assets/spectra-studio/figure-indexed.png';
+import lookClassic from '../../assets/spectra-studio/look-classic.png';
+import lookOcean from '../../assets/spectra-studio/look-ocean.png';
+import lookCoolwarm from '../../assets/spectra-studio/look-coolwarm.png';
+import lookMinimal from '../../assets/spectra-studio/look-minimal.png';
+import lookRidge from '../../assets/spectra-studio/look-ridge.png';
+import lookInk from '../../assets/spectra-studio/look-ink.png';
 import { withSlash } from '../../lib/seo';
 import NewsletterSignup from '../../components/NewsletterSignup.astro';
 import { SPECTRA, buyUrl, downloadPagePath, getDownloadCount } from '../../lib/spectra';
@@ -20,8 +31,11 @@ export function getStaticPaths() {
 const { locale } = Astro.params as { locale: Locale };
 const isZh = locale === 'zh';
 const path = `/${locale}/spectra-studio`;
-const promoVideo = '/videos/spectra-studio-film-v223.mp4';
-const promoPoster = '/videos/spectra-studio-film-v223-poster.jpg';
+const promoVideo = `/videos/spectra-studio-film-v226-${locale}.mp4`;
+const promoPoster = `/videos/spectra-studio-film-v226-${locale}-poster.jpg`;
+// 截圖依頁面語言切換，中文頁看到中文介面
+const appScreenshot = isZh ? appZh : appEn;
+const [peakFitImage, taucImage, phaseImage, sizeImage] = isZh ? [fitZh, taucZh, millerZh, sizeZh] : [fitEn, taucEn, millerEn, sizeEn];
 
 const DOWNLOAD_URL = SPECTRA.setupUrl;
 const PORTABLE_URL = SPECTRA.portableUrl;
@@ -40,7 +54,8 @@ const content = {
   zh: {
     metaTitle: '免費 XRD 繪圖與分析軟體 | Spectra Studio',
     metaDescription: '免費 Windows XRD 繪圖與分析軟體。直接讀取儀器檔、尋峰、分峰擬合、Scherrer 與 Williamson-Hall 分析，輸出投稿用圖表。免 Python、無浮水印、數據不上傳。',
-    version: 'v2.2.5 · 免費試用 Pro 7 天',
+    version: `v${SPECTRA.version} · 全新出圖風格，Pro 免費試用 7 天`,
+    navLooks: '出圖風格',
     navWorkflow: '工作流程',
     navResults: '分析功能',
     navTrust: '安全與信任',
@@ -53,7 +68,7 @@ const content = {
     download: '免費下載 Windows 版',
     watch: '觀看 60 秒產品影片',
     heroFine: '免費版永久 $0 · 無帳號 · 無浮水印 · 不上傳實驗數據',
-    screenshotAlt: 'Spectra Studio v2.2.2 實機畫面：AlN XRD 圖譜自動標定 hkl，右側為分析功能卡片',
+    screenshotAlt: 'Spectra Studio 實機畫面：四份 XRD 數據自動堆疊，右側為出圖風格縮圖',
     frameLabel: '真實程式畫面',
     frameStatA: 'Windows 10 / 11',
     frameStatB: '約 120 MB',
@@ -65,32 +80,42 @@ const content = {
       { label: '研究數據隱私', detail: '100% 本機處理' },
       { label: '免費版', detail: '無期限、無浮水印' },
     ],
+    looksTitle: '丟進數據就好看，想細調也可以。',
+    looksBody: '六種風格都已配好顏色、線寬、字級與版面。點一下看看同一份數據的樣子，下面每張都是軟體直接匯出的檔案。',
+    looksHint: '選擇出圖風格',
+    looksAlt: '四份 XRD 數據的堆疊圖，風格：',
+    looks: ['期刊經典', '藍色漸層', '冷暖漸層', '開放外框', '淡色填滿', '純黑線條'],
+    looksAuto: [
+      { t: '不用調', d: '樣品名稱自動避開曲線，SiO2 自動寫成 SiO₂，多筆數據自動堆疊。' },
+      { t: '想自己調', d: '配色、線寬、字級、外框、圖例都能改，再存成「我的風格」，下次直接套用。' },
+      { t: '色弱也能分辨', d: '預設八色通過色弱模擬檢查，黑白列印可改用純黑線條。' },
+    ],
     workflowKicker: '三步完成',
     workflowTitle: '從載入到輸出，一個連貫的流程。',
     workflowBody: '減少重複整理，將時間留給數據判讀。',
     workflowSteps: [
       { number: '01', title: '載入儀器數據', body: '把檔案拖進視窗，或從匯入選單選檔案、資料夾或 PDF# 參考卡。支援 .xrdml、.uxd、.xy、.txt、.csv 等格式，多檔可一起堆疊比較。' },
       { number: '02', title: '清理與分析', body: '分析分頁以功能卡片呈現：自動尋峰、分峰擬合、晶粒尺寸、Miller 指數與 Tauc 能隙，每項都附一句說明與前置提示。' },
-      { number: '03', title: '匯出論文圖', body: '套用 Nature、ACS 或 Elsevier 樣式，按 Ctrl+E 預覽最終像素、列印尺寸與檔案大小再匯出。免費版 PNG/JPG，Pro 另有 PDF、SVG、EPS、TIFF。' },
+      { number: '03', title: '匯出論文圖', body: '選一種出圖風格，或套用 Nature、ACS、Elsevier 樣式，按 Ctrl+E 預覽最終像素、列印尺寸與檔案大小再匯出。免費版 PNG/JPG，Pro 另有 PDF、SVG、EPS、TIFF。' },
     ],
-    outputAlt: 'Spectra Studio v2.2.2 實際匯出的 AlN XRD 圖，含自動標定的 hkl',
+    outputAlt: 'Spectra Studio 實際匯出的 AlN-Cu 複合材料 XRD 圖，兩種材料分別以圓點與方塊標示 hkl',
     resultsKicker: 'Pro 分析功能',
     resultsTitle: '讓圖表背後的分析，同樣清楚。',
     resultsBody: '需要進階分析時再升級。免費版仍可完整處理日常繪圖流程。',
     features: [
       { title: '分峰擬合', body: 'Gaussian、Lorentzian 與混合峰型，初始值自動估計，只擬合選定範圍；輸出峰位、FWHM、面積、R² 與殘差。', alt: 'Spectra Studio 分峰擬合對話框：AlN 四峰 Gaussian 擬合，R² = 0.98' },
       { title: 'Scherrer 與 Williamson-Hall', body: '逐峰計算晶粒尺寸，可勾選排除雜訊峰；多峰 W-H 估算微應變，擬合不穩定時會明確提醒。', alt: 'Spectra Studio 晶粒尺寸對話框：Scherrer 表格與 Williamson-Hall 圖' },
-      { title: '材料辨識與 Miller 指數', body: '自動建議最吻合的材料、套用鑽石與纖鋅礦消光規則，並辨識 Kα2／Kβ 伴峰；hkl 標註直接放上圖。', alt: 'Spectra Studio Miller 指數對話框：自動辨識 AlN 並標定 9 個峰' },
-      { title: 'Tauc 能隙', body: '%T、%R 或吸光度都能直接分析，自動換算吸收量並選出合理的線性區；可切換直接或間接能隙。', alt: 'Spectra Studio Tauc 能隙對話框：吸收邊線性外插 Eg = 3.82 eV，R² = 0.98' },
+      { title: '材料辨識與 Miller 指數', body: '自動建議最吻合的材料，複合樣品也能找出第二種材料，並分別精修晶格常數；hkl 標註直接放上圖。', alt: 'Spectra Studio Miller 指數對話框：AlN-Cu 複合樣品，12 個峰中標定 11 個，並列出兩種材料的晶格常數' },
+      { title: 'Tauc 能隙', body: '%T、%R 或吸光度都能直接分析，自動換算吸收量並選出合理的線性區；可切換直接或間接能隙。', alt: 'Spectra Studio Tauc 能隙對話框：吸收邊線性外插 Eg = 3.81 eV，R² = 0.97' },
     ],
     demoKicker: '60 秒產品影片',
     demoTitle: '看看你的下一個研究工作流程。',
-    demoBody: '60 秒認識 Spectra Studio。全程實機錄製：載入 FTIR 與 XRD 數據、多樣品堆疊、Nature 期刊樣式、自動尋峰、分峰擬合、Miller 指數標定（標籤可轉 90°），到預覽並輸出 300 DPI 論文圖。',
+    demoBody: '60 秒看完 2.2.6 版，全程使用軟體實際畫面：拖入數據自動出圖、六種風格一鍵切換、複合樣品標定、分峰擬合、晶粒尺寸與能隙，最後預覽並匯出。',
     videoFallback: '瀏覽器無法播放影片，請直接下載影片。',
     securityKicker: '透明交付',
     securityTitle: '安心下載，清楚知道軟體如何運作。',
     securityCards: [
-      { title: '從 GitHub 下載', body: '所有公開版本集中在 GitHub Releases，可檢查版本時間、檔案大小與歷次更新。', action: '查看 v2.2.5' },
+      { title: '從 GitHub 下載', body: '所有公開版本集中在 GitHub Releases，可檢查版本時間、檔案大小與歷次更新。', action: `查看 v${SPECTRA.version}` },
       { title: '可核對 SHA-256', body: '安裝檔提供 SHA-256。下載後可用 Windows PowerShell 的 Get-FileHash 自行核對。', action: '複製檢查碼' },
       { title: '資料不離開電腦', body: '不需上傳樣品或光譜。免費版不需帳號；Pro 僅在啟用與週期驗證時連線。', action: '閱讀隱私政策' },
       { title: '作者與支援可追溯', body: '由 Hu Lab 的 Jerry Hu 開發。版本、問題回報與作者頁面都有公開入口。', action: '認識開發者' },
@@ -103,7 +128,7 @@ const content = {
     freePrice: '$0',
     freeTerm: '永久免費',
     freeBody: '日常清理、比較與期刊圖輸出已經足夠。',
-    freeFeatures: ['全部常見格式載入', '平滑、基線與自動尋峰', '多樣品堆疊與期刊樣式', 'PNG / JPG 最高 300 DPI', '無浮水印、無時間限制'],
+    freeFeatures: ['全部常見格式載入', '平滑、基線與自動尋峰', '六種出圖風格，可自訂並儲存', '多樣品堆疊與期刊樣式', 'PNG / JPG 最高 300 DPI', '無浮水印、無時間限制'],
     freeCta: '下載免費版',
     proName: 'Pro',
     proPrice: '$59',
@@ -158,7 +183,7 @@ const content = {
     finalKicker: '開始你的下一張研究圖',
     finalTitle: '讓數據，說出更清楚的故事。',
     finalBody: '下載免費版，載入你的第一份光譜。需要進階分析時，再解鎖 Pro。',
-    finalDownload: '免費下載 v2.2.5',
+    finalDownload: `免費下載 v${SPECTRA.version}`,
     portable: '下載免安裝版',
     fullGuide: '閱讀完整使用指南',
     allReleases: '所有 GitHub 版本',
@@ -167,14 +192,15 @@ const content = {
     copySuccess: '已複製 SHA-256',
     heroFacts: ['免費版永久 $0', '不需帳號', '無浮水印', '實驗數據不上傳'],
     replay: '重播',
-    scopeLabel: '動畫示範：模擬的 AlN XRD 圖譜經過平滑、扣基線、尋峰、分峰擬合、標定 hkl，最後輸出成期刊圖',
-    scopeNote: '以模擬的 AlN 圖譜示範處理流程；實際操作畫面請看下方影片。',
-    stages: ['載入', '平滑', '扣基線', '尋峰', '分峰擬合', '標定 hkl', '匯出'],
+    scopeLabel: '動畫示範：模擬的 AlN XRD 圖譜經過平滑、扣基線、尋峰、分峰擬合、標定 hkl，再與其他樣品堆疊、更換配色，最後輸出成期刊圖',
+    scopeNote: '以模擬的圖譜示範處理流程；實際操作畫面請看下方影片。',
+    stages: ['載入', '平滑', '扣基線', '尋峰', '分峰擬合', '標定 hkl', '堆疊配色', '匯出'],
   },
   en: {
     metaTitle: 'Free XRD Plotting Software for Windows | Spectra Studio',
     metaDescription: 'Free Windows software for XRD plotting and analysis. Open instrument files, detect and fit peaks, run Scherrer and Williamson-Hall analysis, and export paper-ready figures. No Python, no watermark, no data upload.',
-    version: 'v2.2.5 · Try Pro free for 7 days',
+    version: `v${SPECTRA.version} · New figure looks. Try Pro free for 7 days`,
+    navLooks: 'Figure looks',
     navWorkflow: 'Workflow',
     navResults: 'Analysis',
     navTrust: 'Trust & safety',
@@ -187,7 +213,7 @@ const content = {
     download: 'Download free for Windows',
     watch: 'Watch the 60-second product film',
     heroFine: 'Free forever · No account · No watermark · No experimental data upload',
-    screenshotAlt: 'Spectra Studio v2.2.2 showing an AlN XRD pattern with automatic hkl labels and the analysis cards',
+    screenshotAlt: 'Spectra Studio with four XRD patterns stacked automatically and the figure look thumbnails on the right',
     frameLabel: 'Real application screen',
     frameStatA: 'Windows 10 / 11',
     frameStatB: 'About 120 MB',
@@ -199,32 +225,42 @@ const content = {
       { label: 'Research data privacy', detail: '100% local processing' },
       { label: 'Free edition', detail: 'No expiry or watermark' },
     ],
+    looksTitle: 'Good by default. Yours if you want it.',
+    looksBody: 'Six looks with colors, line widths, type sizes and layout already set. Click one to see the same data restyled. Every image below is a file exported from the app.',
+    looksHint: 'Choose a figure look',
+    looksAlt: 'Stacked plot of four XRD patterns, look: ',
+    looks: ['Classic', 'Blue ramp', 'Cool to warm', 'Open frame', 'Filled', 'All black'],
+    looksAuto: [
+      { t: 'Leave it to the app', d: 'Sample names stay clear of the curves, SiO2 becomes SiO₂, and multiple files stack themselves.' },
+      { t: 'Or adjust everything', d: 'Change colors, line width, type, frame and legend, then save it as My look and reuse it.' },
+      { t: 'Readable for everyone', d: 'The default eight colors pass a color-blindness simulation. For black-and-white print, use All black.' },
+    ],
     workflowKicker: 'Three-step workflow',
     workflowTitle: 'One workflow. From import to export.',
     workflowBody: 'Your scientific judgment should not be spent converting files, rebuilding baselines, and redrawing figures.',
     workflowSteps: [
       { number: '01', title: 'Load instrument data', body: 'Drop files into the window or use the import menu for files, folders, or PDF# reference cards. Open .xrdml, .uxd, .xy, .txt, .csv and more, then stack samples to compare.' },
       { number: '02', title: 'Clean and analyze', body: 'Analysis cards for peak detection, fitting, crystallite size, Miller indices, and Tauc bandgap, each with a one-line explanation and prerequisite hints.' },
-      { number: '03', title: 'Export the paper figure', body: 'Apply Nature, ACS, or Elsevier styling, then press Ctrl+E to preview final pixels, print size, and file size. Free exports PNG/JPG; Pro adds PDF, SVG, EPS, and TIFF.' },
+      { number: '03', title: 'Export the paper figure', body: 'Pick a figure look or a Nature, ACS, or Elsevier style, then press Ctrl+E to preview final pixels, print size, and file size. Free exports PNG/JPG; Pro adds PDF, SVG, EPS, and TIFF.' },
     ],
-    outputAlt: 'AlN XRD figure exported by Spectra Studio v2.2.2 with automatic hkl labels',
+    outputAlt: 'XRD figure of an AlN-Cu composite exported by Spectra Studio, with hkl labels marked by dots and squares for each material',
     resultsKicker: 'Pro analysis',
     resultsTitle: 'Clear figures. Deeper analysis.',
     resultsBody: 'Upgrade only when you reach an advanced-analysis bottleneck. The free edition still covers everyday plotting.',
     features: [
       { title: 'Peak fitting', body: 'Gaussian, Lorentzian, and mixed profiles with automatic initial guesses, fitted only within your range: position, FWHM, area, R², and residuals.', alt: 'Spectra Studio peak fitting dialog: four-peak Gaussian fit of AlN, R² = 0.98' },
       { title: 'Scherrer & Williamson-Hall', body: 'Per-peak crystallite size with tick boxes to exclude noisy peaks; multi-peak W-H estimates microstrain and warns when the fit is unstable.', alt: 'Spectra Studio crystallite size dialog with Scherrer table and Williamson-Hall plot' },
-      { title: 'Material ID & Miller indices', body: 'Suggests the best-matching material, applies diamond and wurtzite extinction rules, flags Kα2/Kβ satellites, and places hkl labels on the figure.', alt: 'Spectra Studio Miller dialog automatically identifying AlN and indexing nine peaks' },
-      { title: 'Tauc bandgap', body: 'Works with %T, %R, or absorbance: converts to absorption, picks a physical linear region, and switches between direct and indirect gaps.', alt: 'Spectra Studio Tauc dialog: linear extrapolation of the absorption edge, Eg = 3.82 eV, R² = 0.98' },
+      { title: 'Material ID & Miller indices', body: 'Suggests the best-matching material, finds a second one in composite samples, refines each lattice separately, and places hkl labels on the figure.', alt: 'Spectra Studio Miller dialog indexing 11 of 12 peaks in an AlN-Cu composite and listing both lattices' },
+      { title: 'Tauc bandgap', body: 'Works with %T, %R, or absorbance: converts to absorption, picks a physical linear region, and switches between direct and indirect gaps.', alt: 'Spectra Studio Tauc dialog: linear extrapolation of the absorption edge, Eg = 3.81 eV, R² = 0.97' },
     ],
     demoKicker: 'THE 60-SECOND PRODUCT FILM',
     demoTitle: 'Meet your next research workflow.',
-    demoBody: 'Meet Spectra Studio in 60 seconds, recorded live in the app: import FTIR and XRD data, stack samples, apply a Nature journal style, detect and fit peaks, index Miller planes with labels level or turned 90°, then preview and export a 300 DPI figure.',
+    demoBody: 'Version 2.2.6 in 60 seconds, all recorded in the app: drop in data and get a figure, switch between six looks, index a composite sample, fit peaks, calculate crystallite size and bandgap, then preview and export.',
     videoFallback: 'Your browser cannot play this video. Download the video instead.',
     securityKicker: 'Transparent delivery',
     securityTitle: 'A transparent tool for your research.',
     securityCards: [
-      { title: 'Download from GitHub', body: 'Public versions live in GitHub Releases, where you can inspect dates, file sizes, and the full release history.', action: 'View v2.2.5' },
+      { title: 'Download from GitHub', body: 'Public versions live in GitHub Releases, where you can inspect dates, file sizes, and the full release history.', action: `View v${SPECTRA.version}` },
       { title: 'Verify the SHA-256', body: 'The installer includes a SHA-256 checksum. Verify it yourself with Get-FileHash in Windows PowerShell.', action: 'Copy checksum' },
       { title: 'Data stays on your PC', body: 'No spectra or sample data are uploaded. Free needs no account; Pro connects only for activation and periodic validation.', action: 'Read the privacy policy' },
       { title: 'A traceable author', body: 'Built by Jerry Hu at Hu Lab. Releases, issue reporting, and the author profile all have public links.', action: 'Meet the developer' },
@@ -237,7 +273,7 @@ const content = {
     freePrice: '$0',
     freeTerm: 'forever',
     freeBody: 'Enough for routine cleanup, comparisons, and journal-style figures.',
-    freeFeatures: ['All common file loading', 'Smoothing, baseline, and peak detection', 'Multi-sample stacking and journal styles', 'PNG / JPG up to 300 DPI', 'No watermark or time limit'],
+    freeFeatures: ['All common file loading', 'Smoothing, baseline, and peak detection', 'Six figure looks you can edit and save', 'Multi-sample stacking and journal styles', 'PNG / JPG up to 300 DPI', 'No watermark or time limit'],
     freeCta: 'Download Free',
     proName: 'Pro',
     proPrice: '$59',
@@ -292,7 +328,7 @@ const content = {
     finalKicker: 'YOUR NEXT FIGURE STARTS HERE',
     finalTitle: 'Give your data a clearer story.',
     finalBody: 'Download Free and load your first spectrum. Unlock Pro when your research needs deeper analysis.',
-    finalDownload: 'Download Free v2.2.5',
+    finalDownload: `Download Free v${SPECTRA.version}`,
     portable: 'Download portable edition',
     fullGuide: 'Read the full guide',
     allReleases: 'All GitHub releases',
@@ -301,13 +337,21 @@ const content = {
     copySuccess: 'SHA-256 copied',
     heroFacts: ['Free forever', 'No account', 'No watermark', 'No data upload'],
     replay: 'Replay',
-    scopeLabel: 'Animated demo: a simulated AlN XRD pattern is smoothed, baseline-corrected, peak-detected, fitted, indexed with hkl and exported as a journal figure',
-    scopeNote: 'A simulated AlN pattern shows the workflow. The film below shows the real application.',
-    stages: ['Load', 'Smooth', 'Baseline', 'Find peaks', 'Fit', 'Index hkl', 'Export'],
+    scopeLabel: 'Animated demo: a simulated AlN XRD pattern is smoothed, baseline-corrected, peak-detected, fitted, indexed with hkl, stacked with other samples, recolored and exported as a journal figure',
+    scopeNote: 'Simulated patterns show the workflow. The film below shows the real application.',
+    stages: ['Load', 'Smooth', 'Baseline', 'Find peaks', 'Fit', 'Index hkl', 'Stack & color', 'Export'],
   },
 } as const;
 
 const c = content[locale];
+const looks = [
+  { img: lookClassic, dots: ['#1c4ea0', '#c15431', '#1d9c72', '#85609f'] },
+  { img: lookOcean, dots: ['#0b2a4f', '#185088', '#2e76b3', '#4c9ccf'] },
+  { img: lookCoolwarm, dots: ['#1c4ea0', '#7d86a6', '#a98078', '#b23a2c'] },
+  { img: lookMinimal, dots: ['#1c4ea0', '#c15431', '#1d9c72', '#85609f'] },
+  { img: lookRidge, dots: ['#0b2a4f', '#185088', '#2e76b3', '#4c9ccf'] },
+  { img: lookInk, dots: ['#111111', '#111111', '#111111', '#111111'] },
+];
 const featureImages = [peakFitImage, sizeImage, phaseImage, taucImage];
 const faqSchema = {
   '@context': 'https://schema.org',
@@ -325,7 +369,7 @@ const productSchema = {
   applicationCategory: 'ScientificApplication',
   applicationSubCategory: 'XRD and spectral analysis software',
   operatingSystem: 'Windows 10, Windows 11',
-  softwareVersion: '2.2.5',
+  softwareVersion: SPECTRA.version,
   description: c.metaDescription,
   url: `${SITE.url}${withSlash(path)}`,
   downloadUrl: DOWNLOAD_URL,
@@ -353,6 +397,7 @@ const productSchema = {
           <span>Spectra Studio</span>
         </a>
         <div class="sp-nav__links">
+          <a href="#looks">{c.navLooks}</a>
           <a href="#workflow">{c.navWorkflow}</a>
           <a href="#analysis">{c.navResults}</a>
           <a href="#pricing">{c.navPricing}</a>
@@ -407,9 +452,10 @@ const productSchema = {
               <path class="sc-resid" data-resid d="" />
               <g class="sc-peaks" data-peaks></g>
               <g class="sc-hkl" data-hkl></g>
+              <g class="sc-stack" data-stack></g>
               <g class="sc-stamp" data-stamp>
                 <rect x="586" y="22" width="196" height="34" rx="6" />
-                <text x="684" y="44" text-anchor="middle">300 DPI · Nature style</text>
+                <text x="684" y="44" text-anchor="middle">{isZh ? '已匯出 · 300 DPI' : 'Exported · 300 DPI'}</text>
               </g>
             </svg>
           </div>
@@ -463,6 +509,30 @@ const productSchema = {
       </div>
     </section>
 
+    <!-- ── 出圖風格：點選後換成同一份數據的另一種成品 ── -->
+    <section class="sp-wrap sp-looks" id="looks" data-looks>
+      <div class="sp-looks__text">
+        <h2 class="sp-h2">{c.looksTitle}</h2>
+        <p class="sp-sub">{c.looksBody}</p>
+        <div class="sp-looks__pick" role="group" aria-label={c.looksHint}>
+          {c.looks.map((name, i) => (
+            <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-look={i}>
+              <span class="sp-looks__dots" aria-hidden="true">{looks[i].dots.map((color) => <i style={`background:${color}`}></i>)}</span>
+              {name}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div class="sp-looks__stage">
+        {looks.map((look, i) => (
+          <Image class={i === 0 ? 'is-on' : ''} data-look-img={i} src={look.img} alt={`${c.looksAlt}${c.looks[i]}`} width={1300} quality={90} loading="lazy" aria-hidden={i === 0 ? undefined : 'true'} />
+        ))}
+      </div>
+      <dl class="sp-looks__notes">
+        {c.looksAuto.map((item) => <div><dt>{item.t}</dt><dd>{item.d}</dd></div>)}
+      </dl>
+    </section>
+
     <!-- ── 流程：捲動時右側畫面跟著換 ── -->
     <section class="sp-wrap sp-flow" id="workflow" data-flow>
       <div class="sp-flow__text">
@@ -486,7 +556,7 @@ const productSchema = {
       </div>
       <figure class="sp-flow__mobile">
         <Image src={xrdOutput} alt={c.outputAlt} width={1000} loading="lazy" />
-        <figcaption>{isZh ? '實際匯出的 PNG，300 DPI' : 'Real exported PNG, 300 DPI'}</figcaption>
+        <figcaption>{isZh ? '軟體直接匯出的圖檔' : 'Exported straight from the app'}</figcaption>
       </figure>
     </section>
 
@@ -752,7 +822,7 @@ const productSchema = {
   .sp-scope :global(.sc-grid line) { stroke: var(--line); stroke-width: 1; transition: stroke .9s; }
   .sp-scope :global(.sc-axis text) { fill: var(--faint); font-family: var(--font-mono); font-size: 12px; transition: fill .9s; }
   .sp-scope :global(.sc-axis line) { stroke: var(--line-2); transition: stroke .9s; }
-  .sc-line { fill: none; stroke: var(--trace); stroke-width: 1.6; stroke-linejoin: round; filter: drop-shadow(0 0 6px rgba(var(--glow-rgb), .65)); transition: stroke .9s, filter .9s; }
+  .sc-line { fill: none; stroke: var(--trace); stroke-width: 1.6; stroke-linejoin: round; filter: drop-shadow(0 0 6px rgba(var(--glow-rgb), .65)); transition: stroke .9s, filter .9s, opacity .5s; }
   .sc-base { fill: none; stroke: var(--amber); stroke-width: 1.4; stroke-dasharray: 5 5; opacity: 0; transition: opacity .5s; }
   .sc-resid { fill: none; stroke: var(--hl-2); stroke-width: 1; opacity: 0; transition: opacity .5s, stroke .9s; }
   .sc-fits { opacity: 0; transition: opacity .5s; }
@@ -768,6 +838,12 @@ const productSchema = {
   .sp-scope :global(.sc-peaks circle.on) { opacity: 1; transform: none; }
   .sp-scope :global(.sc-hkl text) { fill: var(--amber); font-family: var(--font-mono); font-size: 12px; opacity: 0; transition: opacity .4s, fill .9s; }
   .sp-scope :global(.sc-hkl text.on) { opacity: 1; }
+  .sc-stack { opacity: 0; transition: opacity .6s; }
+  .sp-scope.is-stacked .sc-stack { opacity: 1; }
+  .sp-scope.is-stacked .sc-line { opacity: 0; }
+  .sp-scope.is-stacked :global(.sc-hkl text.on) { opacity: 0; }
+  .sp-scope :global(.sc-stack path) { fill: none; stroke-width: 1.7; stroke-linejoin: round; transition: stroke .7s; }
+  .sp-scope :global(.sc-stack text) { fill: #111; font-family: var(--font-body); font-size: 14px; }
   .sc-stamp { opacity: 0; transform: translateY(-6px); transition: opacity .5s .3s, transform .5s .3s; }
   .sc-stamp rect { fill: #0f1b2d; }
   .sc-stamp text { fill: #fff; font-family: var(--font-mono); font-size: 12px; }
@@ -781,7 +857,7 @@ const productSchema = {
   .sp-scope.is-paper .sc-fits { opacity: 0; }
   .sp-scope.is-paper :global(.sc-peaks circle) { opacity: 0; }
   .sp-scope.is-paper :global(.sc-hkl text) { fill: #1b1e23; }
-  .sp-scope.is-paper .sc-stamp { opacity: 1; transform: none; }
+  .sp-scope.is-exported .sc-stamp { opacity: 1; transform: none; }
   .sp-stages { display: flex; gap: .3rem; margin: 0; padding: .7rem .9rem; list-style: none; overflow-x: auto; scrollbar-width: none; border-top: 1px solid var(--line); }
   .sp-stages li { flex: 1 0 auto; position: relative; padding: .35rem .55rem; border-radius: 6px; color: var(--faint); font-size: .72rem; white-space: nowrap; transition: color .3s, background .3s; }
   .sp-stages li.is-done { color: var(--muted); }
@@ -833,6 +909,22 @@ const productSchema = {
   .sp-flow__screen :global(img) { grid-area: 1 / 1; width: 100%; height: auto; align-self: center; opacity: 0; transform: scale(1.03); transition: opacity .7s var(--ease-out), transform 1.2s var(--ease-out); }
   .sp-flow__screen :global(img.is-on) { opacity: 1; transform: none; }
   .sp-flow__mobile { display: none; }
+
+  /* 出圖風格 */
+  .sp-looks { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 2.5rem clamp(2rem, 5vw, 5rem); align-items: center; padding: clamp(4rem, 8vw, 7rem) 0; }
+  .sp-looks__pick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; margin-top: 2rem; }
+  .sp-looks__pick button { display: flex; align-items: center; gap: .75rem; min-height: 3rem; padding: .6rem .9rem; border: 1px solid var(--line-2); border-radius: 10px; background: var(--panel); color: var(--muted); font: inherit; font-size: .9rem; text-align: left; cursor: pointer; transition: border-color .2s, color .2s, box-shadow .2s; }
+  .sp-looks__pick button:hover { color: var(--text); border-color: var(--signal); }
+  .sp-looks__pick button[aria-pressed='true'] { color: var(--text); font-weight: 600; border-color: var(--text); box-shadow: inset 0 0 0 1px var(--text); }
+  .sp-looks__dots { display: grid; gap: 3px; width: 26px; flex: none; padding: 5px; border-radius: 5px; background: #fff; }
+  .sp-looks__dots i { height: 2px; border-radius: 1px; }
+  .sp-looks__stage { display: grid; padding: clamp(.8rem, 2vw, 1.6rem); border: 1px solid var(--line-2); border-radius: 16px; background: #fff; box-shadow: 0 40px 100px -30px var(--sh-1), 0 0 60px -20px rgba(var(--glow-rgb), .4); }
+  .sp-looks__stage :global(img) { grid-area: 1 / 1; display: block; width: 100%; height: auto; opacity: 0; clip-path: inset(0 100% 0 0); transition: opacity 0s .6s, clip-path 0s .6s; }
+  .sp-looks__stage :global(img.is-on) { z-index: 1; opacity: 1; background: #fff; clip-path: inset(0); transition: clip-path .6s var(--ease-out); }
+  .sp-looks__notes { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; margin: 1rem 0 0; }
+  .sp-looks__notes div { padding-top: 1rem; border-top: 1px solid var(--line-2); }
+  .sp-looks__notes dt { margin-bottom: .4rem; color: var(--text); font-weight: 600; }
+  .sp-looks__notes dd { margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.75; }
 
   /* pro bento */
   .sp-pro { padding: clamp(4rem, 8vw, 7rem) 0; border-top: 1px solid var(--line); background: linear-gradient(180deg, var(--ink), var(--ink-2) 60%, var(--ink)); }
@@ -969,7 +1061,7 @@ const productSchema = {
     .sp-scope { transform: none; }
     .sp-trust { grid-template-columns: 1fr; }
     .sp-film__head { grid-template-columns: 1fr; }
-    .sp-flow { grid-template-columns: 1fr; gap: 2rem; }
+    .sp-flow, .sp-looks { grid-template-columns: 1fr; gap: 2rem; }
     .sp-flow__stage { display: none; }
     .sp-flow__step { min-height: 0; opacity: 1; padding-bottom: 1.5rem; }
     .sp-flow__mobile { display: block; margin: 0; }
@@ -986,7 +1078,9 @@ const productSchema = {
     .sp-nav__links { display: none; }
     .sp-nav__cta { margin-left: auto; }
     .sp-trust__list { grid-template-columns: repeat(2, 1fr); }
-    .sp-bento, .sp-plans, .sp-safe__grid { grid-template-columns: 1fr; }
+    .sp-bento, .sp-plans, .sp-safe__grid, .sp-looks__notes { grid-template-columns: 1fr; }
+    .sp-looks__notes { gap: 1.2rem; }
+    .sp-looks__pick button { gap: .55rem; padding: .6rem; font-size: .84rem; }
     .sp-tile--0, .sp-tile--3 { grid-column: auto; grid-row: auto; }
     .sp-tile--3 { display: flex; }
     .sp-tile--3 .sp-tile__body { padding: 1.3rem 1.4rem 1.5rem; }
@@ -998,7 +1092,7 @@ const productSchema = {
   @media (prefers-reduced-motion: reduce) {
     .sp-marquee__track, .sp-plan__ring, .sp-pill__dot { animation: none; }
     .sp-scope, .sp-scope:hover { transform: none; transition: none; }
-    .sp-btn, .sp-btn--primary::after, .sp-hero__glow, .sp-flow__screen :global(img), .sp-tile__media :global(img) { transition: none; }
+    .sp-btn, .sp-btn--primary::after, .sp-hero__glow, .sp-flow__screen :global(img), .sp-tile__media :global(img), .sp-looks__stage :global(img), .sp-looks__stage :global(img.is-on) { transition: none; }
     .sp-final__trace path { transition: none; stroke-dashoffset: 0; }
   }
   .sp-scope :global(.sc-fit) { fill-opacity: .35; stroke-width: 1.4; }
@@ -1168,6 +1262,26 @@ const productSchema = {
   }
 
   /* ── 結尾的光譜線 ── */
+  /* 出圖風格切換 */
+  const looksBox = document.querySelector<HTMLElement>('[data-looks]');
+  if (looksBox) {
+    const buttons = [...looksBox.querySelectorAll<HTMLButtonElement>('[data-look]')];
+    const images = [...looksBox.querySelectorAll<HTMLImageElement>('[data-look-img]')];
+    // 隱藏中的圖不會觸發 lazy loading，區塊接近畫面時一次載入
+    const loadAll = () => images.forEach((img) => { img.loading = 'eager'; });
+    const nearby = new IntersectionObserver((entries) => { if (entries.some((e) => e.isIntersecting)) { nearby.disconnect(); loadAll(); } }, { rootMargin: '600px 0px' });
+    nearby.observe(looksBox);
+    let picked = 0;
+    buttons.forEach((button, i) => button.addEventListener('click', async () => {
+      picked = i;
+      loadAll();
+      buttons.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
+      await images[i].decode().catch(() => {});
+      if (picked !== i) return;
+      images.forEach((img, k) => { img.classList.toggle('is-on', k === i); k === i ? img.removeAttribute('aria-hidden') : img.setAttribute('aria-hidden', 'true'); });
+    }));
+  }
+
   const final = document.querySelector<HTMLElement>('[data-final]');
   const finalPath = document.querySelector<SVGPathElement>('[data-final-trace]');
   if (final && finalPath) {
@@ -1274,6 +1388,20 @@ const productSchema = {
       return mk('text', { x, y, transform: `rotate(-90 ${x} ${y})` }, hklG, hkl);
     });
 
+    // 堆疊：四個樣品分層，再依序換上三組配色
+    const CU: [number, number][] = [[43.3, 100], [50.43, 46], [74.13, 20]];
+    const mixOf = (a: number, b: number) => (t: number) => PEAKS.reduce((v, [p, h]) => v + prof(t, p, h * a), 0) + CU.reduce((v, [p, h]) => v + prof(t, p, h * b), 0);
+    const layers: [string, (t: number) => number][] = [['AlN', mixOf(1, 0)], ['AlN-15Cu', mixOf(.55, .75)], ['AlN-30Cu', mixOf(.25, 1)], ['Cu', mixOf(0, 1)]];
+    const stackG = q<SVGGElement>('[data-stack]');
+    const stackLines = layers.map(([name, fn], k) => {
+      const y0 = 4 + k * 32;
+      const path = mk('path', { d: '' }, stackG) as SVGPathElement;
+      mk('text', { x: X0 + 10, y: py(y0 + 5) }, stackG, name);
+      return { path, set: (g: number) => path.setAttribute('d', xs.map((t, i) => `${i ? 'L' : 'M'}${px(t).toFixed(1)},${py(y0 + g * (fn(t) * .27 + smoothNoise[(i + k * 97) % N] * .16)).toFixed(1)}`).join('')) };
+    });
+    const PALETTES = [['#1c4ea0', '#c15431', '#1d9c72', '#85609f'], ['#0b2a4f', '#185088', '#2e76b3', '#4c9ccf'], ['#1c4ea0', '#7d86a6', '#a98078', '#b23a2c']];
+    const paint = (p: number) => stackLines.forEach((l, k) => { l.path.style.stroke = PALETTES[p][k]; });
+
     // 時間軸：只在畫面內才前進
     let visible = true, runId = 0;
     const wait = (ms: number, id: number) => new Promise<void>((res, rej) => {
@@ -1303,7 +1431,8 @@ const productSchema = {
       scope.style.setProperty('--stage-ms', `${ms}ms`);
     };
     const reset = () => {
-      scope.classList.remove('is-paper');
+      scope.classList.remove('is-paper', 'is-stacked', 'is-exported');
+      paint(0);
       base.style.opacity = '0'; resid.style.opacity = '0';
       fitsG.classList.remove('on');
       marks.forEach((m) => m.classList.remove('on'));
@@ -1314,8 +1443,8 @@ const productSchema = {
     const finalState = () => {
       reset();
       line.setAttribute('d', toD(flat));
-      labels.forEach((l) => l.classList.add('on'));
-      scope.classList.add('is-paper');
+      stackLines.forEach((l) => l.set(1));
+      scope.classList.add('is-paper', 'is-stacked', 'is-exported');
       setStage(stageItems.length - 1);
       stageItems.forEach((li) => { li.classList.remove('is-active'); li.classList.add('is-done'); });
     };
@@ -1355,12 +1484,19 @@ const productSchema = {
         setStage(5, 1000);
         for (const l of labels) { l.classList.add('on'); await wait(90, id); }
         await wait(350, id);
-        // 7 匯出：翻成白底期刊圖
-        setStage(6, 1200);
+        // 7 翻成白底，與其他樣品堆疊並換色
+        setStage(6, 3600);
         resid.style.opacity = '0';
         fitsG.classList.remove('on');
-        scope.classList.add('is-paper');
-        await wait(1200, id);
+        stackLines.forEach((l) => l.set(0));
+        scope.classList.add('is-paper', 'is-stacked');
+        await tween(900, id, (k) => stackLines.forEach((l) => l.set(k)));
+        await wait(700, id);
+        for (const p of [1, 2, 0]) { paint(p); await wait(p ? 1000 : 700, id); }
+        // 8 匯出
+        setStage(7, 900);
+        scope.classList.add('is-exported');
+        await wait(900, id);
         stageItems.forEach((li) => { li.classList.remove('is-active'); li.classList.add('is-done'); });
         await wait(3800, id);
         play();

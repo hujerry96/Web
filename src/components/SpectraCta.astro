@@ -5,9 +5,12 @@
 import { Image } from 'astro:assets';
 import { withBase, type Locale } from '../consts';
 import { buyUrl, downloadPagePath } from '../lib/spectra';
-import sizeImage from '../assets/spectra-studio/feature-size.png';
-import fitImage from '../assets/spectra-studio/feature-fit.png';
-import millerImage from '../assets/spectra-studio/feature-miller.png';
+import sizeZh from '../assets/spectra-studio/zh/feature-size.png';
+import fitZh from '../assets/spectra-studio/zh/feature-fit.png';
+import millerZh from '../assets/spectra-studio/zh/feature-miller.png';
+import sizeEn from '../assets/spectra-studio/en/feature-size.png';
+import fitEn from '../assets/spectra-studio/en/feature-fit.png';
+import millerEn from '../assets/spectra-studio/en/feature-miller.png';
 
 interface Props {
   locale: Locale;
@@ -25,7 +28,7 @@ const copy = {
     body: zh
       ? '這個計算器需要你先量好 FWHM。Spectra Studio 直接讀 .xrdml、.uxd、.xy 等儀器檔，自動尋峰與分峰擬合，再逐峰算出 Scherrer 與 Williamson-Hall 結果，圖也能直接輸出投稿用。'
       : 'This calculator needs FWHM values you have already measured. Spectra Studio opens .xrdml, .uxd, .xy and other instrument files, detects and fits the peaks, then reports Scherrer and Williamson-Hall sizes per peak, with a journal-ready figure.',
-    image: sizeImage,
+    image: zh ? sizeZh : sizeEn,
     alt: zh ? 'Spectra Studio 的晶粒尺寸分析：逐峰列出 Scherrer 結果' : 'Spectra Studio crystallite size analysis listing Scherrer results per peak',
   },
   fit: {
@@ -34,7 +37,7 @@ const copy = {
     body: zh
       ? '免費版已能載入、清理、尋峰與輸出期刊圖。Pro 加上 Gaussian／Lorentzian 分峰擬合、Scherrer 與 Williamson-Hall、Tauc 能隙與 Miller 指數標定，並可輸出 PDF、SVG、EPS、TIFF。'
       : 'Free already loads, cleans, finds peaks and exports journal figures. Pro adds Gaussian / Lorentzian peak fitting, Scherrer and Williamson-Hall, Tauc band gap and Miller indices, plus PDF, SVG, EPS and TIFF export.',
-    image: fitImage,
+    image: zh ? fitZh : fitEn,
     alt: zh ? 'Spectra Studio 的分峰擬合結果與殘差' : 'Spectra Studio peak fitting with residuals',
   },
   bragg: {
@@ -43,7 +46,7 @@ const copy = {
     body: zh
       ? '這個計算器一次換算一個峰。Spectra Studio 讀入儀器檔後自動尋峰，建議最吻合的材料、套用消光規則、辨識 Kα2 伴峰，並把 Miller 指數標在可投稿的圖上。'
       : 'This calculator converts one peak at a time. Spectra Studio opens your instrument file, finds the peaks, suggests the best-matching phase, applies extinction rules, flags Kα2 companions and labels Miller indices on a journal-ready figure.',
-    image: millerImage,
+    image: zh ? millerZh : millerEn,
     alt: zh ? 'Spectra Studio 在 XRD 圖上標示 Miller 指數' : 'Spectra Studio labelling Miller indices on an XRD pattern',
   },
 }[focus];

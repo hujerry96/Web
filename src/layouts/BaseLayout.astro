@@ -139,7 +139,7 @@ if (/^\/(en|zh)?$/.test(path)) jsonLd.push(...websiteLd(locale));
               io.unobserve(e.target);
             }
           });
-        }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+        }, { threshold: 0, rootMargin: '0px 0px -40px 0px' }); // 長文比螢幕高很多，用比例門檻會一直不顯示
         reveals.forEach((el) => {
           // 已在視口內的元素立即顯示，不依賴 IO 回呼排程
           if (el.getBoundingClientRect().top < window.innerHeight) show(el);

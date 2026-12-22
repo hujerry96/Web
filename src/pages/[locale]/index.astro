@@ -6,8 +6,11 @@ import { getTools } from '../../lib/tools';
 import { groupByTopic } from '../../lib/topics';
 import { SITE, withBase, type Locale } from '../../consts';
 import { Image } from 'astro:assets';
-import appScreenshot from '../../assets/spectra-studio/interface.png';
-import peakFitImage from '../../content/en/guides/spectra-studio-guide-en/examples/gaussian-peak-fitting.png';
+import appZh from '../../assets/spectra-studio/zh/interface.png';
+import appEn from '../../assets/spectra-studio/en/interface.png';
+import fitZh from '../../assets/spectra-studio/zh/feature-fit.png';
+import fitEn from '../../assets/spectra-studio/en/feature-fit.png';
+import { SPECTRA_VERSION } from '../../lib/spectra';
 
 export async function getStaticPaths() {
   const all = await getPosts();
@@ -107,13 +110,13 @@ const softwareLd = {
       <figure class="instrument" aria-label="Spectra Studio">
         <div class="instrument__bar" aria-hidden="true">
           <span class="instrument__dots"><i></i><i></i><i></i></span>
-          <span>SPECTRA STUDIO · v2.2.5</span>
+          <span>SPECTRA STUDIO · v{SPECTRA_VERSION}</span>
           <span class="instrument__status">● LIVE</span>
         </div>
-        <Image src={appScreenshot} alt={zh ? 'Spectra Studio 實機畫面：XRD 數據與期刊樣式設定' : 'Spectra Studio interface showing XRD data with journal-style settings'} width={960} height={576} loading="eager" fetchpriority="high" class="instrument__screen" />
+        <Image src={zh ? appZh : appEn} alt={zh ? 'Spectra Studio 實機畫面：四份 XRD 數據的堆疊圖與出圖風格' : 'Spectra Studio showing a stacked plot of four XRD patterns and the figure look thumbnails'} width={960} loading="eager" fetchpriority="high" class="instrument__screen" />
         <figcaption class="instrument__readout" aria-hidden="true">
           <span><b>λ</b> 1.5406 Å</span>
-          <span><b>2θ</b> 10–80°</span>
+          <span><b>2θ</b> 20–80°</span>
           <span><b>FWHM</b> 0.42°</span>
           <span><b>EXPORT</b> 300 DPI</span>
         </figcaption>
@@ -135,7 +138,7 @@ const softwareLd = {
         <h3>{featuredTool.name}</h3>
         <p>{featuredTool.desc}</p>
         <ul>{featuredTool.points.map((point) => <li>{point}</li>)}</ul>
-        <Image src={peakFitImage} alt={zh ? 'Spectra Studio 高斯分峰擬合結果，含擬合曲線與殘差' : 'Spectra Studio Gaussian peak-fitting output with fitted curve and residuals'} width={640} height={400} loading="lazy" class="tool-featured__img" />
+        <Image src={zh ? fitZh : fitEn} alt={zh ? 'Spectra Studio 高斯分峰擬合結果，含擬合曲線與殘差' : 'Spectra Studio Gaussian peak-fitting output with fitted curve and residuals'} width={900} loading="lazy" class="tool-featured__img" />
         <span class="tool-link">{copy.featuredCta} →</span>
       </a>
       {sideTools.map((tool, i) => (

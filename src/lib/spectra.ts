@@ -1,6 +1,6 @@
 // Spectra Studio 的版本與連結集中在這裡，產品頁、下載頁與工具頁共用。
 // 發新版時只改 VERSION 與 SETUP_SHA。
-export const SPECTRA_VERSION = '2.2.5';
+export const SPECTRA_VERSION = '2.2.6';
 const RELEASE_BASE = `https://github.com/hujerry96/Web/releases/download/v${SPECTRA_VERSION}`;
 
 export const SPECTRA = {
@@ -10,7 +10,7 @@ export const SPECTRA = {
   releaseUrl: `https://github.com/hujerry96/Web/releases/tag/v${SPECTRA_VERSION}`,
   releasesUrl: 'https://github.com/hujerry96/Web/releases',
   issuesUrl: 'https://github.com/hujerry96/Web/issues',
-  setupSha: '0abbe3d8edecee9ece5da64f25013260c3aa73d3fc97d9891d7b47cfd8d8627f',
+  setupSha: '52ad5f7bfc40adbffc1d88534dcf9869c9ac42eca1ee0065adc9c117900e0c95',
   buyUrl: 'https://buy.polar.sh/polar_cl_DBZ8Ma2IljbS2HEgypycUbTTQQq3sVq3OGMvf4EKvmO',
 } as const;
 

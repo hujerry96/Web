@@ -1,6 +1,6 @@
 {
-  "version": "2.2.5",
-  "url": "https://github.com/hujerry96/Web/releases/download/v2.2.5/SpectraStudio-Setup-v2.2.5.exe",
-  "notes": "v2.2.5：新增 7 天 Pro 免費試用，不需帳號或付款資料。修正 Williamson-Hall 晶粒尺寸的加權、誤差與重複計算的峰，結果會與舊版不同，舊結果建議重算。已啟用的授權會保留。",
+  "version": "2.2.6",
+  "url": "https://github.com/hujerry96/Web/releases/download/v2.2.6/SpectraStudio-Setup-v2.2.6.exe",
+  "notes": "v2.2.6：新增六種一鍵出圖風格，樣品名稱自動避開曲線，多筆數據自動堆疊。米勒指數支援兩種材料的複合樣品，自動尋峰不再把雜訊當成峰，匯出預覽與存檔一致。介面全面更新。已啟用的授權與試用會保留。",
   "mandatory": false
 }
