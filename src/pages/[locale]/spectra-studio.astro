@@ -40,7 +40,7 @@ const content = {
   zh: {
     metaTitle: '免費 XRD 繪圖與分析軟體 | Spectra Studio',
     metaDescription: '免費 Windows XRD 繪圖與分析軟體。直接讀取儀器檔、尋峰、分峰擬合、Scherrer 與 Williamson-Hall 分析，輸出投稿用圖表。免 Python、無浮水印、數據不上傳。',
-    version: 'v2.2.4 · Miller 標籤可轉 90°',
+    version: 'v2.2.5 · 免費試用 Pro 7 天',
     navWorkflow: '工作流程',
     navResults: '分析功能',
     navTrust: '安全與信任',
@@ -90,7 +90,7 @@ const content = {
     securityKicker: '透明交付',
     securityTitle: '安心下載，清楚知道軟體如何運作。',
     securityCards: [
-      { title: '從 GitHub 下載', body: '所有公開版本集中在 GitHub Releases，可檢查版本時間、檔案大小與歷次更新。', action: '查看 v2.2.4' },
+      { title: '從 GitHub 下載', body: '所有公開版本集中在 GitHub Releases，可檢查版本時間、檔案大小與歷次更新。', action: '查看 v2.2.5' },
       { title: '可核對 SHA-256', body: '安裝檔提供 SHA-256。下載後可用 Windows PowerShell 的 Get-FileHash 自行核對。', action: '複製檢查碼' },
       { title: '資料不離開電腦', body: '不需上傳樣品或光譜。免費版不需帳號；Pro 僅在啟用與週期驗證時連線。', action: '閱讀隱私政策' },
       { title: '作者與支援可追溯', body: '由 Hu Lab 的 Jerry Hu 開發。版本、問題回報與作者頁面都有公開入口。', action: '認識開發者' },
@@ -113,6 +113,8 @@ const content = {
     proBody: '投稿與深度分析工作流程一次解鎖。',
     proFeatures: ['Gaussian / Lorentzian 分峰擬合', 'Scherrer、Williamson-Hall 與結晶度', 'Tauc 能隙與微積分', '自動辨識材料並標定 Miller 指數', 'PDF / SVG / EPS / TIFF 與高 DPI 匯出', '1 台電腦永久使用，含所有 2.x 更新'],
     proCta: '購買 Pro 金鑰',
+    proTrial: '下載並免費試用 7 天',
+    proTrialNote: '在軟體裡點選任何 Pro 功能即可開始，不需帳號或付款資料。',
     noSubscription: '沒有訂閱、沒有功能加購、同一個安裝檔直接解鎖。$59 約新台幣 1,900 元，由 Polar 以信用卡安全結帳，30 天內不滿意可退款。',
     formatsTitle: 'XRD、FTIR、Raman、UV-Vis 與 DSC/TGA，一套工具處理。',
     formats: ['.xrdml', '.brml', '.uxd', '.xy', '.txt', '.csv', '.dat', '.asc', '.xlsx'],
@@ -123,10 +125,11 @@ const content = {
       { q: '我的實驗數據會上傳嗎？', a: '不會。數據分析與繪圖全部在本機進行。只有 Pro 金鑰啟用與週期驗證需要網路連線。' },
       { q: '為什麼 Windows 會顯示 SmartScreen？', a: '目前安裝檔尚未使用付費程式碼簽章，所以 Windows 可能對新發行者顯示警告。你可以從 GitHub Release 下載並核對頁面提供的 SHA-256。' },
       { q: '免費版做的圖可以放進論文嗎？', a: '可以。免費版輸出的圖片無浮水印，也沒有署名要求，可用於論文、簡報與報告。' },
+      { q: '可以先試用 Pro 嗎？', a: '可以。2.2.5 版起，在軟體裡點選任何 Pro 功能，再按「免費試用 7 天」即可開始，包含全部 Pro 功能，不需帳號或付款資料。每台電腦一次，到期自動回到免費版，不會扣款。' },
       { q: '購買 Pro 後需要重新下載嗎？', a: '不用。同一個安裝檔包含 Free 與 Pro。付款後把 Polar 寄來的金鑰貼進程式即可解鎖。' },
       { q: '一張金鑰可以用在幾台電腦？可以換電腦嗎？', a: '一張金鑰同時啟用 1 台電腦。要換電腦時，先在舊電腦的授權視窗按「停用授權」，再到新電腦啟用同一張金鑰。' },
       { q: '一次買斷包含哪些更新？', a: '包含所有 2.x 版本的更新，已買的版本可以一直使用，沒有月費。未來若推出 3.0，升級需另外購買。' },
-      { q: '買了不適合怎麼辦？', a: '購買後 30 天內不滿意可以退款。建議先用免費版確認讀得到你的儀器檔，再決定要不要買 Pro。' },
+      { q: '買了不適合怎麼辦？', a: '購買後 30 天內不滿意可以退款。建議先用 7 天免費試用跑過自己的數據，再決定要不要買 Pro。' },
       { q: '目前支援 macOS 或 Linux 嗎？', a: '目前正式版支援 Windows 10 / 11 64 位元。macOS 仍在評估中。' },
     ],
     proofLabel: '次下載',
@@ -155,7 +158,7 @@ const content = {
     finalKicker: '開始你的下一張研究圖',
     finalTitle: '讓數據，說出更清楚的故事。',
     finalBody: '下載免費版，載入你的第一份光譜。需要進階分析時，再解鎖 Pro。',
-    finalDownload: '免費下載 v2.2.4',
+    finalDownload: '免費下載 v2.2.5',
     portable: '下載免安裝版',
     fullGuide: '閱讀完整使用指南',
     allReleases: '所有 GitHub 版本',
@@ -171,7 +174,7 @@ const content = {
   en: {
     metaTitle: 'Free XRD Plotting Software for Windows | Spectra Studio',
     metaDescription: 'Free Windows software for XRD plotting and analysis. Open instrument files, detect and fit peaks, run Scherrer and Williamson-Hall analysis, and export paper-ready figures. No Python, no watermark, no data upload.',
-    version: 'v2.2.4 · Miller labels, now rotatable 90°',
+    version: 'v2.2.5 · Try Pro free for 7 days',
     navWorkflow: 'Workflow',
     navResults: 'Analysis',
     navTrust: 'Trust & safety',
@@ -221,7 +224,7 @@ const content = {
     securityKicker: 'Transparent delivery',
     securityTitle: 'A transparent tool for your research.',
     securityCards: [
-      { title: 'Download from GitHub', body: 'Public versions live in GitHub Releases, where you can inspect dates, file sizes, and the full release history.', action: 'View v2.2.4' },
+      { title: 'Download from GitHub', body: 'Public versions live in GitHub Releases, where you can inspect dates, file sizes, and the full release history.', action: 'View v2.2.5' },
       { title: 'Verify the SHA-256', body: 'The installer includes a SHA-256 checksum. Verify it yourself with Get-FileHash in Windows PowerShell.', action: 'Copy checksum' },
       { title: 'Data stays on your PC', body: 'No spectra or sample data are uploaded. Free needs no account; Pro connects only for activation and periodic validation.', action: 'Read the privacy policy' },
       { title: 'A traceable author', body: 'Built by Jerry Hu at Hu Lab. Releases, issue reporting, and the author profile all have public links.', action: 'Meet the developer' },
@@ -244,6 +247,8 @@ const content = {
     proBody: 'Unlock submission and deep-analysis workflows in one license.',
     proFeatures: ['Gaussian / Lorentzian peak fitting', 'Scherrer, Williamson-Hall, and crystallinity', 'Tauc bandgap, derivatives and integrals', 'Material suggestion and Miller index labels', 'PDF / SVG / EPS / TIFF and high-DPI export', 'One computer, yours to keep, all 2.x updates included'],
     proCta: 'Buy a Pro key',
+    proTrial: 'Download and try free for 7 days',
+    proTrialNote: 'Open any Pro feature in the app to start. No account or payment details.',
     noSubscription: 'No subscription and no add-ons: the same installer unlocks Pro. Secure card checkout through Polar, with a 30-day refund guarantee.',
     formatsTitle: 'XRD, FTIR, Raman, UV-Vis, and DSC/TGA in one application.',
     formats: ['.xrdml', '.brml', '.uxd', '.xy', '.txt', '.csv', '.dat', '.asc', '.xlsx'],
@@ -254,10 +259,11 @@ const content = {
       { q: 'Will my experimental data be uploaded?', a: 'No. Analysis and plotting run locally. Only Pro activation and periodic license validation require an internet connection.' },
       { q: 'Why might Windows show a SmartScreen warning?', a: 'The installer is not using a paid code-signing certificate yet, so Windows may warn about a new publisher. Download from GitHub Releases and compare the supplied SHA-256 if you want to verify the file.' },
       { q: 'Can I use figures from the Free edition in a paper?', a: 'Yes. Free exports have no watermark and no attribution requirement. You may use them in papers, presentations, and reports.' },
+      { q: 'Can I try Pro before buying?', a: 'Yes. From version 2.2.5, open any Pro feature in the app and choose Try free for 7 days. It includes every Pro feature and needs no account or payment details. One trial per computer. When it ends you return to Free and nothing is charged.' },
       { q: 'Do I need another installer after buying Pro?', a: 'No. Free and Pro are in the same installer. Paste the key delivered by Polar into the application to unlock Pro.' },
       { q: 'How many computers does one key cover? Can I move it?', a: 'One key activates one computer at a time. To move, choose Deactivate in the license window on the old computer, then activate the same key on the new one.' },
       { q: 'Which updates does the one-time price include?', a: 'Every 2.x update. The version you bought keeps working and there is no monthly fee. If a 3.0 is released later, upgrading to it is a separate purchase.' },
-      { q: 'What if Pro is not right for me?', a: 'You can get a refund within 30 days of purchase. We suggest checking that the Free edition opens your instrument files before you buy.' },
+      { q: 'What if Pro is not right for me?', a: 'You can get a refund within 30 days of purchase. We suggest running your own data through the free 7-day trial before you buy.' },
       { q: 'Does it support macOS or Linux?', a: 'The current release supports 64-bit Windows 10 and 11. A macOS build is still under evaluation.' },
     ],
     proofLabel: 'downloads',
@@ -286,7 +292,7 @@ const content = {
     finalKicker: 'YOUR NEXT FIGURE STARTS HERE',
     finalTitle: 'Give your data a clearer story.',
     finalBody: 'Download Free and load your first spectrum. Unlock Pro when your research needs deeper analysis.',
-    finalDownload: 'Download Free v2.2.4',
+    finalDownload: 'Download Free v2.2.5',
     portable: 'Download portable edition',
     fullGuide: 'Read the full guide',
     allReleases: 'All GitHub releases',
@@ -319,7 +325,7 @@ const productSchema = {
   applicationCategory: 'ScientificApplication',
   applicationSubCategory: 'XRD and spectral analysis software',
   operatingSystem: 'Windows 10, Windows 11',
-  softwareVersion: '2.2.4',
+  softwareVersion: '2.2.5',
   description: c.metaDescription,
   url: `${SITE.url}${withSlash(path)}`,
   downloadUrl: DOWNLOAD_URL,
@@ -580,7 +586,11 @@ const productSchema = {
             <strong>{c.proPrice}</strong><span>{c.proTerm}</span>
           </p>
           <ul>{c.proFeatures.map((f) => <li>{f}</li>)}</ul>
-          <a class="sp-btn sp-btn--primary sp-btn--full" href={BUY_URL} rel="nofollow">{c.proCta}</a>
+          <div class="sp-plan__actions">
+            <a class="sp-btn sp-btn--primary sp-btn--full" href={DOWNLOAD_PAGE}>{c.proTrial}</a>
+            <a class="sp-btn sp-btn--ghost sp-btn--full" href={BUY_URL} rel="nofollow">{c.proCta}</a>
+          </div>
+          <p class="sp-plan__trial">{c.proTrialNote}</p>
         </article>
       </div>
       <p class="sp-plans__note">{c.noSubscription}</p>
@@ -889,6 +899,9 @@ const productSchema = {
   .sp-pricing { padding: clamp(4rem, 8vw, 7rem) 0; }
   .sp-plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; max-width: 940px; margin: 3rem auto 0; }
   .sp-plan { position: relative; display: flex; flex-direction: column; padding: 2.3rem; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); }
+  .sp-plan__actions { display: grid; gap: .75rem; margin-top: auto; }
+  .sp-plan__actions .sp-btn { margin-top: 0; }
+  .sp-plan .sp-plan__trial { margin: .9rem 0 0; color: var(--muted, inherit); font-size: .82rem; line-height: 1.6; text-align: center; }
   .sp-plan--pro { border-color: transparent; background: linear-gradient(var(--panel-2), var(--panel-2)) padding-box; box-shadow: 0 30px 80px -30px rgba(var(--glow-rgb), .6); }
   .sp-plan__ring { position: absolute; inset: -1px; border-radius: inherit; padding: 1.5px; background: conic-gradient(from var(--sp-angle, 0deg), var(--signal), var(--amber), var(--hl-2), var(--signal)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: sp-spin 6s linear infinite; pointer-events: none; }
   @property --sp-angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }

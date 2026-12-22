@@ -27,6 +27,7 @@
   本機識別資訊衍生的機器指紋（包含於裝置標籤與 metadata）。原始硬體識別資訊
   不會直接上傳。金鑰、啟用識別碼及上次驗證日期儲存在您的電腦。
   舊 Gumroad 金鑰啟用時會傳送金鑰及商品識別碼至 Gumroad。
+- **7 天試用**：開始時間只儲存在您的電腦，不會傳送給我們或任何第三方。
 - **版本檢查（自動）**：啟動時查詢網站的 version.json，不傳送實驗數據。
   授權及更新服務會收到一般 HTTP 連線資訊（如 IP 位址與 User-Agent）；
   Polar 請求的 User-Agent 包含軟體名稱及版本。
@@ -98,6 +99,8 @@ Jerry Hu（Hu Lab）
   fingerprint in the device label and metadata, not raw hardware identifiers.
   The key, activation ID and last validation date are stored on your computer.
   Legacy Gumroad activation sends the license key and product ID to Gumroad.
+- **7-day trial**: The start time is stored only on your computer and is never sent
+  to us or anyone else.
 - **Version check (automatic)**: The app requests the website's version.json on
   startup without uploading experimental data. Licensing and update providers
   receive ordinary HTTP connection information such as IP address and User-Agent;

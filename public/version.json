@@ -1,6 +1,6 @@
 {
-  "version": "2.2.4",
-  "url": "https://github.com/hujerry96/Web/releases/download/v2.2.4/SpectraStudio-Setup-v2.2.4.exe",
-  "notes": "v2.2.4：Pro 金鑰驗證固定使用 Polar API 2026-10 版，確保 2027 年 1 月 11 日 Polar 變更預設 API 後金鑰照常運作。已啟用的授權會保留，不需重新輸入金鑰。",
+  "version": "2.2.5",
+  "url": "https://github.com/hujerry96/Web/releases/download/v2.2.5/SpectraStudio-Setup-v2.2.5.exe",
+  "notes": "v2.2.5：新增 7 天 Pro 免費試用，不需帳號或付款資料。修正 Williamson-Hall 晶粒尺寸的加權、誤差與重複計算的峰，結果會與舊版不同，舊結果建議重算。已啟用的授權會保留。",
   "mandatory": false
 }
