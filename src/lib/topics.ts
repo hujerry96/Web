@@ -64,6 +64,22 @@ export const TOPICS: Topic[] = [
     ],
   },
   {
+    id: 'ai-research',
+    code: 'AI',
+    name: { zh: '用 AI 做研究', en: 'Using AI in research' },
+    desc: {
+      zh: '查證 AI 找的文獻、測試 AI 寫的程式、期刊揭露規定、研究資料保密，以及怎麼保住自己的判斷。',
+      en: 'Checking the papers AI finds, testing the code it writes, journal disclosure rules, confidentiality, and keeping your own judgement.',
+    },
+    slugs: [
+      'ai-literature-search-verify-papers',
+      'validate-ai-written-analysis-code',
+      'ai-disclosure-journal-policies',
+      'ai-confidentiality-unpublished-data-peer-review',
+      'use-ai-without-losing-research-judgment',
+    ],
+  },
+  {
     id: 'materials',
     code: 'MATERIALS',
     name: { zh: '材料科學專題', en: 'Materials science notes' },
