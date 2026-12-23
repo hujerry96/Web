@@ -533,6 +533,10 @@ body:has(.spectra-sticky-cta) .back-to-top {
 @media (max-width: 640px) {
   .prose table { display: block; overflow-x: auto; }
   .prose th, .prose td { min-width: 6.5rem; }
+  /* 欄位短的表格包在 .table-fit：縮小字與間距，手機上不用滑就看得到全部欄位 */
+  .prose .table-fit table { font-size: 0.82rem; line-height: 1.55; }
+  .prose .table-fit th, .prose .table-fit td { min-width: 0; padding: 0.5rem 0.35rem; }
+  .prose .table-fit th { font-size: 0.76rem; letter-spacing: 0; }
 }
 .prose hr {
   border: none;
