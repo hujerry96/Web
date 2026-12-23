@@ -20,12 +20,12 @@ draft: false
 
 ## AI 寫論文時最常出的錯
 
-- **編造參考文獻。**作者、期刊、DOI 看起來都很合理，但根本沒有這篇論文。模型是在預測「長得像引用」的文字；除非有工具讓它真的去查，否則它不會查。
-- **真的 DOI，錯的論文。**更難發現：DOI 連得到，但連到的文章和句子宣稱的內容不同。
+- **編造參考文獻**。作者、期刊、DOI 看起來都很合理，但根本沒有這篇論文。模型是在預測「長得像引用」的文字；除非有工具讓它真的去查，否則它不會查。
+- **真的 DOI，錯的論文**。更難發現：DOI 連得到，但連到的文章和句子宣稱的內容不同。
 - **「首次」主張。**「本研究首次……」會出現，是因為很多論文這樣寫，不是因為有人查過。
 - **確定性被升級。**「暗示」變成「證明」，相關性變成機制，討論段的假說跑到摘要裡變成結果。
 - **數字沒有脈絡。**「硬度顯著提升」卻沒有數值、單位、樣本數，也沒有比較對象。
-- **語氣空泛。**任何材料、任何實驗室都能套用的文字，審稿人越來越容易認出來。
+- **語氣空泛**。任何材料、任何實驗室都能套用的文字，審稿人越來越容易認出來。
 
 這些問題光靠更好的提示詞解決不了，要先決定「哪些話可以說」，再要求它寫成文章。
 
@@ -125,15 +125,15 @@ User-Agent 裡請填你自己的 Email，Crossref 希望 API 使用者表明身�
 
 **[Research Writing & Figure Skill](https://jerryhome6.gumroad.com/l/research-writing-skill)** 是給 Claude 用的免費 skill，把上面的流程整理成套：
 
-- **寫作流程：**期刊論文、研究計畫、學位論文章節與進度報告，都從主張表開始。
-- **硬性規則：**不編造數據或文獻、沒有檢索紀錄不寫「首次／創新」、假說維持假說、數字一定附單位與比較對象。缺少的資訊會變成 `[TODO]`，列在待解決清單裡。
-- **check_doi.py：**上面那段程式的完整版，沒有 DOI 的文獻也會建議候選結果。
+- **寫作流程**：期刊論文、研究計畫、學位論文章節與進度報告，都從主張表開始。
+- **硬性規則**：不編造數據或文獻、沒有檢索紀錄不寫「首次／創新」、假說維持假說、數字一定附單位與比較對象。缺少的資訊會變成 `[TODO]`，列在待解決清單裡。
+- **check_doi.py**：上面那段程式的完整版，沒有 DOI 的文獻也會建議候選結果。
 - **期刊等級的繪圖腳本**（Python／matplotlib）：附參考卡與晶面標註的 XRD 疊圖、FTIR／Raman 疊圖、附誤差棒的分組長條圖。
-- **調成你的語氣：**腳本會分析你自己的論文（句長、引用密度、連接詞），大約 15 分鐘就能調好風格。只在本機計算，文字不會離開你的電腦。
+- **調成你的語氣**：腳本會分析你自己的論文（句長、引用密度、連接詞），大約 15 分鐘就能調好風格。只在本機計算，文字不會離開你的電腦。
 
 ![skill 的七個步驟：分類任務、收集資料、建立主張表、撰寫草稿、製作圖表、品質檢查與 DOI 查證，最後交付草稿與待解決清單。](./claim-workflow.jpg)
 
-**安裝（Claude Code）：**解壓縮後，把 `hulab-research-writing` 資料夾複製到 `~/.claude/skills/`（Windows：`C:\Users\<你的帳號>\.claude\skills\`），執行 `pip install numpy pandas matplotlib python-docx`，再請 Claude「use the hulab-research-writing skill to draft the introduction of my paper on…」。其他接受 skill 資料夾的 Claude 應用程式也能使用。skill 的內容與說明為英文，可以用中文和 Claude 溝通。
+**安裝（Claude Code）**：解壓縮後，把 `hulab-research-writing` 資料夾複製到 `~/.claude/skills/`（Windows：`C:\Users\<你的帳號>\.claude\skills\`），執行 `pip install numpy pandas matplotlib python-docx`，再請 Claude「use the hulab-research-writing skill to draft the introduction of my paper on…」。其他接受 skill 資料夾的 Claude 應用程式也能使用。skill 的內容與說明為英文，可以用中文和 Claude 溝通。
 
 skill 和其他論文工具包都在[商店](/zh/shop/)。
 
