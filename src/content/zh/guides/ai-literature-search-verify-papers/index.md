@@ -22,8 +22,8 @@ draft: false
 
 ## 問題有多常見
 
-- **引用不存在的論文。**2026 年 5 月刊在 *The Lancet* 的一篇[稽核短文](https://doi.org/10.1016/S0140-6736(26)00603-3)檢查了約 250 萬篇生醫論文。依 [Retraction Watch 的報導](https://retractionwatch.com/2026/05/07/one-in-277-pubmed-indexed-papers-in-2026-shows-fabricated-references-says-analysis/)，2023 年約每 2,828 篇有一篇引用了不存在的文獻，2026 年前七週是每 277 篇一篇。同一篇報導也引述其他學者的批評，認為研究方法交代得不夠清楚，所以這組數字適合看趨勢，不宜當成精確比例。
-- **摘要把結論放大。**Peters 與 Chin-Yee 在 [*Royal Society Open Science*](https://doi.org/10.1098/rsos.241776)（2025）比對了 10 個模型產生的 4,900 份科學摘要。即使提示詞要求準確，多數模型的結論仍比原文寬，其中 DeepSeek、ChatGPT-4o、LLaMA 3.3 70B 有 26–73% 的摘要過度推廣。
+- **引用不存在的論文**。2026 年 5 月刊在 *The Lancet* 的一篇[稽核短文](https://doi.org/10.1016/S0140-6736(26)00603-3)檢查了約 250 萬篇生醫論文。依 [Retraction Watch 的報導](https://retractionwatch.com/2026/05/07/one-in-277-pubmed-indexed-papers-in-2026-shows-fabricated-references-says-analysis/)，2023 年約每 2,828 篇有一篇引用了不存在的文獻，2026 年前七週是每 277 篇一篇。同一篇報導也引述其他學者的批評，認為研究方法交代得不夠清楚，所以這組數字適合看趨勢，不宜當成精確比例。
+- **摘要把結論放大**。Peters 與 Chin-Yee 在 [*Royal Society Open Science*](https://doi.org/10.1098/rsos.241776)（2025）比對了 10 個模型產生的 4,900 份科學摘要。即使提示詞要求準確，多數模型的結論仍比原文寬，其中 DeepSeek、ChatGPT-4o、LLaMA 3.3 70B 有 26–73% 的摘要過度推廣。
 
 第二項對實驗科學特別麻煩。「在 60 °C、相對濕度 90% 下，導電率提高兩倍」被摘要成「摻雜可提高導電率」，讀起來沒有錯，拿去支持你在室溫乾燥環境的論點就錯了。
 
