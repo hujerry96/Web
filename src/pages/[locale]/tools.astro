@@ -63,6 +63,40 @@ const heading = locale === 'zh' ? '免費材料分析軟體與線上工具' : 'F
       {locale === 'zh' ? '線上工具' : 'Online Tools'}
     </h2>
     <div class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,360px),1fr))] gap-6">
+      <a class="tool-card group" href={withBase(`/${locale}/tools/xps-peak-fitting`)}>
+        <div class="tool-card__header">
+          <span class="text-[0.7rem] font-medium tracking-[0.1em] uppercase text-[var(--color-accent)]">XPS</span>
+        </div>
+        <div class="tool-card__body">
+          <h2 class="text-[1.25rem] font-display font-semibold m-0 mb-2">{locale === 'zh' ? 'XPS 分峰擬合' : 'XPS Peak Fitting'}</h2>
+          <p class="text-[var(--color-text-secondary)] m-0 mb-4 leading-relaxed">
+            {locale === 'zh'
+              ? '拖入 VAMAS、Excel 或文字檔，扣 Shirley 背景、擬合化學態與雙峰，匯出論文圖與數據。'
+              : 'Open VAMAS, Excel or text files, subtract a Shirley background, fit chemical states and doublets, and export the figure and data.'}
+          </p>
+          <div class="flex items-center justify-between border-t border-[var(--color-border-subtle)] pt-4">
+            <span class="text-[0.78rem] text-[var(--color-text-tertiary)]">Web</span>
+            <span class="text-[var(--color-accent)] text-[0.85rem] font-medium group-hover:underline">{locale === 'zh' ? '開啟工具 →' : 'Open tool →'}</span>
+          </div>
+        </div>
+      </a>
+      <a class="tool-card group" href={withBase(`/${locale}/tools/uv-vis-band-gap`)}>
+        <div class="tool-card__header">
+          <span class="text-[0.7rem] font-medium tracking-[0.1em] uppercase text-[var(--color-accent)]">UV-Vis</span>
+        </div>
+        <div class="tool-card__body">
+          <h2 class="text-[1.25rem] font-display font-semibold m-0 mb-2">{locale === 'zh' ? 'UV-Vis 能隙計算器（Tauc plot）' : 'UV-Vis Band Gap Calculator (Tauc Plot)'}</h2>
+          <p class="text-[var(--color-text-secondary)] m-0 mb-4 leading-relaxed">
+            {locale === 'zh'
+              ? '一次算出多個樣品的直接與間接能隙，支援吸收、穿透與漫反射數據。'
+              : 'Get direct and indirect band gaps for every sample at once, from absorbance, transmittance or diffuse reflectance.'}
+          </p>
+          <div class="flex items-center justify-between border-t border-[var(--color-border-subtle)] pt-4">
+            <span class="text-[0.78rem] text-[var(--color-text-tertiary)]">Web</span>
+            <span class="text-[var(--color-accent)] text-[0.85rem] font-medium group-hover:underline">{locale === 'zh' ? '開啟工具 →' : 'Open tool →'}</span>
+          </div>
+        </div>
+      </a>
       <a class="tool-card group" href={withBase(`/${locale}/tools/crystallite-size-calculator`)}>
         <div class="tool-card__header">
           <span class="text-[0.7rem] font-medium tracking-[0.1em] uppercase text-[var(--color-accent)]">Scherrer Calculator</span>

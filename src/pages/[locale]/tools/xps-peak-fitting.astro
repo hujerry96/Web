@@ -1,0 +1,196 @@
+---
+// XPS 分峰擬合：讀檔、背景、雙峰、擬合、出圖，全部在瀏覽器內完成。
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import NewsletterSignup from '../../../components/NewsletterSignup.astro';
+import ProInterest from '../../../components/ProInterest.astro';
+import { useTranslations } from '../../../i18n/ui';
+import { SITE, withBase, type Locale } from '../../../consts';
+import { withSlash } from '../../../lib/seo';
+import { PRESETS } from '../../../lib/xps';
+import '../../../styles/lab-tool.css';
+
+export function getStaticPaths() { return (['zh', 'en'] as Locale[]).map((locale) => ({ params: { locale } })); }
+const { locale } = Astro.params as { locale: Locale };
+const t = useTranslations(locale);
+const zh = locale === 'zh';
+const path = `/${locale}/tools/xps-peak-fitting`;
+const toolsPath = `/${locale}/tools`;
+const name = zh ? 'XPS 分峰擬合' : 'XPS Peak Fitting';
+const title = zh ? 'XPS 分峰擬合線上工具：免安裝，Shirley 背景與雙峰 | Hu Lab' : 'XPS Peak Fitting Online: Free Shirley & Doublet Tool | Hu Lab';
+const description = zh
+  ? '免費線上 XPS 分峰擬合：拖入 VAMAS、Excel 或文字檔，扣 Shirley 背景，用 GL 峰形擬合 C 1s、O 1s、Ti 2p 等能階，雙峰間距與面積比自動固定，並匯出論文圖與數據。檔案不上傳。'
+  : 'Free online XPS peak fitting. Open VAMAS, Excel or text files, subtract a Shirley background, fit C 1s, O 1s, Ti 2p and more with fixed doublet splitting and area ratios, then export the figure and data. Files are never uploaded.';
+
+const c = {
+  open: zh ? '開啟檔案' : 'Open files', paste: zh ? '貼上數據' : 'Paste data', demo: zh ? '載入範例' : 'Load example',
+  formats: zh ? '支援 VAMAS（.vms）、Excel（.xlsx）、.txt、.csv、.xy、.dat。也可以把檔案拖進來。檔案只在你的瀏覽器裡處理，不會上傳。' : 'Reads VAMAS (.vms), Excel (.xlsx), .txt, .csv, .xy and .dat. You can also drop files here. Files are processed in your browser and never uploaded.',
+  pasteHint: zh ? '從 Excel 複製兩欄貼上：束縛能、強度' : 'Paste two columns from Excel: binding energy, intensity', usePaste: zh ? '使用這些數據' : 'Use this data',
+};
+const J = zh ? {
+  demoName: 'C 1s 範例（模擬）', demoNote: 'Simulated example data', demoMsg: '這是模擬的 C 1s 範例。拖動圖上的圓點或虛線試試看，或開啟你自己的檔案。',
+  loaded: '已載入 {n} 條光譜。', shifted: '最強的峰和參考位置差 {d} eV。如果樣品有電荷累積，請用「能量位移」校正。', noPreset: '沒有認出是哪個能階，請從「能階」選單選擇，或自己加峰。', survey: '這看起來是全譜。請從「能階」選單選一個區域再擬合。',
+  errors: { empty: '這個檔案裡找不到數字欄位。', columns: '讀不到一條完整的光譜，至少需要兩欄、5 個點。', xlsx: '這個 Excel 檔讀不出來，請另存成 .xlsx 或 .csv 再試。', vamas: '這個 VAMAS 檔的結構不完整或和標準不同，請從儀器軟體匯出成文字或 Excel。', 'vamas-mode': '這種 VAMAS 掃描模式還不支援，請匯出成文字或 Excel。', 'old-excel': '這是舊版 .xls，請用 Excel 另存成 .xlsx。', binary: '這是儀器專用的二進位檔，請從儀器軟體匯出成 VAMAS、Excel 或文字檔。', other: '讀取失敗，請換一個檔案試試。' },
+  few: '擬合範圍內的數據太少，請把範圍拉寬。', noPeaks: '請先加一個峰。', fitted: '擬合完成。', stale: '參數改過了，按「擬合」更新結果。', edges: { lo: '擬合範圍下限', hi: '擬合範圍上限' }, fix: '固定', split: '間距 eV', ratio: '面積比', doublet: '雙峰', remove: '刪除', newPeak: '峰', cols: { name: '名稱', be: '束縛能 (eV)', fwhm: 'FWHM (eV)', area: '面積', share: '占比', doublet: '雙峰' },
+  r2: '擬合度 R²', params: '自由參數', bg: '背景', adding: '在圖上點一下要加峰的位置。', copied: '已複製。', copyFail: '瀏覽器不允許複製，請改用下載。', exportFail: '這個瀏覽器無法產生圖片，請改用 SVG。', calibNone: '請先擬合，再用最低束縛能的峰校正。',
+  ok: '沒有發現常見問題。仍請確認每個峰都有化學上的理由，並和其他能階的結果一致。',
+  checks: { 'limit-center': '{names}：峰位停在允許範圍的邊緣，結果不可靠。請調整起始位置，或確認這個峰是否存在。', 'limit-fwhm': '{names}：峰寬停在上下限。常見原因是少了一個峰，或這個峰不該存在。', close: '{names}：兩個峰靠得太近，數據分不開，面積比例可以任意互換。', tiny: '{names}：占比低於 2%，可能只是雜訊或背景造成的。', many: '用了 {names} 個峰。峰越多越容易擬合得漂亮，每一個都需要說明理由。', wide: '{names} 的峰寬差了 1.6 倍以上。同一元素的不同化學態，峰寬通常相近。', 'narrow-range': '{names}：太靠近擬合範圍的邊緣，背景會不準。請把範圍拉寬。', coarse: '數據間距 {names} eV 太粗，峰寬不容易定準。', poor: 'R² 只有 {names}，擬合曲線和數據還有明顯差距。', 'doublet-out': '{names}：雙峰的另一個峰在擬合範圍外，沒有受到數據檢驗。' },
+  notes: { satellite: '這個能階常有衛星峰與多重分裂，只用一組雙峰通常不夠。請對照標準樣品或文獻的擬合方式。', 'oxide-shape': 'Ti 2p1/2 通常比 2p3/2 寬，可以在進階設定調整第二個峰的寬度倍率。' },
+} : {
+  demoName: 'C 1s example (simulated)', demoNote: 'Simulated example data', demoMsg: 'This is a simulated C 1s example. Drag the circles or dashed lines on the plot, or open your own file.',
+  loaded: 'Spectra loaded: {n}.', shifted: 'The strongest peak is {d} eV from the reference position. If the sample was charging, correct it with “Energy shift”.', noPreset: 'The core level was not recognised. Choose one from the “Core level” menu or add peaks yourself.', survey: 'This looks like a survey scan. Choose a region from the “Core level” menu before fitting.',
+  errors: { empty: 'No numeric columns were found in this file.', columns: 'No complete spectrum was found. At least two columns and 5 points are needed.', xlsx: 'This Excel file could not be read. Save it as .xlsx or .csv and try again.', vamas: 'This VAMAS file is incomplete or differs from the standard. Export text or Excel from the instrument software.', 'vamas-mode': 'This VAMAS scan mode is not supported yet. Export text or Excel instead.', 'old-excel': 'This is an old .xls file. Save it as .xlsx in Excel.', binary: 'This is a proprietary binary file. Export VAMAS, Excel or text from the instrument software.', other: 'The file could not be read. Try another one.' },
+  few: 'Too few points in the fitting range. Widen it.', noPeaks: 'Add a peak first.', fitted: 'Fit complete.', stale: 'Settings changed. Press “Fit” to update the results.', edges: { lo: 'Lower limit of the fitting range', hi: 'Upper limit of the fitting range' }, fix: 'Fix', split: 'Split eV', ratio: 'Area ratio', doublet: 'Doublet', remove: 'Remove', newPeak: 'Peak', cols: { name: 'Name', be: 'Binding energy (eV)', fwhm: 'FWHM (eV)', area: 'Area', share: 'Share', doublet: 'Doublet' },
+  r2: 'Goodness of fit R²', params: 'Free parameters', bg: 'Background', adding: 'Click the plot where the new peak should go.', copied: 'Copied.', copyFail: 'The browser blocked copying. Use the download instead.', exportFail: 'This browser could not create the image. Use SVG instead.', calibNone: 'Fit first, then calibrate with the lowest-energy peak.',
+  ok: 'No common problems found. Still check that every peak has a chemical reason and agrees with your other core levels.',
+  checks: { 'limit-center': '{names}: the position stopped at the edge of its allowed range, so it is not reliable. Move the starting position or question whether this peak exists.', 'limit-fwhm': '{names}: the width stopped at its limit. Often a peak is missing, or this one should not be there.', close: '{names}: these peaks are too close for the data to separate. Their areas can trade places freely.', tiny: '{names}: below 2% of the area, which may only be noise or background.', many: '{names} peaks were used. More peaks always fit better, so each one needs a reason.', wide: '{names}: widths differ by more than 1.6×. Chemical states of one element usually have similar widths.', 'narrow-range': '{names}: too close to the edge of the fitting range, so the background is unreliable. Widen the range.', coarse: 'The {names} eV step is too coarse to define the peak widths well.', poor: 'R² is only {names}. The fit still misses visible features.', 'doublet-out': '{names}: the second peak of the doublet lies outside the fitting range and is not tested by the data.' },
+  notes: { satellite: 'This level often shows satellites and multiplet splitting, so a single doublet is usually not enough. Follow a reference sample or published fitting model.', 'oxide-shape': 'Ti 2p1/2 is usually broader than 2p3/2. You can set the width factor of the second peak under Advanced.' },
+};
+
+const faq = zh ? [
+  { question: '我的檔案會被上傳嗎？', answer: '不會。讀檔、擬合和匯出都在你的瀏覽器裡完成，關掉網頁就沒有了。網站只累計按鈕被使用的次數，不含檔名或數據。' },
+  { question: '和 CasaXPS 的結果會一樣嗎？', answer: '峰形使用同一種 GL 函數，所以在相同的範圍、背景和限制條件下應該很接近。背景端點的取法、是否加權、穿透函數校正不同時，數字會有差異。正式投稿前，建議用你熟悉的軟體核對一次。' },
+  { question: '可以算原子百分比（at%）嗎？', answer: '目前只算同一個能階裡各成分的占比。不同元素之間的原子百分比需要靈敏度因子和儀器的穿透函數，這裡還不支援。' },
+  { question: '電荷校正一定要用 284.8 eV 嗎？', answer: '不一定。284.8 eV 是常用的 C–C 參考值，但吸附碳的位置會隨基材改變。論文裡請寫明你用哪個峰、校正到多少。' },
+] : [
+  { question: 'Are my files uploaded?', answer: 'No. Reading, fitting and exporting all run in your browser and are gone when you close the page. The site only counts how often buttons are used, without file names or data.' },
+  { question: 'Will the results match CasaXPS?', answer: 'The GL line shape is the same function, so results should be close with the same range, background and constraints. They differ when background end points, weighting or transmission correction differ. Check against the software you trust before submitting a paper.' },
+  { question: 'Can it calculate atomic percent?', answer: 'It reports the share of each component within one core level. Atomic percent between elements needs sensitivity factors and the instrument transmission function, which are not supported yet.' },
+  { question: 'Must I calibrate to 284.8 eV?', answer: 'No. 284.8 eV is a common reference for C–C, but adventitious carbon shifts with the substrate. State which peak you used and the value you set it to.' },
+];
+const structuredData = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name, url: `${SITE.url}${withSlash(path)}`, description, applicationCategory: 'EducationalApplication', operatingSystem: 'All', browserRequirements: 'Requires JavaScript', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, author: { '@type': 'Person', name: SITE.author }, inLanguage: zh ? 'zh-TW' : 'en-US' },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(({ question, answer }) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })) },
+];
+const features = zh
+  ? [{ id: 'batch', text: '批次擬合：同一組峰套用到整批樣品或深度剖析' }, { id: 'quant', text: '多個能階一起算原子百分比（at%）' }, { id: 'save', text: '儲存專案，下次打開繼續調整' }, { id: 'report', text: '一鍵輸出 Excel 報告與整頁多圖' }]
+  : [{ id: 'batch', text: 'Batch fitting: apply one peak model to a sample series or depth profile' }, { id: 'quant', text: 'Atomic percent across several core levels' }, { id: 'save', text: 'Save a project and continue later' }, { id: 'report', text: 'One-click Excel report and multi-panel figure' }];
+const ratioText = (r: number) => (r === 0.5 ? '2 : 1' : r > 0.7 ? '4 : 3' : '3 : 2');
+---
+<BaseLayout title={title} description={description} path={path} wide breadcrumb={[{ name: t('nav.tools'), url: toolsPath }, { name, url: path }]} jsonLd={structuredData}>
+  <div class="lt-page">
+    <Breadcrumb locale={locale} items={[{ name: t('nav.tools'), url: toolsPath }, { name, url: path }]} />
+    <header class="lt-hero">
+      <h1>{zh ? '線上 XPS 分峰擬合' : 'XPS peak fitting in your browser'}</h1>
+      <p>{zh ? '拖入 XPS 數據，選擇能階，就能扣除背景、擬合各個化學態並匯出論文圖。雙峰的間距和面積比會自動固定，也會提醒你審稿人常問的問題。' : 'Drop in your XPS data, choose the core level, then subtract the background, fit the chemical states and export a figure for your paper. Doublet splitting and area ratios are fixed for you, and the tool flags what reviewers often question.'}</p>
+    </header>
+
+    <section class="lt" id="xps" aria-label={name}>
+      <div class="lt-bar">
+        <span class="lt-file"><span class="btnlike" aria-hidden="true">{c.open}</span><input type="file" id="files" multiple aria-label={c.open} /></span>
+        <button type="button" id="paste-open" aria-expanded="false" aria-controls="paste-box">{c.paste}</button>
+        <button type="button" id="demo">{c.demo}</button>
+      </div>
+      <p class="lt-hint">{c.formats}</p>
+      <div id="paste-box" hidden>
+        <label style="margin-top:.8rem">{c.pasteHint}<textarea id="paste" rows="6" spellcheck="false" placeholder={'292.0\t1520\n291.9\t1534'}></textarea></label>
+        <button type="button" id="paste-use" style="margin-top:.6rem">{c.usePaste}</button>
+      </div>
+      <p class="lt-msg" id="msg" role="status" aria-live="polite"></p>
+
+      <div class="lt-sources">
+        <label id="spectrum-wrap" hidden>{zh ? '光譜' : 'Spectrum'}<select id="spectrum"></select></label>
+        <label>{zh ? '能階' : 'Core level'}<select id="preset"><option value="">{zh ? '自訂' : 'Custom'}</option>{PRESETS.map((p) => <option value={p.id}>{p.label}</option>)}</select></label>
+        <label>{zh ? '能量位移（eV）' : 'Energy shift (eV)'}<input type="number" id="shift" step="0.01" value="0" /></label>
+        <div class="field"><span>{zh ? '電荷校正' : 'Charge correction'}</span><button type="button" id="calibrate">{zh ? '最低能量的峰設為 284.8' : 'Set lowest peak to 284.8'}</button></div>
+      </div>
+
+      <div class="lt-main">
+        <div>
+          <div class="lt-plot" id="plot"></div>
+          <p class="lt-hint">{zh ? '拖動圓點移動峰的位置與高度，拖動虛線改變擬合範圍。' : 'Drag a circle to move a peak, or a dashed line to change the fitting range.'}</p>
+          <div class="lt-results" id="results"></div>
+        </div>
+        <div class="lt-side">
+          <div class="lt-bar">
+            <button type="button" class="is-main grow" id="fit">{zh ? '擬合' : 'Fit'}</button>
+            <button type="button" id="undo" disabled>{zh ? '復原' : 'Undo'}</button>
+          </div>
+          <h2>{zh ? '背景與範圍' : 'Background and range'}</h2>
+          <label>{zh ? '背景' : 'Background'}<select id="bg"><option value="shirley">Shirley</option><option value="linear">{zh ? '線性' : 'Linear'}</option><option value="none">{zh ? '不扣背景' : 'None'}</option></select></label>
+          <div class="lt-row">
+            <label>{zh ? '從（eV）' : 'From (eV)'}<input type="number" id="lo" step="0.1" /></label>
+            <label>{zh ? '到（eV）' : 'To (eV)'}<input type="number" id="hi" step="0.1" /></label>
+          </div>
+          <h2>{zh ? '峰形' : 'Line shape'}</h2>
+          <div class="lt-row">
+            <label>{zh ? '函數' : 'Function'}<select id="shape"><option value="product">GL</option><option value="sum">{zh ? 'SGL（加總）' : 'SGL (sum)'}</option></select></label>
+            <label>Lorentzian %<input type="number" id="mix" min="0" max="100" step="5" value="30" /></label>
+          </div>
+          <label class="check"><input type="checkbox" id="same" checked />{zh ? '所有峰使用相同峰寬' : 'Same FWHM for all peaks'}</label>
+          <details>
+            <summary>{zh ? '進階設定' : 'Advanced'}</summary>
+            <div class="lt-row">
+              <label>{zh ? 'FWHM 下限' : 'Min FWHM'}<input type="number" id="wmin" step="0.1" min="0.1" value="0.5" /></label>
+              <label>{zh ? 'FWHM 上限' : 'Max FWHM'}<input type="number" id="wmax" step="0.1" min="0.2" value="3.5" /></label>
+              <label>{zh ? '峰位最多移動（eV）' : 'Max position shift (eV)'}<input type="number" id="drift" step="0.1" min="0" value="0.8" /></label>
+              <label>{zh ? '端點平均點數' : 'End-point average'}<input type="number" id="edge" step="1" min="1" max="50" value="5" /></label>
+              <label>{zh ? '雙峰第二峰寬度倍率' : 'Second-peak width factor'}<input type="number" id="wf" step="0.05" min="0.5" max="4" value="1" /></label>
+              <label>{zh ? '橫軸' : 'Energy axis'}<select id="axis"><option value="binding">{zh ? '束縛能' : 'Binding energy'}</option><option value="kinetic">{zh ? '動能' : 'Kinetic energy'}</option></select></label>
+              <label id="hv-wrap" hidden>{zh ? '光子能量（eV）' : 'Photon energy (eV)'}<input type="number" id="hv" step="0.1" value="1486.6" /></label>
+            </div>
+            <div><label class="check"><input type="checkbox" id="fitmix" />{zh ? '一起擬合 Lorentzian %' : 'Also fit Lorentzian %'}</label></div>
+          </details>
+        </div>
+      </div>
+
+      <div class="lt-table">
+        <div class="lt-table__head">
+          <h2>{zh ? '峰' : 'Peaks'}</h2>
+          <div class="lt-bar">
+            <button type="button" id="add">{zh ? '在殘差最大處加峰' : 'Add at largest residual'}</button>
+            <button type="button" id="add-click" aria-pressed="false">{zh ? '在圖上點選加峰' : 'Add by clicking'}</button>
+          </div>
+        </div>
+        <div class="lt-scroll"><table class="lt-cards" id="peaks"><thead><tr><th></th><th>{J.cols.name}</th><th>{J.cols.be}</th><th>{J.cols.fwhm}</th><th class="num">{J.cols.area}</th><th class="num">{J.cols.share}</th><th>{J.cols.doublet}</th><th></th></tr></thead><tbody></tbody></table></div>
+      </div>
+
+      <div class="lt-check" id="checks" hidden><h2>{zh ? '投稿前檢查' : 'Before you submit'}</h2><div></div></div>
+
+      <div class="lt-export">
+        <div class="lt-sources" style="margin:0 0 .9rem">
+          <label>{zh ? '圖的尺寸' : 'Figure size'}<select id="size"><option value="84x72">{zh ? '單欄 84 × 72 mm' : 'Single column 84 × 72 mm'}</option><option value="120x92" selected>120 × 92 mm</option><option value="174x110">{zh ? '雙欄 174 × 110 mm' : 'Double column 174 × 110 mm'}</option></select></label>
+          <label>{zh ? '字級（pt）' : 'Font size (pt)'}<input type="number" id="font" min="6" max="14" step="0.5" value="8" /></label>
+          <label class="check"><input type="checkbox" id="residual" checked />{zh ? '顯示殘差' : 'Show residuals'}</label>
+          <label class="check"><input type="checkbox" id="numbers" />{zh ? '顯示強度數字' : 'Show intensity numbers'}</label>
+          <label class="check"><input type="checkbox" id="crop" />{zh ? '只畫擬合範圍' : 'Crop to fitting range'}</label>
+        </div>
+        <div class="lt-bar">
+          <button type="button" class="is-main" id="png">{zh ? '下載 PNG（600 dpi）' : 'Download PNG (600 dpi)'}</button>
+          <button type="button" id="svg">{zh ? '下載 SVG' : 'Download SVG'}</button>
+          <button type="button" id="csv">{zh ? '下載曲線 CSV' : 'Download curves (CSV)'}</button>
+          <button type="button" id="copy">{zh ? '複製結果表' : 'Copy results table'}</button>
+          <button type="button" id="methods">{zh ? '複製論文方法段落（英文）' : 'Copy methods text'}</button>
+        </div>
+      </div>
+      <script type="application/json" id="xps-copy" set:html={JSON.stringify(J).replace(/</g, '\\u003c')} />
+    </section>
+
+    <ProInterest locale={locale} tool="xps" features={features} />
+
+    <article class="lt-explain">
+      <h2>{zh ? '怎麼做 XPS 分峰擬合' : 'How to fit XPS peaks'}</h2>
+      <ol>
+        <li>{zh ? '先做電荷校正。擬合 C 1s，把 C–C 峰移到你採用的參考值，再把同一個位移量用在其他能階。' : 'Correct for charging first. Fit C 1s, move the C–C peak to your reference value, then apply the same shift to the other core levels.'}</li>
+        <li>{zh ? '範圍兩端要落在平坦的背景上，離峰至少一個峰寬。' : 'Place both ends of the range on flat background, at least one peak width away from any peak.'}</li>
+        <li>{zh ? '從最少的峰開始，用文獻或標準樣品的位置當起點。殘差有明顯結構時再加峰。' : 'Start with as few peaks as possible, at positions from the literature or a reference sample. Add one only when the residuals show clear structure.'}</li>
+        <li>{zh ? '論文裡寫出背景種類、峰形、固定了哪些參數，以及每個峰的位置與峰寬。' : 'In the paper, report the background, the line shape, every constraint, and the position and width of each peak.'}</li>
+      </ol>
+      <h2>{zh ? '雙峰間距與面積比' : 'Doublet splitting and area ratios'}</h2>
+      <p>{zh ? 'p、d、f 能階會分裂成兩個峰，不能當成兩種化學態。面積比由電子數決定，間距則是下表的常見起始值，會隨化學態略有不同，工具裡可以修改。' : 'p, d and f levels split into two peaks, which must not be read as two chemical states. The area ratio follows from the electron count. The splittings below are common starting values that vary slightly with chemical state, and you can edit them in the tool.'}</p>
+      <div class="scroll"><table><thead><tr><th>{zh ? '能階' : 'Level'}</th><th>{zh ? '間距（eV）' : 'Splitting (eV)'}</th><th>{zh ? '面積比' : 'Area ratio'}</th></tr></thead><tbody>
+        {PRESETS.filter((p) => p.doublet).map((p) => <tr><td>{p.label}</td><td>{p.doublet!.split}</td><td>{ratioText(p.doublet!.ratio)}</td></tr>)}
+      </tbody></table></div>
+      <h2>{zh ? '計算方式' : 'How it calculates'}</h2>
+      <p>{zh ? 'Shirley 背景以疊代計算，每一點的背景正比於低束縛能側的峰面積。擬合使用有上下限的 Levenberg–Marquardt 最小平方，不加權。±值是擬合的標準誤差，不包含背景和模型選擇造成的誤差，實際不確定度通常更大。' : 'The Shirley background is iterated so that the background at each point is proportional to the peak area on its low-energy side. Fitting uses bounded, unweighted Levenberg–Marquardt least squares. The ± values are standard errors of the fit. They exclude the choice of background and model, so the true uncertainty is usually larger.'}</p>
+      <p>{zh ? '延伸閱讀：' : 'Further reading: '}<a href="https://mmrc.caltech.edu/XPS%20Info/Practical%20Guides%20to%20XPS/XPS%20guide%20%20Curve%20fitting.pdf" rel="noopener">{zh ? 'XPS 曲線擬合實務指南（JVST A, 2020）' : 'Practical guide to curve fitting in XPS (JVST A, 2020)'}</a>{zh ? '、' : ' and '}<a href="https://mmrc.caltech.edu/XPS%20Info/Practical%20Guides%20to%20XPS/XPS%20guide%20C%201s.pdf" rel="noopener">{zh ? 'C 1s 分析實務指南（JVST A, 2021）' : 'Practical guide to C 1s analysis (JVST A, 2021)'}</a>{zh ? '。' : '.'}</p>
+      <p><a href={withBase(`/${locale}/tools/uv-vis-band-gap`)}>{zh ? '也要算能隙？開啟 UV-Vis 能隙計算器' : 'Need the band gap too? Open the UV-Vis band gap calculator'}</a></p>
+    </article>
+
+    <NewsletterSignup locale={locale} source="tools" />
+    <section class="lt-faq" aria-labelledby="faq-heading"><h2 id="faq-heading">{zh ? '常見問題' : 'Frequently asked questions'}</h2>{faq.map((q) => <details><summary>{q.question}</summary><p>{q.answer}</p></details>)}</section>
+  </div>
+</BaseLayout>
+<script>
+  import '../../../lib/xps-workbench';
+</script>

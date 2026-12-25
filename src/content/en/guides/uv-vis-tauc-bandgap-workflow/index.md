@@ -6,7 +6,7 @@ description: 'See how transition type, fit-window selection, thickness, scatteri
 keywords: ['Tauc fit range', 'Tauc band gap uncertainty', 'Tauc plot linear region', 'direct indirect band gap', 'Urbach tail Tauc plot', 'UV-Vis band gap']
 author: 'Jerry Hu'
 date: 2026-08-26
-updated: 2026-10-20
+updated: 2026-12-26
 cover: './cover.png'
 category: 'guides'
 tags: ['Spectra Studio', 'UV-Vis', 'Tauc Plot', 'Band Gap', 'Semiconductors']
@@ -14,6 +14,8 @@ locale: 'en'
 project: true
 draft: false
 ---
+
+> Have data ready? [Use the online Tauc plot calculator](/en/tools/uv-vis-band-gap/): paste wavelength and absorbance to get the band gap of every sample and export the figure. Your data is not uploaded.
 
 > **Quick answer:** A Tauc result changes when the transition model, absorption conversion, or fitted linear region changes. Treat Eg as a model-dependent optical estimate, test reasonable fit windows, and report the plotted quantity and selected range—not only the intercept.
 

@@ -4,9 +4,9 @@
 > Effective date: August 2026
 > v2.1.5 修訂：說明既有線上授權與版本檢查的資料傳輸。
 > v2.1.5 revision: Clarifies existing online licensing and update requests.
-> 2026 年 12 月修訂：新增購買按鈕計數說明。
+> 2026 年 12 月修訂：新增購買按鈕與線上工具計數說明。
 > 2026 年 11 月修訂：新增網站電子報（Email 訂閱）說明。
-> December 2026 revision: Adds the purchase-button count.
+> December 2026 revision: Adds the purchase-button and online-tool counts.
 > November 2026 revision: Adds the website newsletter (email sign-up).
 
 本政策說明 Spectra Studio（光譜分析繪圖工具）如何處理您的資料。
@@ -43,6 +43,10 @@
 - **購買按鈕計數**：您在網站或軟體按下購買時，瀏覽器會先經過本網站再轉到 Polar。
   我們只累計每日次數、來源（產品頁、下載頁或軟體）與語言，不記錄 IP 位址、
   Cookie、使用的功能或任何可識別個人之資訊。
+- **線上工具（XPS 分峰擬合、UV-Vis 能隙）**：您開啟或貼上的數據只在您的瀏覽器裡處理，
+  不會上傳。我們只累計每日次數：哪個工具、哪個動作（載入檔案、擬合、匯出）、
+  您在問卷中勾選的功能與價格，以及網站語言。不記錄檔名、數據、IP 位址或 Cookie。
+  瀏覽器會記住您已填過問卷，這項紀錄只留在您的電腦。
 - **電子報（自願訂閱）**：若您在網站填寫 Email 訂閱，我們會收到您的 Email，
   以及訂閱位置（產品頁或教學文章）與網站語言。名單由電子報服務 Kit（kit.com）
   代為保存與寄送，並依其隱私政策處理；您需先點擊確認信中的連結才會開始收信。
@@ -121,6 +125,12 @@ Jerry Hu（Hu Lab）
   daily count by origin (product page, download page or app) and language. We do
   not record IP addresses, cookies, the feature you used or anything that
   identifies you.
+- **Online tools (XPS peak fitting, UV-Vis band gap)**: Data you open or paste is
+  processed only in your browser and is never uploaded. We only add to a daily count
+  of the tool, the action (file loaded, fitted, exported), the features and price you
+  choose in the survey, and the site language. We do not record file names, data, IP
+  addresses or cookies. Your browser remembers that you answered the survey; that note
+  stays on your computer.
 - **Newsletter (opt-in)**: If you subscribe on the website, we receive your email
   address together with where you signed up (product page or a guide) and the site
   language. The list is stored and sent by the newsletter service Kit (kit.com)

@@ -34,7 +34,7 @@
     table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
     th, td { padding: .5rem .4rem; border-bottom: 1px solid var(--line); text-align: left; }
     th:nth-child(n+3), td:nth-child(n+3) { text-align: right; }
-    #clicks .note { margin-top: .8rem; }
+    #clicks .note, #tool-events .note { margin-top: .8rem; }
     .note { margin-top: 2rem; color: var(--muted); font-size: .82rem; }
   </style>
 </head>
@@ -62,6 +62,14 @@
       </table>
       <p class="note">拿這裡的次數和 Polar 的訂單數相比，就知道有多少人停在結帳頁。只累計次數，不記錄訪客身分；已排除自稱爬蟲的連線。</p>
     </section>
+    <section id="tool-events" hidden>
+      <h2>線上工具使用與付費意願</h2>
+      <table>
+        <thead><tr><th>工具</th><th>動作</th><th>語言</th><th>近 30 天</th><th>近 90 天</th></tr></thead>
+        <tbody id="event-rows"></tbody>
+      </table>
+      <p class="note">「載入自己的檔案」才算真的在用，範例不計。判斷付費潛力時，用「投票人數」和各價格的票數相比；說願意付和真的付款仍有差距。只累計次數，不記錄訪客身分。</p>
+    </section>
     <p class="note">一般評價會自動公開；含網址、email、大量重複字元或廣告字詞的評價會留在「待審核」。<br />只能因為垃圾訊息、與產品無關、辱罵或洩漏個資而退回或取消公開；不要因為星數低就退回。</p>
   </main>
   <script>
@@ -83,20 +91,23 @@
       return res.json();
     }
 
-    const SRC: Record<string, string> = { 'product-page': '產品頁', 'download-page': '下載頁', app: '軟體內', other: '其他' };
+    const SRC: Record<string, string> = { 'product-page': '產品頁', 'download-page': '下載頁', app: '軟體內', 'uvvis-tool': 'UV-Vis 工具頁', other: '其他' };
+    const TOOL: Record<string, string> = { xps: 'XPS 分峰擬合', uvvis: 'UV-Vis 能隙' };
+    const EVENT: Record<string, string> = { load: '載入自己的檔案', fit: '調整或擬合', export: '匯出', vote: '投票人數', 'want-batch': '想要：批次擬合', 'want-quant': '想要：原子百分比', 'want-save': '想要：儲存專案', 'want-report': '想要：Excel 報告', 'want-urbach': '想要：Urbach 能量', 'want-conc': '想要：濃度與動力學', 'pay-0': '只用免費版', 'pay-19': '最多 US$19', 'pay-39': '最多 US$39', 'pay-69': 'US$69 以上' };
+    type Count = { src: string; locale: string; d30: number; d90: number };
+    const fill = (id: string, rows: (string | number)[][]) => $(id).replaceChildren(...rows.map((r) => { const tr = document.createElement('tr'); for (const v of r) { const td = document.createElement('td'); td.textContent = String(v); tr.append(td); } return tr; }));
     async function loadClicks() {
       const res = await fetch('/api/admin/clicks', { headers: { Authorization: `Bearer ${pw()}` } });
       if (!res.ok) return;
-      const { clicks } = await res.json();
-      $('#click-rows').replaceChildren(...(clicks.length ? clicks : [{ src: '還沒有點擊紀錄', locale: '', d30: 0, d90: 0 }]).map((c: { src: string; locale: string; d30: number; d90: number }) => {
-        const tr = document.createElement('tr');
-        for (const v of [SRC[c.src] ?? c.src, c.locale, c.d30, c.d90]) { const td = document.createElement('td'); td.textContent = String(v); tr.append(td); }
-        return tr;
-      }));
+      const all = (await res.json()).clicks as Count[], clicks = all.filter((c) => !c.src.includes(':'));
+      fill('#click-rows', clicks.length ? clicks.map((c) => [SRC[c.src] ?? c.src, c.locale, c.d30, c.d90]) : [['還沒有點擊紀錄', '', 0, 0]]);
       $('#clicks').hidden = false;
+      const order = Object.keys(EVENT), events = all.filter((c) => c.src.includes(':')).map((c) => ({ ...c, tool: c.src.split(':')[0], event: c.src.split(':')[1] })).sort((a, b) => a.tool.localeCompare(b.tool) || order.indexOf(a.event) - order.indexOf(b.event) || a.locale.localeCompare(b.locale));
+      fill('#event-rows', events.length ? events.map((c) => [TOOL[c.tool] ?? c.tool, EVENT[c.event] ?? c.event, c.locale, c.d30, c.d90]) : [['還沒有紀錄', '', '', 0, 0]]);
+      $('#tool-events').hidden = false;
     }
 
-    function showLogin(text = '') { $('#clicks').hidden = true; login.hidden = false; bar.hidden = true; list.replaceChildren(); msg.textContent = text; }
+    function showLogin(text = '') { $('#clicks').hidden = true; $('#tool-events').hidden = true; login.hidden = false; bar.hidden = true; list.replaceChildren(); msg.textContent = text; }
 
     async function load() {
       login.hidden = true; bar.hidden = false; msg.textContent = '載入中…';

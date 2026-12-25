@@ -1,0 +1,150 @@
+---
+// UV-Vis 能隙計算：多樣品、Tauc plot、基線交點法、選區敏感度，全部在瀏覽器內完成。
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import NewsletterSignup from '../../../components/NewsletterSignup.astro';
+import ProInterest from '../../../components/ProInterest.astro';
+import SpectraCta from '../../../components/SpectraCta.astro';
+import { useTranslations } from '../../../i18n/ui';
+import { SITE, withBase, type Locale } from '../../../consts';
+import { withSlash } from '../../../lib/seo';
+import '../../../styles/lab-tool.css';
+
+export function getStaticPaths() { return (['zh', 'en'] as Locale[]).map((locale) => ({ params: { locale } })); }
+const { locale } = Astro.params as { locale: Locale };
+const t = useTranslations(locale);
+const zh = locale === 'zh';
+const path = `/${locale}/tools/uv-vis-band-gap`;
+const toolsPath = `/${locale}/tools`;
+const name = zh ? 'UV-Vis 能隙計算器（Tauc plot）' : 'UV-Vis Band Gap Calculator (Tauc Plot)';
+const title = zh ? 'Tauc plot 線上計算器：UV-Vis 能隙（免費）| Hu Lab' : 'Tauc Plot Calculator: Band Gap from UV-Vis Online | Hu Lab';
+const description = zh
+  ? '免費線上 Tauc plot 工具：拖入 UV-Vis 的吸收、穿透或漫反射數據，一次算出多個樣品的直接與間接能隙，支援 Kubelka–Munk 與基線校正，並匯出論文圖。檔案不上傳。'
+  : 'Free online Tauc plot tool. Drop in UV-Vis absorbance, transmittance or diffuse reflectance data, get direct and indirect band gaps for every sample, with Kubelka–Munk and baseline correction, then export the figure. Files are never uploaded.';
+const c = {
+  open: zh ? '開啟檔案' : 'Open files', paste: zh ? '貼上數據' : 'Paste data', demo: zh ? '載入範例' : 'Load example',
+  formats: zh ? '支援 .txt、.csv、.xlsx、.dat。第一欄是波長（nm），後面每一欄是一個樣品。也可以把檔案拖進來。檔案只在你的瀏覽器裡處理，不會上傳。' : 'Reads .txt, .csv, .xlsx and .dat. The first column is wavelength (nm) and every other column is one sample. You can also drop files here. Files are processed in your browser and never uploaded.',
+  pasteHint: zh ? '從 Excel 複製貼上：波長（nm）、樣品 1、樣品 2…' : 'Paste from Excel: wavelength (nm), sample 1, sample 2…', usePaste: zh ? '使用這些數據' : 'Use this data',
+};
+const J = zh ? {
+  zh: true, demoNote: 'Simulated example data', demoMsg: '這是三個模擬樣品。拖動圖上的虛線改變線性區，或開啟你自己的檔案。', loaded: '已載入 {n} 個樣品。', guessT: '數值看起來是百分比，先當成穿透率（%T）。如果是漫反射，請改選 %R。', notNm: '第一欄看起來不是波長（nm），結果可能不正確。',
+  errors: { empty: '這個檔案裡找不到數字欄位。', columns: '讀不到完整的光譜，至少需要兩欄、5 個點。', xlsx: '這個 Excel 檔讀不出來，請另存成 .xlsx 或 .csv 再試。', 'old-excel': '這是舊版 .xls，請用 Excel 另存成 .xlsx。', binary: '這是儀器專用的二進位檔，請從儀器軟體匯出成文字或 Excel。', other: '讀取失敗，請換一個檔案試試。' },
+  noFit: '找不到合適的線性區。請拖動藍色虛線，選吸收邊上最直的一段。', spread: '線性區稍微移動時，能隙落在 {a}–{b} eV。', steady: '線性區稍微移動時，結果不變。', wide: '範圍偏大，代表結果很依賴你選的區間，請在論文裡寫明選區。', from: '線性區起點', to: '線性區終點', bfrom: '基線起點', bto: '基線終點',
+  cols: { sample: '樣品', direct: '直接能隙 (eV)', indirect: '間接能隙 (eV)', edge: '目前設定 (eV)', nm: '對應波長 (nm)', max: 'λmax (nm)' }, copied: '已複製。', copyFail: '瀏覽器不允許複製，請改用下載。', exportFail: '這個瀏覽器無法產生圖片，請改用 SVG。', auto: '自動', manual: '手動',
+} : {
+  zh: false, demoNote: 'Simulated example data', demoMsg: 'These are three simulated samples. Drag the dashed lines to change the linear range, or open your own file.', loaded: 'Samples loaded: {n}.', guessT: 'The values look like percentages, so they are read as transmittance (%T). For diffuse reflectance, choose %R.', notNm: 'The first column does not look like wavelength in nm, so the result may be wrong.',
+  errors: { empty: 'No numeric columns were found in this file.', columns: 'No complete spectrum was found. At least two columns and 5 points are needed.', xlsx: 'This Excel file could not be read. Save it as .xlsx or .csv and try again.', 'old-excel': 'This is an old .xls file. Save it as .xlsx in Excel.', binary: 'This is a proprietary binary file. Export text or Excel from the instrument software.', other: 'The file could not be read. Try another one.' },
+  noFit: 'No suitable linear range was found. Drag the blue dashed lines to the straightest part of the absorption edge.', spread: 'Moving the linear range slightly gives {a}–{b} eV.', steady: 'Moving the linear range slightly does not change it.', wide: 'That is a wide spread: the result depends on the range you pick, so report the range in your paper.', from: 'Start of linear range', to: 'End of linear range', bfrom: 'Start of baseline', bto: 'End of baseline',
+  cols: { sample: 'Sample', direct: 'Direct gap (eV)', indirect: 'Indirect gap (eV)', edge: 'Current setting (eV)', nm: 'Wavelength (nm)', max: 'λmax (nm)' }, copied: 'Copied.', copyFail: 'The browser blocked copying. Use the download instead.', exportFail: 'This browser could not create the image. Use SVG instead.', auto: 'auto', manual: 'manual',
+};
+const faq = zh ? [
+  { question: '直接和間接能隙該選哪個？', answer: '看材料的電子結構，不是看哪個數字比較好看。先查文獻確認你的材料是哪一種躍遷，並在論文中寫明。兩個結果都列在表格裡，方便對照。' },
+  { question: '粉末樣品可以算嗎？', answer: '可以。粉末通常量漫反射（%R），選 %R 後會用 Kubelka–Munk 函數 F(R) 代替吸收係數。' },
+  { question: '沒有膜厚會影響能隙嗎？', answer: '不會。膜厚只影響吸收係數的大小，不改變直線和橫軸的交點。填了膜厚，縱軸才會是真正的單位。' },
+  { question: '光譜有兩個吸收邊怎麼辦？', answer: '自動選區會取最陡的那一段，不一定是你要的那一個。請拖動藍色虛線或直接輸入能量範圍，選你要報告的吸收邊。' },
+  { question: '什麼時候要用基線校正？', answer: '當吸收邊以下還有明顯吸收時，例如摻雜或缺陷造成的吸收。這時延伸到 y = 0 會低估能隙，改用吸收邊和基線兩條直線的交點比較合理。' },
+] : [
+  { question: 'Should I use the direct or indirect band gap?', answer: 'That depends on the electronic structure of the material, not on which number looks better. Check the literature for the transition type and state it in the paper. The table lists both so you can compare.' },
+  { question: 'Does it work for powders?', answer: 'Yes. Powders are usually measured in diffuse reflectance. Choose %R and the Kubelka–Munk function F(R) replaces the absorption coefficient.' },
+  { question: 'Do I need the film thickness?', answer: 'Not for the band gap. Thickness scales the absorption coefficient but does not move the intercept. Enter it only when you want real units on the y axis.' },
+  { question: 'What if the spectrum has two absorption edges?', answer: 'The automatic range takes the steepest section, which may not be the edge you want. Drag the blue dashed lines or type the energy range to choose the edge you are reporting.' },
+  { question: 'When should I use baseline correction?', answer: 'When there is clear absorption below the edge, for example from dopants or defects. Extrapolating to y = 0 then underestimates the gap, and the crossing point of the edge line and the baseline is more reasonable.' },
+];
+const structuredData = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name, url: `${SITE.url}${withSlash(path)}`, description, applicationCategory: 'EducationalApplication', operatingSystem: 'All', browserRequirements: 'Requires JavaScript', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, author: { '@type': 'Person', name: SITE.author }, inLanguage: zh ? 'zh-TW' : 'en-US' },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(({ question, answer }) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })) },
+];
+const features = zh
+  ? [{ id: 'urbach', text: 'Urbach 能量分析（缺陷與無序程度）' }, { id: 'conc', text: '檢量線與濃度計算（Beer–Lambert）、降解動力學' }, { id: 'save', text: '儲存專案，下次打開繼續調整' }, { id: 'report', text: '一鍵輸出 Excel 報告與整頁多圖' }]
+  : [{ id: 'urbach', text: 'Urbach energy (defects and disorder)' }, { id: 'conc', text: 'Calibration curves, concentration (Beer–Lambert) and degradation kinetics' }, { id: 'save', text: 'Save a project and continue later' }, { id: 'report', text: 'One-click Excel report and multi-panel figure' }];
+---
+<BaseLayout title={title} description={description} path={path} wide breadcrumb={[{ name: t('nav.tools'), url: toolsPath }, { name, url: path }]} jsonLd={structuredData}>
+  <div class="lt-page">
+    <Breadcrumb locale={locale} items={[{ name: t('nav.tools'), url: toolsPath }, { name, url: path }]} />
+    <header class="lt-hero">
+      <h1>{zh ? '線上 Tauc plot：從 UV-Vis 算能隙' : 'Tauc plot calculator: band gap from UV-Vis'}</h1>
+      <p>{zh ? '拖入 UV-Vis 數據，一次得到所有樣品的能隙。工具會自動找線性區，你也可以直接在圖上拖動，並看到選區不同時能隙會差多少。' : 'Drop in UV-Vis data and get the band gap of every sample at once. The linear range is found for you, you can drag it on the plot, and you see how much the gap changes when the range moves.'}</p>
+    </header>
+
+    <section class="lt" id="uv" aria-label={name}>
+      <div class="lt-bar">
+        <span class="lt-file"><span class="btnlike" aria-hidden="true">{c.open}</span><input type="file" id="files" multiple aria-label={c.open} /></span>
+        <button type="button" id="paste-open" aria-expanded="false" aria-controls="paste-box">{c.paste}</button>
+        <button type="button" id="demo">{c.demo}</button>
+      </div>
+      <p class="lt-hint">{c.formats}</p>
+      <div id="paste-box" hidden>
+        <label style="margin-top:.8rem">{c.pasteHint}<textarea id="paste" rows="6" spellcheck="false" placeholder={'Wavelength\tSample A\tSample B\n800\t0.05\t0.06'}></textarea></label>
+        <button type="button" id="paste-use" style="margin-top:.6rem">{c.usePaste}</button>
+      </div>
+      <p class="lt-msg" id="msg" role="status" aria-live="polite"></p>
+
+      <div class="lt-main">
+        <div>
+          <div class="lt-plot" id="plot"></div>
+          <p class="lt-hint" id="drag-hint">{zh ? '拖動藍色虛線，選吸收邊上最直的一段。' : 'Drag the blue dashed lines to the straightest part of the absorption edge.'}</p>
+        </div>
+        <div class="lt-side">
+          <div class="lt-eg"><output id="eg" aria-live="polite">–</output><p id="eg-note"></p></div>
+          <label id="sample-wrap">{zh ? '樣品' : 'Sample'}<select id="sample"></select></label>
+          <div class="lt-row">
+            <label>{zh ? '數據類型' : 'Data type'}<select id="unit"><option value="abs">{zh ? '吸收度' : 'Absorbance'}</option><option value="T">{zh ? '穿透率 %T' : 'Transmittance %T'}</option><option value="R">{zh ? '漫反射 %R' : 'Reflectance %R'}</option></select></label>
+            <label>{zh ? '躍遷' : 'Transition'}<select id="transition"><option value="direct">{zh ? '直接允許（n = 2）' : 'Direct allowed (n = 2)'}</option><option value="indirect">{zh ? '間接允許（n = 1/2）' : 'Indirect allowed (n = 1/2)'}</option><option value="direct-forbidden">{zh ? '直接禁止（n = 2/3）' : 'Direct forbidden (n = 2/3)'}</option><option value="indirect-forbidden">{zh ? '間接禁止（n = 1/3）' : 'Indirect forbidden (n = 1/3)'}</option></select></label>
+            <label>{zh ? '從（eV）' : 'From (eV)'}<input type="number" id="lo" step="0.01" /></label>
+            <label>{zh ? '到（eV）' : 'To (eV)'}<input type="number" id="hi" step="0.01" /></label>
+          </div>
+          <button type="button" id="auto">{zh ? '重新自動找線性區' : 'Find linear range automatically'}</button>
+          <label class="check"><input type="checkbox" id="baseline" />{zh ? '基線校正（用兩條直線的交點）' : 'Baseline correction (crossing of two lines)'}</label>
+          <label>{zh ? '膜厚（µm，可不填）' : 'Film thickness (µm, optional)'}<input type="number" id="thickness" min="0" step="0.01" /></label>
+        </div>
+      </div>
+
+      <div class="lt-table">
+        <div class="lt-table__head"><h2>{zh ? '所有樣品' : 'All samples'}</h2><button type="button" id="copy">{zh ? '複製結果表' : 'Copy results table'}</button></div>
+        <div class="lt-scroll"><table id="table"><thead><tr><th>{J.cols.sample}</th><th class="num">{J.cols.edge}</th><th class="num">{J.cols.nm}</th><th class="num">{J.cols.direct}</th><th class="num">{J.cols.indirect}</th><th class="num">{J.cols.max}</th></tr></thead><tbody></tbody></table></div>
+        <p class="lt-hint">{zh ? '直接與間接能隙兩欄都用自動選區計算，方便快速比較。「目前設定」才會套用你手動調整的範圍與基線。' : 'The direct and indirect columns use automatic ranges for a quick comparison. “Current setting” applies your own range and baseline.'}</p>
+      </div>
+
+      <div class="lt-export">
+        <h2 class="lt-sub">{zh ? '光譜圖' : 'Spectra'}</h2>
+        <div class="lt-plot" id="spectra" style="max-width:640px;margin:.7rem 0 1.1rem"></div>
+        <div class="lt-sources" style="margin:0 0 .9rem">
+          <label>{zh ? '要匯出的圖' : 'Figure to export'}<select id="which"><option value="tauc">Tauc plot</option><option value="spectra">{zh ? '光譜圖' : 'Spectra'}</option></select></label>
+          <label>{zh ? '圖的尺寸' : 'Figure size'}<select id="size"><option value="84x72">{zh ? '單欄 84 × 72 mm' : 'Single column 84 × 72 mm'}</option><option value="120x92" selected>120 × 92 mm</option><option value="174x110">{zh ? '雙欄 174 × 110 mm' : 'Double column 174 × 110 mm'}</option></select></label>
+          <label>{zh ? '字級（pt）' : 'Font size (pt)'}<input type="number" id="font" min="6" max="14" step="0.5" value="8" /></label>
+        </div>
+        <div class="lt-bar">
+          <button type="button" class="is-main" id="png">{zh ? '下載 PNG（600 dpi）' : 'Download PNG (600 dpi)'}</button>
+          <button type="button" id="svg">{zh ? '下載 SVG' : 'Download SVG'}</button>
+          <button type="button" id="csv">{zh ? '下載 Tauc 數據 CSV' : 'Download Tauc data (CSV)'}</button>
+          <button type="button" id="methods">{zh ? '複製論文方法段落（英文）' : 'Copy methods text'}</button>
+        </div>
+      </div>
+      <script type="application/json" id="uv-copy" set:html={JSON.stringify(J).replace(/</g, '\\u003c')} />
+    </section>
+
+    <SpectraCta locale={locale} source="uvvis-tool" focus="tauc" />
+    <ProInterest locale={locale} tool="uvvis" features={features} />
+
+    <article class="lt-explain">
+      <h2>{zh ? 'Tauc plot 怎麼算能隙' : 'How a Tauc plot gives the band gap'}</h2>
+      <p>{zh ? '先把波長換成光子能量 hν = 1239.84 / λ，再畫 (αhν)ⁿ 對 hν。直接允許躍遷 n = 2，間接允許躍遷 n = 1/2。吸收邊會出現一段直線，延伸到 y = 0 的位置就是能隙。' : 'Convert wavelength to photon energy with hν = 1239.84 / λ, then plot (αhν)ⁿ against hν. Use n = 2 for direct allowed and n = 1/2 for indirect allowed transitions. The absorption edge gives a straight section, and extending it to y = 0 gives the band gap.'}</p>
+      <h3>{zh ? '三種數據怎麼換算' : 'How each data type is converted'}</h3>
+      <ul>
+        <li>{zh ? '吸收度：直接使用，和吸收係數成正比。' : 'Absorbance is used directly because it is proportional to the absorption coefficient.'}</li>
+        <li>{zh ? '穿透率：A = −log₁₀(T)。T 低於 0.05% 的點視為飽和，不參與計算。' : 'Transmittance: A = −log₁₀(T). Points below 0.05% T are treated as saturated and skipped.'}</li>
+        <li>{zh ? '漫反射：Kubelka–Munk 函數 F(R) = (1 − R)² / 2R，用來代替 α。' : 'Diffuse reflectance: the Kubelka–Munk function F(R) = (1 − R)² / 2R replaces α.'}</li>
+      </ul>
+      <h3>{zh ? '能隙寫到幾位才合理' : 'How many digits to report'}</h3>
+      <p>{zh ? '直線擬合的誤差常常只有 0.001 eV，但換一段線性區就可能差 0.05 eV。工具會把線性區兩端各移動 20%，列出能隙的變化範圍。一般寫到小數點後兩位就夠了。' : 'The fit error is often only 0.001 eV, while choosing another linear range can change the result by 0.05 eV. The tool moves each end of the range by 20% and lists how far the gap moves. Two decimals are usually enough.'}</p>
+      <p><a href={withBase(`/${locale}/guides/uv-vis-tauc-plot-bandgap`)}>{zh ? '完整教學：Tauc plot 怎麼畫，以及常見錯誤' : 'Full guide: how to make a Tauc plot and avoid common mistakes'}</a></p>
+      <p><a href={withBase(`/${locale}/tools/xps-peak-fitting`)}>{zh ? '也有 XPS 數據？開啟線上分峰擬合' : 'Have XPS data too? Open the online peak fitting tool'}</a></p>
+    </article>
+
+    <NewsletterSignup locale={locale} source="tools" />
+    <section class="lt-faq" aria-labelledby="faq-heading"><h2 id="faq-heading">{zh ? '常見問題' : 'Frequently asked questions'}</h2>{faq.map((q) => <details><summary>{q.question}</summary><p>{q.answer}</p></details>)}</section>
+  </div>
+</BaseLayout>
+<script>
+  import '../../../lib/uvvis-workbench';
+</script>

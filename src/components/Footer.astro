@@ -31,6 +31,8 @@ const tools = getTools(locale);
         {tools.filter((tool) => !tool.featured).map((tool) => <a href={withBase(tool.guide)}>{tool.tag}</a>)}
         <a href={withBase(`/${locale}/tools/crystallite-size-calculator`)}>{zh ? '晶粒尺寸計算器' : 'Crystallite size calculator'}</a>
         <a href={withBase(`/${locale}/tools/d-spacing-calculator`)}>{zh ? 'd 值計算器' : 'd-spacing calculator'}</a>
+        <a href={withBase(`/${locale}/tools/xps-peak-fitting`)}>{zh ? 'XPS 分峰擬合' : 'XPS peak fitting'}</a>
+        <a href={withBase(`/${locale}/tools/uv-vis-band-gap`)}>{zh ? 'UV-Vis 能隙計算器' : 'UV-Vis band gap calculator'}</a>
         <a href={withBase(`/${locale}/shop`)}>{zh ? '論文工具包（商店）' : 'Research kits (shop)'}</a>
       </nav>
       <nav class="footer-col" aria-label={t('nav.guides')}>

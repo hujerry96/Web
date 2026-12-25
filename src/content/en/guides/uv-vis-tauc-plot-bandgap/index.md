@@ -6,7 +6,7 @@ description: 'Estimate optical band gap from UV-Vis data with a Tauc plot: absor
 keywords: ['Tauc plot band gap calculation', 'UV-Vis band gap', 'how to draw a Tauc plot', 'optical band gap software', 'absorption coefficient alpha', 'direct indirect band gap', 'UV-Vis bandgap software']
 author: 'Jerry Hu'
 date: 2026-08-20
-updated: 2026-10-20
+updated: 2026-12-26
 cover: ./cover.png
 category: 'guides'
 tags: ['UV-Vis', 'Band Gap', 'Semiconductors', 'Data Analysis']
@@ -14,6 +14,8 @@ locale: 'en'
 project: true
 draft: false
 ---
+
+> Have data ready? [Use the online Tauc plot calculator](/en/tools/uv-vis-band-gap/): paste wavelength and absorbance to get the band gap of every sample and export the figure. Your data is not uploaded.
 
 ## What is a Tauc plot?
 

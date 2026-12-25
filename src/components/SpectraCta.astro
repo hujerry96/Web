@@ -1,6 +1,6 @@
 ---
 // 工具頁與下載頁共用的 Spectra Studio 導購卡。
-// focus 決定標題與截圖：size（晶粒尺寸）、fit（分峰擬合）、bragg（d 值與相位標定）。
+// focus 決定標題與截圖：size（晶粒尺寸）、fit（分峰擬合）、bragg（d 值與相位標定）、tauc（能隙）。
 // mode="pro" 用在已經下載的人（下載感謝頁），主按鈕改成購買 Pro。
 import { Image } from 'astro:assets';
 import { withBase, type Locale } from '../consts';
@@ -8,6 +8,8 @@ import { buyUrl, downloadPagePath } from '../lib/spectra';
 import sizeZh from '../assets/spectra-studio/zh/feature-size.png';
 import fitZh from '../assets/spectra-studio/zh/feature-fit.png';
 import millerZh from '../assets/spectra-studio/zh/feature-miller.png';
+import taucZh from '../assets/spectra-studio/zh/feature-tauc.png';
+import taucEn from '../assets/spectra-studio/en/feature-tauc.png';
 import sizeEn from '../assets/spectra-studio/en/feature-size.png';
 import fitEn from '../assets/spectra-studio/en/feature-fit.png';
 import millerEn from '../assets/spectra-studio/en/feature-miller.png';
@@ -15,7 +17,7 @@ import millerEn from '../assets/spectra-studio/en/feature-miller.png';
 interface Props {
   locale: Locale;
   source: string;
-  focus?: 'size' | 'fit' | 'bragg';
+  focus?: 'size' | 'fit' | 'bragg' | 'tauc';
   mode?: 'download' | 'pro';
 }
 const { locale, source, focus = 'fit', mode = 'download' } = Astro.props;
@@ -48,6 +50,15 @@ const copy = {
       : 'This calculator converts one peak at a time. Spectra Studio opens your instrument file, finds the peaks, suggests the best-matching phase, applies extinction rules, flags Kα2 companions and labels Miller indices on a journal-ready figure.',
     image: zh ? millerZh : millerEn,
     alt: zh ? 'Spectra Studio 在 XRD 圖上標示 Miller 指數' : 'Spectra Studio labelling Miller indices on an XRD pattern',
+  },
+  tauc: {
+    kicker: zh ? '常常要畫光譜圖？' : 'PLOTTING SPECTRA OFTEN?',
+    title: zh ? '用 Spectra Studio 整理一整批光譜' : 'Handle whole sets of spectra in Spectra Studio',
+    body: zh
+      ? '這個網頁適合快速算能隙。Spectra Studio 是 Windows 軟體，可以把 UV-Vis、XRD、FTIR、Raman 放在同一套流程裡：平滑、扣基線、多樣品堆疊，再用一致的樣式輸出。Tauc 能隙與向量格式屬於 Pro。'
+      : 'This page is for quick band gaps. Spectra Studio is a Windows app that keeps UV-Vis, XRD, FTIR and Raman in one workflow: smooth, correct baselines, stack samples and export in one consistent style. Tauc analysis and vector export are Pro features.',
+    image: zh ? taucZh : taucEn,
+    alt: zh ? 'Spectra Studio 的 Tauc 能隙分析畫面' : 'Spectra Studio Tauc band gap analysis',
   },
 }[focus];
 

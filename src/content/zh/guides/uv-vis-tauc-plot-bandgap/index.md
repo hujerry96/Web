@@ -6,7 +6,7 @@ description: '從 UV-Vis 吸收光譜建立 Tauc plot，說明直接與間接能
 keywords: ['Tauc plot band gap 計算', 'UV-Vis band gap 怎麼算', 'Tauc plot 怎麼畫', '薄膜吸收係數 alpha 計算', 'UV-Vis bandgap software Windows', '直接間接能隙']
 author: 'Jerry Hu'
 date: 2026-08-20
-updated: 2026-10-20
+updated: 2026-12-26
 cover: ./cover.png
 category: 'guides'
 tags: ['UV-Vis', '能隙', '半導體', '數據分析']
@@ -14,6 +14,9 @@ locale: 'zh'
 project: true
 draft: false
 ---
+
+> 手邊有數據？[用線上 Tauc plot 工具直接算](/zh/tools/uv-vis-band-gap/)：貼上波長與吸收度，就能得到每個樣品的能隙，並匯出論文圖。數據不會上傳。
+
 ## Tauc plot 是什麼？為什麼 UV-Vis 可以估算 Band Gap？
 
 在半導體、光觸媒、薄膜、鈣鈦礦與光電材料研究中，研究者常用 UV-Vis 吸收光譜估算光學能隙（optical band gap）。最常見的方法之一，就是建立 **Tauc plot**，再將吸收邊附近的線性區域外推到光子能量軸，得到 `Eg`。

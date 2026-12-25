@@ -1,0 +1,43 @@
+---
+// 付費意願調查：明說功能還沒做，只收匿名選項，不收個資。
+import { type Locale } from '../consts';
+interface Props { locale: Locale; tool: 'xps' | 'uvvis'; features: { id: string; text: string }[] }
+const { locale, tool, features } = Astro.props;
+const zh = locale === 'zh';
+const prices = zh
+  ? [['0', '只會用免費版'], ['19', '最多 US$19'], ['39', '最多 US$39'], ['69', 'US$69 以上']]
+  : [['0', 'I would only use the free version'], ['19', 'Up to US$19'], ['39', 'Up to US$39'], ['69', 'US$69 or more']];
+const done = zh ? '記下了，謝謝。推出時想收到通知，可以在下面留 Email。' : 'Noted, thank you. To hear when it ships, leave your email below.';
+const pick = zh ? '請至少選一個功能和一個價格。' : 'Please pick at least one feature and one price.';
+---
+<section class="lt-pro" data-tool={tool} data-done={done} data-pick={pick} aria-labelledby={`pro-${tool}`}>
+  <h2 id={`pro-${tool}`}>{zh ? '接下來該做哪個功能？' : 'What should be built next?'}</h2>
+  <p>{zh ? '上面的功能都會維持免費。下面這些還沒做，我想先知道有沒有人需要，再決定要不要做成付費版。' : 'Everything above stays free. The features below do not exist yet. I want to know whether people need them before building a paid version.'}</p>
+  <form>
+    <fieldset>
+      <legend>{zh ? '你真的會用到的（可複選）' : 'Which would you really use? (pick any)'}</legend>
+      {features.map((f) => <label><input type="checkbox" name="want" value={f.id} /><span>{f.text}</span></label>)}
+    </fieldset>
+    <fieldset>
+      <legend>{zh ? '一次買斷的話，你願意付多少？' : 'As a one-time purchase, what would you pay?'}</legend>
+      {prices.map(([v, text]) => <label><input type="radio" name="pay" value={v} /><span>{text}</span></label>)}
+    </fieldset>
+    <div class="send"><button type="submit" class="is-main">{zh ? '送出選擇' : 'Send my choices'}</button><p role="status" aria-live="polite"></p></div>
+  </form>
+</section>
+<script>
+  import { track } from '../lib/tool-client';
+  document.querySelectorAll<HTMLElement>('.lt-pro').forEach((box) => {
+    const form = box.querySelector('form')!, status = box.querySelector<HTMLElement>('[role=status]')!, tool = box.dataset.tool!, key = `hulab-vote-${tool}`;
+    const finish = () => { form.querySelectorAll<HTMLInputElement | HTMLButtonElement>('input, button').forEach((el) => { el.disabled = true; }); status.textContent = box.dataset.done!; };
+    try { if (localStorage.getItem(key)) finish(); } catch { /* 無痕模式沒有儲存空間 */ }
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = new FormData(form), want = data.getAll('want').map(String), pay = data.get('pay');
+      if (!want.length || pay === null) { status.textContent = box.dataset.pick!; return; }
+      track(tool, 'vote'); want.forEach((w) => track(tool, `want-${w}`)); track(tool, `pay-${pay}`);
+      try { localStorage.setItem(key, '1'); } catch { /* 同上 */ }
+      finish();
+    });
+  });
+</script>

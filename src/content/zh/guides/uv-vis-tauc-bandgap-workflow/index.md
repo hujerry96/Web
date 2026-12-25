@@ -6,7 +6,7 @@ description: '波長轉能量、direct/indirect 模型、吸收係數與線性�
 keywords: ['UV-Vis band gap 計算', 'Tauc plot 怎麼畫', 'Tauc bandgap 軟體', 'direct indirect band gap', '吸收係數 alpha 計算', 'UV-Vis 分析軟體 Windows']
 author: 'Jerry Hu'
 date: 2026-08-26
-updated: 2026-10-20
+updated: 2026-12-26
 cover: './cover.png'
 category: 'guides'
 tags: ['Spectra Studio', 'UV-Vis', 'Tauc plot', 'Band Gap', '半導體']
@@ -14,6 +14,8 @@ locale: 'zh'
 project: true
 draft: false
 ---
+
+> 手邊有數據？[用線上 Tauc plot 工具直接算](/zh/tools/uv-vis-band-gap/)：貼上波長與吸收度，就能得到每個樣品的能隙，並匯出論文圖。數據不會上傳。
 
 ## Tauc plot 最讓人崩潰的時刻：同一份資料，換個人就得到另一個 Eg
 

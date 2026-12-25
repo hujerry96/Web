@@ -3,7 +3,7 @@
 import type { Env } from '../../server/reviews';
 import { SPECTRA } from '../../src/lib/spectra';
 
-const SOURCES = new Set(['product-page', 'download-page', 'tools', 'app']);
+const SOURCES = new Set(['product-page', 'download-page', 'tools', 'app', 'uvvis-tool']);
 const BOT = /bot|crawl|spider|slurp|preview|facebookexternalhit|headless|curl|wget|python-requests|monitor/i;
 
 export const onRequestGet: PagesFunction<Env> = async (context) => {

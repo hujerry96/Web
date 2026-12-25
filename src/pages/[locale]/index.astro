@@ -149,6 +149,12 @@ const softwareLd = {
           <span class="tool-link">{copy.guide} →</span>
         </a>
       ))}
+      <a class="tool-card" href={withBase(`/${locale}/tools/xps-peak-fitting`)}>
+        <span class="tool-code">{String(sideTools.length + 3).padStart(2, '0')} · {copy.online}</span>
+        <h3>{zh ? 'XPS 分峰擬合' : 'XPS peak fitting'}</h3>
+        <p>{zh ? '拖入 XPS 數據，扣背景、擬合化學態與雙峰，直接匯出論文圖。數據不上傳。' : 'Drop in XPS data, subtract the background, fit chemical states and doublets, and export the figure. Nothing is uploaded.'}</p>
+        <span class="tool-link">{zh ? '開啟工具' : 'Open tool'} →</span>
+      </a>
       <a class="tool-card" href={withBase(`/${locale}/tools/crystallite-size-calculator`)}>
         <span class="tool-code">{String(sideTools.length + 2).padStart(2, '0')} · {copy.online}</span>
         <h3>{copy.calcTitle}</h3>
