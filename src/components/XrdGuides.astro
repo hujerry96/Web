@@ -1,0 +1,41 @@
+---
+// 計算器頁下方的 XRD 教學連結：讓流量最高的工具頁帶讀者（與搜尋引擎）到相關文章。
+import { withBase, type Locale } from '../consts';
+
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const zh = locale === 'zh';
+const guides = zh
+  ? [
+      ['xrd-peak-fitting', 'XRD 峰擬合怎麼做', '選 Gaussian、Lorentzian 或混合峰形，取得可靠的 FWHM。'],
+      ['xrd-overlapping-peak-fitting', '重疊峰怎麼分析', '兩個峰疊在一起時，手動讀峰寬會差多少。'],
+      ['xrd-scherrer-williamson-hall', 'Scherrer 與 Williamson–Hall', '用多個峰把晶粒尺寸和微應變分開。'],
+      ['stacked-xrd-plot-python', '用 Python 畫 XRD 堆疊圖', '可下載的程式，從儀器檔案做到 600 dpi 論文圖。'],
+      ['xrd-publication-figure-without-origin', '不用 Origin 做 XRD 論文圖', '在 Windows 上從載入數據到輸出的完整流程。'],
+      ['spectra-data-format-conversion', '開啟不同儀器的 XRD 檔案', '畫圖前要先確認的欄位與單位。'],
+    ]
+  : [
+      ['xrd-peak-fitting', 'How to fit XRD peaks', 'Choose a Gaussian, Lorentzian or mixed profile and get an FWHM you can trust.'],
+      ['xrd-overlapping-peak-fitting', 'Overlapping XRD peaks', 'Why a width read by hand goes wrong when two peaks merge.'],
+      ['xrd-scherrer-williamson-hall', 'Scherrer vs Williamson–Hall', 'Use several peaks to separate crystallite size from microstrain.'],
+      ['stacked-xrd-plot-python', 'Stacked XRD plots in Python', 'A downloadable script, from instrument files to a 600-dpi figure.'],
+      ['xrd-publication-figure-without-origin', 'XRD figures without Origin', 'The full Windows workflow, from loading data to export.'],
+      ['spectra-data-format-conversion', 'Open XRD files from any instrument', 'What to check in the columns and units before you plot.'],
+    ];
+---
+<section class="xrd-guides" aria-labelledby="xrd-guides-heading">
+  <h2 id="xrd-guides-heading">{zh ? '接著讀：XRD 分析教學' : 'Next steps: XRD analysis guides'}</h2>
+  <ul>
+    {guides.map(([slug, title, text]) => (
+      <li><a href={withBase(`/${locale}/guides/${slug}`)}>{title}</a><span>{text}</span></li>
+    ))}
+  </ul>
+</section>
+<style>
+  .xrd-guides { margin: 2.5rem 0; padding-top: 2rem; border-top: 1px solid var(--color-border); }
+  h2 { font-family: var(--font-body); font-size: 1.1rem; margin: 0 0 1.2rem; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1.3rem 2.5rem; }
+  a { display: block; font-size: .95rem; font-weight: 600; color: var(--color-accent); text-underline-offset: 3px; }
+  a:hover { text-decoration: underline; } a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
+  span { display: block; margin-top: .3rem; font-size: .86rem; line-height: 1.7; color: var(--color-text-secondary); }
+</style>

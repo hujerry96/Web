@@ -3,6 +3,7 @@
 // 全部在瀏覽器計算，不上傳資料。
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Breadcrumb from '../../../components/Breadcrumb.astro';
+import XrdGuides from '../../../components/XrdGuides.astro';
 import NewsletterSignup from '../../../components/NewsletterSignup.astro';
 import SpectraCta from '../../../components/SpectraCta.astro';
 import { useTranslations } from '../../../i18n/ui';
@@ -129,6 +130,7 @@ const L = zh
       <p><a href={withBase(`/${locale}/tools/crystallite-size-calculator`)}>{zh ? '接著用峰寬算晶粒尺寸：Scherrer 計算器 →' : 'Next, size your crystallites from the peak width: Scherrer calculator →'}</a></p>
     </section>
 
+    <XrdGuides locale={locale} />
     <NewsletterSignup locale={locale} source="tools" />
 
     <section class="faq" aria-labelledby="faq-heading">

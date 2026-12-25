@@ -130,7 +130,7 @@ export const ui = {
     'contact.email': 'Email',
         'page.toolsTitle': 'Tools — {name}',
     'page.toolsDesc': 'Free materials analysis software and online tools: Spectra Studio for spectral plotting and XRD analysis, SEM particle sizing, thesis formatting and an XRD crystallite size calculator.',
-    'calc.metaTitle': 'Scherrer Equation Calculator: Free XRD Crystallite Size | {name}',
+    'calc.metaTitle': 'Scherrer Equation: Formula & XRD Crystallite Size Calculator',
     'calc.metaDesc': 'Free online XRD crystallite size calculator. Enter 2θ, FWHM, wavelength and shape factor K to estimate crystallite size in nm instantly, with unit conversion and Scherrer caveats.',
     'calc.title': 'XRD Crystallite Size Calculator',
     'calc.subtitle': 'Enter 2θ and FWHM to estimate apparent crystallite size in nm',
